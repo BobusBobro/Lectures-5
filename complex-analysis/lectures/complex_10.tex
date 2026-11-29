@@ -1,0 +1,85 @@
+% !TeX root = ../main.tex
+\section{Разложение в ряд Лорана}
+\input{images/complex/laurent_circles}
+
+
+\begin{theorem}[Лорана]
+Пусть $0\le r<R\le\infty$,
+$U_{r,R}=\{z:r<|z-a|<R\}$ и $f\in\mathcal O(U_{r,R})$.
+Тогда
+\[
+    f(z)=\sum_{n\in\mathbb Z}c_n(z-a)^n,
+    \qquad
+    c_n=\frac1{2\pi i}\int_{|s-a|=\rho}^{+}
+        \frac{f(s)}{(s-a)^{n+1}}\,ds,
+    \quad r<\rho<R.
+\]
+Коэффициенты не зависят от $\rho$. Сумма по целым индексам
+понимается как сумма двух рядов
+\[
+    \sum_{n=0}^\infty c_n(z-a)^n
+    +\sum_{n=-\infty}^{-1}c_n(z-a)^n.
+\]
+\end{theorem}
+\begin{proof}
+Фиксируем $z\in U_{r,R}$ и выбираем радиусы
+\[
+    r<\widetilde r<|z-a|<\widetilde R<R.
+\]
+По формуле Коши в кольце
+\begin{align*}
+    f(z)&=\frac1{2\pi i}\int_{|s-a|=\widetilde R}^{+}
+        \frac{f(s)}{s-z}\,ds
+    -\frac1{2\pi i}\int_{|s-a|=\widetilde r}^{+}
+        \frac{f(s)}{s-z}\,ds\\
+    &=I_1+I_2.
+\end{align*}
+На внешней окружности
+\[
+    \frac1{s-z}=\sum_{n=0}^\infty
+        \frac{(z-a)^n}{(s-a)^{n+1}}.
+\]
+Для членов произведения на $f(s)$ имеется оценка
+\[
+    \left|\frac{f(s)(z-a)^n}{(s-a)^{n+1}}\right|
+    \le\max_{|s-a|=\widetilde R}|f(s)|
+        \frac{|z-a|^n}{\widetilde R^{n+1}}.
+\]
+Справа сходящаяся геометрическая прогрессия, значит, сходимость
+по $s$ равномерна и
+\[
+    I_1=\sum_{n=0}^\infty
+    \left(\frac1{2\pi i}\int_{|s-a|=\widetilde R}^{+}
+        \frac{f(s)}{(s-a)^{n+1}}\,ds\right)(z-a)^n.
+\]
+На внутренней окружности
+\[
+    \frac1{s-z}=-\frac1{z-a}\frac1{1-(s-a)/(z-a)}
+    =-\sum_{n=0}^\infty\frac{(s-a)^n}{(z-a)^{n+1}}.
+\]
+Здесь также имеется геометрическая мажоранта:
+\[
+    \left|\frac{f(s)(s-a)^n}{(z-a)^{n+1}}\right|
+    \le\max_{|s-a|=\widetilde r}|f(s)|
+        \frac{\widetilde r^n}{|z-a|^{n+1}}.
+\]
+Поэтому, интегрируя почленно и полагая $m=-n-1$, получаем
+\begin{align*}
+    I_2&=\sum_{n=0}^\infty\frac1{2\pi i}
+        \int_{|s-a|=\widetilde r}^{+}
+        \frac{f(s)(s-a)^n}{(z-a)^{n+1}}\,ds\\
+    &=\sum_{m=-\infty}^{-1}
+        \left(\frac1{2\pi i}\int_{|s-a|=\widetilde r}^{+}
+        \frac{f(s)}{(s-a)^{m+1}}\,ds\right)(z-a)^m.
+\end{align*}
+Наконец, при $r<\rho_1<\rho_2<R$ функция
+$f(s)/(s-a)^{n+1}$ голоморфна в окрестности соответствующего
+замкнутого кольца при каждом $n\in\mathbb Z$.
+По теореме Коши
+\[
+    \int_{|s-a|=\rho_2}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds
+    -\int_{|s-a|=\rho_1}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds=0.
+\]
+Коэффициенты не зависят от радиуса, и сумма $I_1+I_2$ даёт
+заявленное разложение.
+\end{proof}

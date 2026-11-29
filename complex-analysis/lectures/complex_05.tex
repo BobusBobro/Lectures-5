@@ -1,0 +1,217 @@
+% !TeX root = ../main.tex
+\section{Лекция 5. Пути, кривые и интегралы}
+
+\subsection{Репараметризация и кривые}
+Напомним: непрерывный путь --- непрерывное отображение
+$\gamma:[\alpha,\beta]\to\mathbb C$.
+\begin{definition}
+Путь $\widetilde\gamma:[\alpha_1,\beta_1]\to\mathbb C$
+является репараметризацией пути $\gamma$, если существует
+возрастающая непрерывная биекция
+$\tau:[\alpha,\beta]\to[\alpha_1,\beta_1]$ такая, что
+\[
+    \gamma(t)=\widetilde\gamma(\tau(t)),\qquad t\in[\alpha,\beta].
+\]
+\end{definition}
+\begin{proposition}
+Отношение репараметризации является отношением эквивалентности.
+\end{proposition}
+\begin{proof}
+Рефлексивность следует из выбора $\tau(t)=t$.
+Для симметричности заметим, что обратная к возрастающей непрерывной
+биекции отрезков также возрастающая и непрерывная.
+Для транзитивности: если $\gamma=\widetilde\gamma\circ\tau$ и
+$\widetilde\gamma=\widehat\gamma\circ s$, то
+\[
+    \gamma=\widehat\gamma\circ(s\circ\tau),
+\]
+а $s\circ\tau$ --- возрастающая непрерывная биекция нужных отрезков.
+\end{proof}
+\begin{definition}
+Ориентированная кривая в $\mathbb C$ --- класс эквивалентности
+непрерывных путей относительно репараметризации.
+\end{definition}
+
+\begin{example}[Упражнение]
+Сравнить пути
+\begin{align*}
+    \gamma_1(t)&=e^{it},&0\le t\le2\pi,\\
+    \gamma_2(t)&=e^{it},&0\le t\le4\pi,\\
+    \gamma_3(t)&=e^{-it},&0\le t\le2\pi.
+\end{align*}
+\[
+    \includegraphics[width=0.75\linewidth]{complex/gamma4_original.png}
+\]
+Какие из этих путей эквивалентны друг другу?
+\end{example}
+
+\begin{definition}
+Путь $\gamma(t)=x(t)+iy(t)$ гладкий, если
+$x,y\in C^1[\alpha,\beta]$ и
+\[
+    |\dot\gamma(t)|=\sqrt{\dot x(t)^2+\dot y(t)^2}\ne0
+    \quad\text{для всех }t\in[\alpha,\beta].
+\]
+\end{definition}
+Гладкие пути эквивалентны как гладкие, если репараметризация $\tau$
+принадлежит $C^1$, $\tau'(t)>0$; тогда и $\tau^{-1}\in C^1$.
+Класс этой эквивалентности называется гладкой кривой.
+
+\begin{definition}
+Путь кусочно-гладкий, если существует разбиение
+\[
+    \alpha=t_0<t_1<\cdots<t_N=\beta,
+\]
+на каждом отрезке которого ограничение пути гладкое.
+\input{images/complex/piecewise_curve}
+
+\end{definition}
+Кусочно-гладкие пути эквивалентны как кусочно-гладкие, если
+существуют разбиения их отрезков параметров на одинаковое число частей,
+и соответствующие ограничения эквивалентны как гладкие пути.
+Класс эквивалентности называется кусочно-гладкой кривой.
+
+\subsection{Определение интеграла}
+Пусть $\gamma:[\alpha,\beta]\to\mathbb C$ кусочно-гладкий,
+$[\gamma]=\gamma([\alpha,\beta])$, $f\in C([\gamma])$.
+\begin{definition}
+Интеграл функции $f$ по пути $\gamma$ определяется формулой
+\[
+    \int_\gamma f(z)\,dz
+    =\int_\alpha^\beta f(\gamma(t))\dot\gamma(t)\,dt.
+\]
+Интеграл по параметру понимается как сумма по гладким частям пути.
+\end{definition}
+
+\begin{remark}
+Интеграл является пределом интегральных сумм
+\[
+    \sum_{j=1}^N f(\gamma(\tau_j))
+    \bigl(\gamma(t_j)-\gamma(t_{j-1})\bigr),
+    \qquad \tau_j\in[t_{j-1},t_j],
+\]
+при $\max_j(t_j-t_{j-1})\to0$.
+\input{images/complex/integral_sums}
+
+\end{remark}
+Обоснование для гладкого пути: по теореме Лагранжа отдельно для
+координат
+\[
+    \gamma(t_j)-\gamma(t_{j-1})
+    =\bigl(\dot x(\theta_j)+i\dot y(\widetilde\theta_j)\bigr)
+    (t_j-t_{j-1}),
+\]
+где $\theta_j,\widetilde\theta_j\in[t_{j-1},t_j]$.
+Равномерная непрерывность $\dot x,\dot y$ на отрезке позволяет
+заменить их значения значениями в $\tau_j$ с ошибкой, стремящейся
+к нулю после суммирования. Получается обычная интегральная сумма
+для $f(\gamma(t))\dot\gamma(t)$.
+Для кусочно-гладкого пути применяем аргумент на каждой части.
+\input{images/complex/coordinate_polygon}
+
+
+Если $f=u+iv$, $\gamma=x+iy$, то
+\[
+    \int_\gamma f(z)\,dz
+    =\int_\gamma(u\,dx-v\,dy)
+    +i\int_\gamma(v\,dx+u\,dy).
+\]
+Это следует из непосредственного перемножения:
+\begin{align*}
+    (u+iv)(\dot x+i\dot y)
+    &=u\dot x-v\dot y+i(v\dot x+u\dot y),\\
+    \int_\alpha^\beta f(\gamma(t))\dot\gamma(t)\,dt
+    &=\int_\alpha^\beta(u\dot x-v\dot y)\,dt
+    +i\int_\alpha^\beta(v\dot x+u\dot y)\,dt.
+\end{align*}
+
+\subsection{Свойства интеграла по пути}
+\input{images/complex/concatenation}
+
+\begin{enumerate}
+\item \textbf{Линейность по функции.} Для $\lambda,\mu\in\mathbb C$
+\[
+    \int_\gamma(\lambda f+\mu g)\,dz
+    =\lambda\int_\gamma f\,dz+\mu\int_\gamma g\,dz.
+\]
+\item \textbf{Аддитивность по пути.}
+Пусть $\gamma_1:[\alpha_1,\beta_1]\to\mathbb C$,
+$\gamma_2:[\alpha_2,\beta_2]\to\mathbb C$,
+$\beta_1=\alpha_2$ и $\gamma_1(\beta_1)=\gamma_2(\alpha_2)$.
+Для объединённого пути
+\[
+    \gamma(t)=
+    \begin{cases}
+        \gamma_1(t),&\alpha_1\le t\le\beta_1,\\
+        \gamma_2(t),&\alpha_2\le t\le\beta_2
+    \end{cases}
+\]
+имеем $\int_\gamma f\,dz=\int_{\gamma_1}f\,dz+\int_{\gamma_2}f\,dz$.
+\item \textbf{Независимость от параметризации.}
+Если $\gamma=\widetilde\gamma\circ\tau$ --- допустимая
+кусочно-гладкая репараметризация, то
+\begin{align*}
+    \int_{\widetilde\gamma}f(z)\,dz
+    &=\int_{\alpha_1}^{\beta_1}
+        f(\widetilde\gamma(s))\widetilde\gamma'(s)\,ds\\
+    &=\int_\alpha^\beta f(\widetilde\gamma(\tau(t)))
+        \widetilde\gamma'(\tau(t))\tau'(t)\,dt
+    =\int_\gamma f(z)\,dz.
+\end{align*}
+Здесь использованы замена переменной и правило производной композиции.
+\item \textbf{Изменение ориентации.}
+Для обратного пути $\gamma^{-1}(t)=\gamma(\alpha+\beta-t)$
+\begin{align*}
+    \int_{\gamma^{-1}}f(z)\,dz
+    &=\int_\alpha^\beta f(\gamma(\alpha+\beta-t))
+        \dot\gamma(\alpha+\beta-t)(-1)\,dt\\
+    &=-\int_\alpha^\beta f(\gamma(s))\dot\gamma(s)\,ds
+    =-\int_\gamma f(z)\,dz.
+\end{align*}
+\item \textbf{Оценка интеграла.}
+Если $|f(z)|\le M$ на $[\gamma]$, то
+\[
+    \left|\int_\gamma f(z)\,dz\right|\le M L(\gamma),
+    \qquad L(\gamma)=\int_\alpha^\beta|\dot\gamma(t)|\,dt.
+\]
+Для доказательства при $J=\int_\gamma f\,dz\ne0$ положим
+$J=|J|e^{i\theta}$. Тогда
+\begin{align*}
+    |J|&=\operatorname{Re}(e^{-i\theta}J)\\
+    &=\int_\alpha^\beta\operatorname{Re}
+        \bigl(e^{-i\theta}f(\gamma(t))\dot\gamma(t)\bigr)\,dt\\
+    &\le\int_\alpha^\beta|f(\gamma(t))|\,|\dot\gamma(t)|\,dt
+    \le M L(\gamma).
+\end{align*}
+При $J=0$ оценка очевидна.
+\end{enumerate}
+
+\subsection{Первообразная и формула Ньютона--Лейбница}
+\begin{definition}
+Функция $F:D\to\mathbb C$ называется первообразной $f$ в области
+$D$, если $F'(z)=f(z)$ для всех $z\in D$.
+\end{definition}
+\begin{proposition}
+Пусть $f$ непрерывна в $D$, $F$ --- её первообразная,
+$\gamma:[\alpha,\beta]\to D$ кусочно-гладкий путь. Тогда
+\[
+    \int_\gamma f(z)\,dz=F(\gamma(\beta))-F(\gamma(\alpha)).
+\]
+\end{proposition}
+\begin{proof}
+На каждом гладком участке пути
+\[
+    f(\gamma(t))\dot\gamma(t)
+    =F'(\gamma(t))\dot\gamma(t)=\frac{d}{dt}F(\gamma(t)).
+\]
+По вещественной формуле Ньютона--Лейбница, применённой к обеим
+координатам, интеграл равен приращению $F\circ\gamma$.
+При сложении по участкам промежуточные значения сокращаются.
+\end{proof}
+\begin{example}
+Для $n\in\mathbb N\cup\{0\}$
+\[
+    \int_\gamma z^n\,dz
+    =\frac{\gamma(\beta)^{n+1}-\gamma(\alpha)^{n+1}}{n+1}.
+\]
+\end{example}

@@ -1,0 +1,295 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Лекция 5. Модель идеальной жидкости или газа}
+\subsection*{План}
+Определение жидкостей и газов; модель идеальной жидкости, уравнения
+Эйлера и притока тепла, тождество Гиббса; полная система уравнений
+и уравнения состояния; примеры уравнений состояния; несжимаемая жидкость;
+совершенный газ, энтропия и адиабата Пуассона; свободная энергия,
+энтальпия, потенциал Гиббса; термодинамические потенциалы;
+получение уравнений состояния из $u(\rho,s)$.
+
+\subsection{Жидкости и газы. Идеальная жидкость}
+Жидкости и газы --- среды, в которых в покое нет касательных напряжений:
+\[
+ \vec P_n=P_{nn}\vec n.
+\]
+\begin{theorem}
+Если во всех площадках напряжения направлены по нормали, то нормальное
+напряжение не зависит от ориентации площадки:
+\[
+ P_{nn}=-p,\qquad \vec P_n=-p\vec n,\qquad p_{ij}=-p\delta_{ij}.
+\]
+\end{theorem}
+При движении появляются касательные напряжения, связанные с вязкостью.
+В модели идеальной жидкости ими пренебрегают.
+Идеальная жидкость определяется двумя условиями: касательные напряжения
+отсутствуют и при движении; механические процессы обратимы.
+Подстановка $p_{ik}=-p\delta_{ik}$ в уравнения движения даёт
+\[
+ \frac{\partial p_{ik}}{\partial x_k}
+ =-\frac{\partial(p\delta_{ik})}{\partial x_k}
+ =-\frac{\partial p}{\partial x_i},
+ \qquad
+ \rho\frac{dv_i}{dt}=\rho F_i-\frac{\partial p}{\partial x_i}.
+\]
+Векторная форма уравнения Эйлера:
+\[
+ \rho\frac{d\vec v}{dt}=\rho\vec F-\operatorname{grad}p.
+\]
+
+\subsection{Энергия, приток тепла и тождество Гиббса}
+Для любой среды
+\[
+ \rho\frac d{dt}\left(\frac{v^2}{2}+u\right)
+ =\rho(\vec F\cdot\vec v)
+ +\frac{\partial(p_{kl}v_k)}{\partial x_l}+\rho\frac{dq}{dt}.
+\]
+Используем непрерывность $\operatorname{div}\vec v=-\rho^{-1}d\rho/dt$:
+\begin{align*}
+ \frac{\partial(p_{kl}v_k)}{\partial x_l}
+ &=-\frac{\partial(pv_l)}{\partial x_l}
+ =-p\frac{\partial v_l}{\partial x_l}-v_l\frac{\partial p}{\partial x_l}
+ =\frac p\rho\frac{d\rho}{dt}-v_l\frac{\partial p}{\partial x_l},\\
+ \rho\frac d{dt}\left(\frac{v^2}{2}+u\right)
+ &=\rho(\vec F\cdot\vec v)+\frac p\rho\frac{d\rho}{dt}
+ -v_l\frac{\partial p}{\partial x_l}+\rho\frac{dq}{dt}.
+\end{align*}
+Из общего уравнения притока тепла
+\[
+ \frac{du}{dt}=\frac1\rho p_{ik}\frac{\partial v_i}{\partial x_k}
+ +\frac{dq}{dt},\qquad
+ p_{ik}\frac{\partial v_i}{\partial x_k}
+ =-p\operatorname{div}\vec v=\frac p\rho\frac{d\rho}{dt}
+\]
+получаем для идеальной жидкости
+\[
+ \frac{du}{dt}=\frac p{\rho^2}\frac{d\rho}{dt}+\frac{dq}{dt},
+ \qquad du=\frac p{\rho^2}d\rho+dq.
+\]
+Второй закон при отсутствии трения: $Tds=dq$. Следовательно,
+\[
+ \boxed{du=\frac p{\rho^2}d\rho+Tds.}
+\]
+Это тождество Гиббса: оно справедливо во всех процессах идеальной жидкости,
+независимо от действующих сил и притоков тепла.
+
+\subsection{Полная система. Уравнения состояния}
+Шесть уравнений, общих для всех идеальных жидкостей и газов:
+\[
+ \begin{cases}
+ d\rho/dt+\rho\operatorname{div}\vec v=0,\\
+ \rho\,d\vec v/dt=\rho\vec F-\operatorname{grad}p,\\
+ du/dt=(p/\rho^2)d\rho/dt+dq/dt,\\
+ T\,ds/dt=dq/dt.
+ \end{cases}
+\]
+Неизвестных восемь: $\rho,v_i,p,u,T,s$.
+Массовая сила считается заданной; тепло определяют по закону Фурье,
+если учитывают теплопроводность, или полагают $dq=0$ (адиабатический процесс).
+Для замыкания нужны два уравнения состояния:
+\[
+ f(p,\rho,T)=0,\qquad u=u(\rho,T).
+\]
+Второе называется калорическим. Из них и тождества Гиббса можно найти
+$s=s(\rho,T)$:
+\begin{equation}
+ ds=\frac1T\frac{\partial u}{\partial T}dT
+ +\left(\frac1T\frac{\partial u}{\partial\rho}
+ -\frac p{T\rho^2}\right)d\rho.\tag{5.1}
+\end{equation}
+
+\subsection{Примеры уравнений состояния}
+\begin{enumerate}
+\item Несжимаемая жидкость:
+\[
+ \rho=\rho_0=\mathrm{const},\quad d\rho/dt=0,\quad
+ u=\int c(T)\,dT;
+\]
+$c(T)$ --- удельная теплоёмкость.
+\item Совершенный газ:
+\[
+ p=R\rho T,\qquad u=c_VT+\mathrm{const}.
+\]
+\item Газ Ван-дер-Ваальса:
+\[
+ p=\frac{R\rho T}{1-b\rho}-a\rho^2,
+ \qquad u=c_VT-a\rho+\mathrm{const}.
+\]
+$c_V$ --- удельная теплоёмкость при постоянном объёме.
+\item Слабо сжимаемая жидкость:
+\begin{gather*}
+ p=p_0+K\frac{\rho-\rho_0}{\rho_0},\\
+ u=\left(p_0+K\frac{\rho-\rho_0}{2\rho_0}\right)
+ \frac{\rho-\rho_0}{\rho_0^2}+c_VT+\mathrm{const}.
+\end{gather*}
+Для воды $\rho_0=1000\,\text{кг}/\text{м}^3$, $K=2{,}1\cdot10^9\,\text{Па}$.
+\item Твёрдое тело при больших ударных нагрузках. Уравнение Ми--Грюнайзена:
+\[
+ p=p_0+\rho\Gamma(u-u_0),\quad
+ \Gamma=f(\chi),\quad \chi=\frac{\rho-\rho_0}{\rho_0},\quad u=c_VT.
+\]
+\end{enumerate}
+Есть сотни других вариантов. При подходящем выборе независимых параметров
+для задания модели достаточно одной термодинамической функции.
+
+\subsection{Идеальная несжимаемая жидкость}
+Механические уравнения:
+\[
+ \frac{d\rho}{dt}=0,\qquad \operatorname{div}\vec v=0,\qquad
+ \frac{d\vec v}{dt}=\vec F-\frac1\rho\operatorname{grad}p.
+\]
+Термодинамические уравнения:
+\[
+ \frac{du}{dt}=\frac{dq}{dt},\qquad
+ T\frac{ds}{dt}=\frac{dq}{dt},\qquad u=u(T).
+\]
+Механическая система замкнута: скорость и давление можно рассчитывать
+без использования термодинамических уравнений.
+\[
+ du=\frac{du}{dT}dT=c(T)dT=dq,\qquad
+ u=\int c(T)dT.
+\]
+Следовательно, $c(T)$ --- теплоёмкость единицы массы.
+При $c=\mathrm{const}$ имеем $u=cT+\mathrm{const}$.
+Из тождества Гиббса
+\[
+ ds=\frac1Tdu=\frac{c(T)}T dT,\qquad
+ s=\int\frac{c(T)}T dT.
+\]
+Если $c$ не зависит от температуры, $s=c\ln T+\mathrm{const}$.
+
+\subsection{Идеальный совершенный газ. Формула Майера}
+Условия модели:
+\[
+ p_{ij}=-p\delta_{ij},\qquad p=R\rho T,\qquad
+ u=c_VT+\mathrm{const},\quad c_V=\mathrm{const}.
+\]
+Здесь $R=R_0/\mu$, $R_0$ одинаково для всех газов, $\mu$ --- молекулярный вес.
+$c_V$ --- удельная теплоёмкость при постоянном объёме частицы.
+Полная система состоит из восьми уравнений: к общей системе добавляются
+$p=R\rho T$ и $u=c_VT+\mathrm{const}$.
+\begin{center}
+\includegraphics[width=.47\linewidth]{figures/p55_heating.jpg}
+\end{center}
+При $V=\mathrm{const}$ (нагревание газа в банке с закрытой крышкой)
+\[
+ du=c_VdT=dq,\qquad c_V=\frac{dq}{dT}.
+\]
+При $p=\mathrm{const}$ крышка свободно поднимается. Тогда
+\begin{align*}
+ R\rho T&=\mathrm{const},& T\,d\rho+\rho\,dT&=0,&
+ d\rho&=-\frac\rho T dT,\\
+ c_VdT&=\frac p{\rho^2}d\rho+dq
+ =-\frac p{\rho T}dT+dq=-R\,dT+dq.
+\end{align*}
+Отсюда формула Майера и показатель адиабаты:
+\[
+ c_P=\frac{dq}{dT}=c_V+R,\qquad R=c_P-c_V,\qquad
+ \gamma=\frac{c_P}{c_V}.
+\]
+
+\subsection{Энтропия совершенного газа. Адиабата Пуассона}
+\begin{align*}
+ Tds&=c_VdT-\frac{RT}{\rho}d\rho,\\
+ ds&=c_V\frac{dT}T-R\frac{d\rho}\rho
+ =c_V\left(\frac{dT}T-\frac R{c_V}\frac{d\rho}\rho\right),\\
+ s&=c_V\ln\frac T{\rho^{\gamma-1}}+C_1
+ =c_V\ln\frac p{\rho^\gamma}+C.
+\end{align*}
+Константы определяются выбором начала отсчёта энтропии.
+Полагая $C=-c_V\ln A_1$, получаем
+\[
+ \ln\frac p{\rho^\gamma}=\ln A_1+\frac s{c_V},\qquad
+ p=A_1e^{s/c_V}\rho^\gamma.
+\]
+Это уравнение состояния выполняется всегда, во всех процессах.
+В адиабатическом процессе идеального газа в каждой частице
+$dq=0$, $ds=0$, $s=\mathrm{const}$, поэтому
+\[
+ p=A\rho^\gamma,\qquad A=A_1e^{s/c_V}=\mathrm{const}.
+\]
+Это адиабата Пуассона. Постоянная $A$ зависит от энтропии частицы
+и может различаться в разных частицах.
+
+\subsection{Свободная энергия, энтальпия и потенциал Гиббса}
+Плотности свободной энергии $F$, энтальпии $i$ и потенциала Гиббса $\Psi$:
+\begin{gather*}
+ F=u-Ts,\qquad i=u+\frac p\rho,\qquad
+ \Psi=i-Ts=u+\frac p\rho-Ts,\tag{5.2}\\
+ u=F+Ts=i-\frac p\rho=\Psi-\frac p\rho+Ts.
+\end{gather*}
+Из уравнения притока тепла и $Tds=dq$:
+\begin{align*}
+ du&=\frac p{\rho^2}d\rho+dq,\tag{5.3}\\
+ dF+Tds+s\,dT&=\frac p{\rho^2}d\rho+dq,
+ & dF&=\frac p{\rho^2}d\rho-s\,dT,\tag{5.4}\\
+ di-\frac{dp}\rho+\frac p{\rho^2}d\rho
+ &=\frac p{\rho^2}d\rho+Tds,
+ & di&=\frac{dp}\rho+dq,\tag{5.5}\\
+ d\Psi-\frac{dp}\rho+\frac p{\rho^2}d\rho+Tds+s\,dT
+ &=\frac p{\rho^2}d\rho+dq,
+ & d\Psi&=\frac{dp}\rho-s\,dT.\tag{5.6}
+\end{align*}
+Физический смысл: $p\,d\rho/\rho^2=-dA^i$ на единицу массы.
+В медленных процессах $dA^i+dA^e=0$, следовательно
+$-dA^i=dA^e=-dA$, где $dA$ --- работа системы над внешней средой.
+\[
+ dA=-du+dq,\quad\text{(5.3a)}\qquad dA=-dF-s\,dT.\quad\text{(5.4a)}
+\]
+При $dq=0$ работа равна убыли внутренней энергии;
+при $T=\mathrm{const}$ --- убыли свободной энергии.
+При $p=\mathrm{const}$ отобранное у системы тепло равно уменьшению
+энтальпии, поэтому её называют теплосодержанием.
+Для энтальпии системы часто используют $H$, для плотности --- $h$.
+
+\subsection{Термодинамические потенциалы}
+Из тождества Гиббса следует $u=u(\rho,s)$:
+\[
+ du=\frac{\partial u}{\partial\rho}d\rho+
+ \frac{\partial u}{\partial s}ds=\frac p{\rho^2}d\rho+Tds.
+\]
+Поэтому
+\[
+ \frac p{\rho^2}=\frac{\partial u}{\partial\rho},\qquad
+ T=\frac{\partial u}{\partial s}.\tag{5.7}
+\]
+Задание одной функции $u(\rho,s)$ определяет два уравнения состояния
+$p=p(\rho,s)$ и $T=T(\rho,s)$; из них получают $s=s(\rho,T)$
+и $p=p(\rho,T)$. Поэтому $u$ называют термодинамическим потенциалом.
+При $V=1/\rho$
+\[
+ p=-\frac{\partial u}{\partial V},\qquad T=\frac{\partial u}{\partial s}.
+\]
+Другие потенциалы и их естественные переменные:
+\begin{align*}
+ F&=F(\rho,T),& \frac p{\rho^2}&=\frac{\partial F}{\partial\rho},&
+ s&=-\frac{\partial F}{\partial T},\\
+ i&=i(p,s),& \frac1\rho&=\frac{\partial i}{\partial p},&
+ T&=\frac{\partial i}{\partial s},\\
+ \Psi&=\Psi(p,T),& \frac1\rho&=\frac{\partial\Psi}{\partial p},&
+ s&=-\frac{\partial\Psi}{\partial T}.
+\end{align*}
+Задание любой из этих функций определяет уравнения состояния среды.
+
+\subsection{Пример: потенциал совершенного газа}
+\[
+ i=u+\frac p\rho=c_VT+RT+\mathrm{const}=c_PT+\mathrm{const}.
+\]
+Из выражения для энтропии:
+\[
+ \ln\frac T{\rho^{\gamma-1}}-\ln A=\frac s{c_V},\qquad
+ \ln A=-C_1/c_V,\qquad T=A\rho^{\gamma-1}e^{s/c_V}.
+\]
+Получаем
+\[
+ u=c_VA\rho^{\gamma-1}e^{s/c_V}+\mathrm{const}.\tag{5.9}
+\]
+Проверка:
+\begin{align*}
+ T&=\frac{\partial u}{\partial s}=A\rho^{\gamma-1}e^{s/c_V},\\
+ \frac p{\rho^2}&=\frac{\partial u}{\partial\rho}
+ =(\gamma-1)c_VA\rho^{\gamma-2}e^{s/c_V}
+ =RA\rho^{\gamma-2}e^{s/c_V}=R\frac T\rho.
+\end{align*}
+Таким образом, восстанавливаются $p=R\rho T$ и $u=c_VT+\mathrm{const}$.

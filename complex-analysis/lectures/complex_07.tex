@@ -1,0 +1,184 @@
+% !TeX root = ../main.tex
+\section{Лекция 7. Формула Коши и степенной ряд}
+
+\subsection{Теорема Коши для неконцентрического кольца}
+Напомним: лемма Гурса даёт треугольное условие для голоморфной
+функции. Непрерывная функция с этим условием имеет первообразную
+в любом круге, целиком лежащем в её области определения.
+
+Пусть $U_1,U_2$ --- открытые круги, $\overline{U_2}\subset U_1$,
+$D=U_1\setminus\overline{U_2}$, $\overline D\subset G$,
+$f\in\mathcal O(G)$. Докажем
+\[
+    \int_{\partial^+D}f(z)\,dz=0.
+\]
+Обозначим радиусы $U_1,U_2$ через $R,r$.
+По компактности границы можно выбрать $d>0$ так, чтобы каждый
+круг радиуса $d$ с центром на $\partial U_1\cup\partial U_2$
+лежал в $G$, а приближающие многоугольники оставались разделёнными.
+Например, при $G\ne\mathbb C$ можно взять $d$ меньше
+\[
+    \frac12\min\{\operatorname{dist}(\partial D,\mathbb C\setminus G),
+       \operatorname{dist}(\partial U_1,\partial U_2)\}.
+\]
+Впишем в $\partial U_1$ правильный $N$-угольник $P_{1N}$.
+Выберем $N$ настолько большим, чтобы
+\[
+    R\bigl(1-\cos(\pi/N)\bigr)<d,\qquad \frac{2\pi R}{N}<d,
+\]
+и $\overline{U_2}\subset P_{1N}$.
+Длина хорды равна $2R\sin(\pi/N)\le2\pi R/N$.
+Каждая малая дуга и соответствующая хорда лежат в одном из кругов,
+где у $f$ есть первообразная. По формуле Ньютона--Лейбница их
+интегралы совпадают. Следовательно,
+\[
+    \int_{\partial^+U_1}f\,dz=\int_{\partial^+P_{1N}}f\,dz.
+\]
+Аналогично опишем около $\partial U_2$ правильный $N$-угольник
+$P_{2N}$. При увеличении $N$ его стороны и соответствующие дуги
+также помещаются в указанные круги, поэтому
+\[
+    \int_{\partial^-U_2}f\,dz=\int_{\partial^-P_{2N}}f\,dz.
+\]
+Здесь достаточно увеличить $N$ ещё раз так, чтобы
+\[
+    2r\tan(\pi/N)<d,\qquad r\bigl(1/\cos(\pi/N)-1\bigr)<d.
+\]
+Длина описанной стороны и её максимальное отклонение от окружности
+тогда малы, поскольку обе указанные величины стремятся к нулю. Тогда $\overline{P_{2N}}\subset P_{1N}$ и всё замкнутое
+многоугольное кольцо содержится в $G$.
+Разобьём его на треугольники. Интеграл по границе каждого равен
+нулю по лемме Гурса, а интегралы по общим сторонам сокращаются.
+Итак,
+\[
+    \int_{\partial^+D}f\,dz
+    =\int_{\partial^+P_{1N}}f\,dz
+        +\int_{\partial^-P_{2N}}f\,dz=0.
+\]
+
+\input{images/complex/ring_approximation}
+
+\subsection{Интегральная формула Коши для круга}
+
+\begin{theorem}
+Пусть $U=\{z:|z-a|<R\}$, $\overline U\subset G$,
+$f\in\mathcal O(G)$. Для любого $z_0\in U$
+\[
+    f(z_0)=\frac1{2\pi i}\int_{\partial^+U}
+        \frac{f(z)}{z-z_0}\,dz.
+\]
+\end{theorem}
+\begin{proof}
+Возьмём малый круг $U_r=\{z:|z-z_0|<r\}$,
+$\overline{U_r}\subset U$. Функция $f(z)/(z-z_0)$ голоморфна
+в окрестности замкнутого кольца, поэтому
+\[
+    \int_{\partial^+U}\frac{f(z)}{z-z_0}\,dz
+    =\int_{\partial^+U_r}\frac{f(z)}{z-z_0}\,dz.
+\]
+По параметризации $z=z_0+re^{it}$, $0\le t\le2\pi$,
+\[
+    \int_{\partial^+U_r}\frac{dz}{z-z_0}
+    =\int_0^{2\pi}i\,dt=2\pi i.
+\]
+Следовательно,
+\begin{align*}
+    \left|\frac1{2\pi i}\int_{\partial^+U}
+        \frac{f(z)}{z-z_0}\,dz-f(z_0)\right|
+    &=\left|\frac1{2\pi i}\int_{\partial^+U_r}
+        \frac{f(z)-f(z_0)}{z-z_0}\,dz\right|\\
+    &\le\frac1{2\pi}\,
+        \frac{\max_{|z-z_0|=r}|f(z)-f(z_0)|}{r}\,2\pi r\\
+    &=\max_{|z-z_0|=r}|f(z)-f(z_0)|\longrightarrow0.
+\end{align*}
+Левая часть не зависит от $r$, поэтому равна нулю.
+\input{images/complex/cauchy_circle}
+
+\end{proof}
+
+\subsection{Равномерная сходимость рядов функций}
+Ряд $\sum_{n=1}^\infty f_n(z)$ функций $f_n:E\to\mathbb C$
+равномерно сходится на $E$ к $f$, если
+\[
+    \forall\varepsilon>0\ \exists N(\varepsilon)\in\mathbb N\
+    \forall n>N(\varepsilon)\ \forall z\in E:\quad
+    \left|\sum_{j=1}^n f_j(z)-f(z)\right|<\varepsilon.
+\]
+
+\begin{proposition}[Мажорантный признак Вейерштрасса]
+Если $|f_n(z)|\le M_n$ для всех $z\in E$ и
+$\sum_{n=1}^\infty M_n<\infty$, то $\sum f_n$ равномерно
+сходится на $E$.
+\end{proposition}
+\begin{proof}
+Для любых $m\ge1$
+\[
+    \left|\sum_{j=1}^{n+m}f_j(z)-\sum_{j=1}^n f_j(z)\right|
+    \le\sum_{j=n+1}^{n+m}M_j\le\sum_{j=n+1}^\infty M_j\to0.
+\]
+Оценка не зависит от $z$ и $m$. По полноте $\mathbb C$ частичные
+суммы сходятся в каждой точке; переход к пределу по $m$ даёт
+равномерную оценку остатка.
+\end{proof}
+
+\begin{proposition}[Почленное интегрирование]
+Пусть $\gamma$ кусочно-гладкий путь, $f_n\in C([\gamma])$,
+а $\sum f_n$ равномерно сходится на $[\gamma]$ к $f$.
+Тогда
+\[
+    \int_\gamma f(z)\,dz=\sum_{n=1}^\infty\int_\gamma f_n(z)\,dz.
+\]
+\end{proposition}
+\begin{proof}
+Равномерный предел непрерывных функций непрерывен. Кроме того,
+\[
+    \left|\int_\gamma f\,dz-\sum_{j=1}^n\int_\gamma f_j\,dz\right|
+    \le L(\gamma)\max_{z\in[\gamma]}
+        \left|f(z)-\sum_{j=1}^nf_j(z)\right|\to0.
+\]
+\end{proof}
+
+\subsection{Разложение голоморфной функции в степенной ряд}
+\begin{theorem}
+Пусть $f$ голоморфна в $U=\{z:|z-a|<R\}$.
+Для $n=0,1,2,\ldots$ и $0<r<R$ положим
+\[
+    c_n(r)=\frac1{2\pi i}\int_{|z-a|=r}^{+}
+        \frac{f(z)}{(z-a)^{n+1}}\,dz.
+\]
+Тогда $c_n(r)$ не зависит от $r$ и
+\[
+    f(z)=\sum_{n=0}^\infty c_n(z-a)^n,\qquad |z-a|<R.
+\]
+\end{theorem}
+\begin{proof}
+Для $0<r_1<r_2<R$ теорема Коши в кольце даёт
+\[
+    \int_{|z-a|=r_2}^{+}\frac{f(z)}{(z-a)^{n+1}}\,dz
+    -\int_{|z-a|=r_1}^{+}\frac{f(z)}{(z-a)^{n+1}}\,dz=0.
+\]
+Это доказывает независимость от $r$.
+Фиксируем $z\in U$ и выберем $r$ так, чтобы $|z-a|<r<R$.
+По формуле Коши
+\[
+    f(z)=\frac1{2\pi i}\int_{|s-a|=r}^{+}\frac{f(s)}{s-z}\,ds.
+\]
+На окружности интегрирования
+\begin{align*}
+    \frac1{s-z}
+    &=\frac1{s-a}\frac1{1-(z-a)/(s-a)}\\
+    &=\sum_{n=0}^\infty\frac{(z-a)^n}{(s-a)^{n+1}}.
+\end{align*}
+Поскольку
+\[
+    \left|\frac{f(s)(z-a)^n}{(s-a)^{n+1}}\right|
+    \le\max_{|s-a|=r}|f(s)|\,\frac{|z-a|^n}{r^{n+1}},
+\]
+а справа члены сходящейся геометрической прогрессии, ряд равномерно
+сходится по $s$. Интегрируя почленно, получаем
+\[
+    f(z)=\sum_{n=0}^\infty(z-a)^n\frac1{2\pi i}
+        \int_{|s-a|=r}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds
+    =\sum_{n=0}^\infty c_n(z-a)^n.
+\]
+\end{proof}

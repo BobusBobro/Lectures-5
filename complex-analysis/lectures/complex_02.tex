@@ -1,0 +1,219 @@
+% !TeX root = ../main.tex
+\section{Лекция 2. Голоморфность, конформность и сфера Римана}
+
+\subsection{Напоминание}
+Для функций в проколотой окрестности $z_0$ запись $f(z)=o(g(z))$
+при $z\to z_0$ означает
+\[
+    \forall\varepsilon>0\ \exists\delta>0:\quad
+    0<|z-z_0|<\delta\ \Longrightarrow\ |f(z)|\le\varepsilon|g(z)|.
+\]
+Если $g$ не обращается в нуль, это равносильно $f(z)/g(z)\to0$.
+
+Для отображения $\mathbf f:U\subset\mathbb R^3\to\mathbb R^3$
+выражение $(\mathbf f(\mathbf r)-\mathbf f(\mathbf r_0))
+/(\mathbf r-\mathbf r_0)$ не определено как обычное деление векторов.
+Вместо него рассматривается линейная часть приращения.
+В конспекте поставлено упражнение: описать все отображения класса $C^1$
+на $(-\varepsilon,\varepsilon)^3$, для которых
+\[
+    \mathbf f(\mathbf r)-\mathbf f(\mathbf r_0)
+    =\alpha(\mathbf r_0)(\mathbf r-\mathbf r_0)
+        +o(\|\mathbf r-\mathbf r_0\|)
+\]
+при всех $\mathbf r_0\in(-\varepsilon,\varepsilon)^3$.
+
+\subsection{Голоморфные и конформные функции}
+\begin{definition}
+Функция $f$ голоморфна в точке $z_0\in\mathbb C$, если она комплексно
+дифференцируема в некоторой окрестности $z_0$.
+Она голоморфна в области $D$, если голоморфна в каждой точке $D$.
+Класс таких функций обозначается $\mathcal O(D)$.
+\end{definition}
+\begin{definition}
+Функция $f$ конформна в точке $z_0$, если она голоморфна в $z_0$ и
+$f'(z_0)\ne0$. Функция конформна в области $D$, если она конформна
+в каждой точке $D$ и биективна как отображение $D\to f(D)$.
+\end{definition}
+
+\subsection{Геометрический смысл производной}
+Пусть $f=u+iv$ вещественно принадлежит $C^1(U(z_0))$ и
+существует $f'(z_0)\ne0$. Пусть
+\[
+    \gamma:[-\delta,\delta]\to U(z_0),\qquad
+    \gamma(t)=x(t)+iy(t),\quad x,y\in C^1,
+\]
+причём $\gamma(0)=z_0$, $\dot\gamma(0)\ne0$.
+Положим $\Gamma(t)=f(\gamma(t))=\alpha(t)+i\beta(t)$.
+Тогда
+\[
+    \dot\Gamma(0)=f'(z_0)\dot\gamma(0).
+\]
+Действительно, при $\Delta t\to0$
+\begin{align*}
+    \gamma(\Delta t)&=z_0+\dot\gamma(0)\Delta t+o(|\Delta t|),\\
+    f(\gamma(\Delta t))
+    &=f(z_0)+f'(z_0)\bigl(\dot\gamma(0)\Delta t+o(|\Delta t|)\bigr)
+        +o(|\gamma(\Delta t)-z_0|)\\
+    &=f(z_0)+f'(z_0)\dot\gamma(0)\Delta t+o(|\Delta t|).
+\end{align*}
+Здесь использовано $|\gamma(\Delta t)-z_0|=O(|\Delta t|)$.
+Следовательно,
+\[
+    |\dot\Gamma(0)|=|f'(z_0)|\,|\dot\gamma(0)|,\qquad
+    \arg\dot\Gamma(0)\equiv\arg f'(z_0)+\arg\dot\gamma(0)\pmod{2\pi}.
+\]
+Модуль производной --- коэффициент растяжения касательных векторов,
+её аргумент --- угол их поворота. Поэтому сохраняются ориентированные
+углы между гладкими путями с ненулевыми касательными.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.8]
+    \draw plot[smooth cycle] coordinates {(-1,-.8) (-1.4,.4) (-.6,1.1)
+        (.7,1) (1,.2) (.7,-.8)};
+    \draw[->] (-.8,-.3) to[bend left=25] (.5,.6);
+    \fill (0,0) circle (1.4pt) node[below] {$z_0$};
+    \draw[->,thick] (0,0)--(.7,.65) node[right] {$\dot\gamma(0)$};
+    \draw[->] (1.5,.3)--(3,.3) node[midway,above] {$f$};
+    \begin{scope}[xshift=5cm]
+        \draw plot[smooth cycle] coordinates {(-1.3,-.8) (-1.4,.6)
+            (-.3,1.1) (1.2,.7) (1.1,-.6) (0,-1)};
+        \draw[->] (-.6,-.7) to[bend right=22] (.3,.8);
+        \fill (0,0) circle (1.4pt) node[left] {$f(z_0)$};
+        \draw[->,thick] (0,0)--(.3,1) node[right] {$\dot\Gamma(0)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Производная сложной функции}
+Пусть $f$ определена в окрестности $z_0$, существует $f'(z_0)$,
+$w_0=f(z_0)$, а $g$ определена в окрестности $w_0$ и имеет производную
+$g'(w_0)$. Тогда в некоторой окрестности $z_0$ определена
+$F=g\circ f$ и
+\[
+    F'(z_0)=g'(f(z_0))f'(z_0).
+\]
+\begin{proof}
+Непрерывность $f$ в $z_0$ обеспечивает определённость композиции в
+достаточно малой окрестности. Имеем
+\begin{align*}
+    F(z)-F(z_0)
+    &=g(f(z))-g(f(z_0))\\
+    &=g'(w_0)(f(z)-f(z_0))+o(|f(z)-f(z_0)|)\\
+    &=g'(w_0)f'(z_0)(z-z_0)+o(|z-z_0|).
+\end{align*}
+Последний переход использует
+$f(z)-f(z_0)=f'(z_0)(z-z_0)+o(|z-z_0|)=O(|z-z_0|)$.
+\end{proof}
+
+\subsection{Производная обратной функции}
+\begin{theorem}
+Пусть $D,G\subset\mathbb C$ --- области, $f:D\to G$ --- гомеоморфизм,
+$z_0\in D$, существует $f'(z_0)\ne0$.
+Тогда для $g=f^{-1}$ существует
+\[
+    g'(f(z_0))=\frac1{f'(z_0)}.
+\]
+\end{theorem}
+\begin{proof}
+Положим $w_0=f(z_0)$. При $w=f(z)$ и $w\ne w_0$
+\[
+    \frac{g(w)-g(w_0)}{w-w_0}
+    =\frac{z-z_0}{f(z)-f(z_0)}\longrightarrow\frac1{f'(z_0)}.
+\]
+Обоснуем замену предельной переменной. Для любого $\varepsilon>0$
+найдётся $\delta>0$, при котором
+\[
+    0<|z-z_0|<\delta\ \Longrightarrow\
+    \left|\frac{z-z_0}{f(z)-f(z_0)}-\frac1{f'(z_0)}\right|<\varepsilon.
+\]
+Из непрерывности $g$ и её инъективности следует существование
+$\widetilde\delta>0$ такого, что
+\[
+    0<|w-w_0|<\widetilde\delta\ \Longrightarrow\
+    0<|g(w)-g(w_0)|<\delta.
+\]
+Это и доказывает утверждение.
+\end{proof}
+
+\subsection{Расширенная комплексная плоскость}
+\begin{definition}
+Расширенная комплексная плоскость, или сфера Римана, --- множество
+$\overline{\mathbb C}=\mathbb C\cup\{\infty\}$.
+Окрестности $\infty$ имеют вид
+\[
+    \{z\in\mathbb C:|z|>R\}\cup\{\infty\},\qquad R>0.
+\]
+\end{definition}
+Топологические понятия распространяются на $\overline{\mathbb C}$.
+В частности,
+\[
+    z_n\to\infty\quad\Longleftrightarrow\quad
+    \forall R>0\ \exists N(R)\ \forall n>N(R):\ |z_n|>R.
+\]
+
+\subsubsection{Стереографическая проекция}
+Рассмотрим сферу
+\[
+    S:\quad\xi^2+\eta^2+(\zeta-\tfrac12)^2=\tfrac14,
+    \qquad N=(0,0,1).
+\]
+Точку $z=x+iy$ плоскости отождествим с $(x,y,0)$.
+Прямая через $N$ и эту точку имеет параметризацию
+\[
+    (\xi,\eta,\zeta)=(0,0,1)+t(x,y,-1),
+    \qquad\xi=tx,\quad\eta=ty,\quad\zeta=1-t.
+\]
+После подстановки в уравнение сферы
+\begin{align*}
+    t^2x^2+t^2y^2+(1-t)^2-(1-t)&=0,\\
+    t^2(x^2+y^2+1)-t&=0.
+\end{align*}
+Корень $t=0$ соответствует $N$ и не используется для конечной точки.
+Другой корень даёт
+\[
+    \operatorname{Ster}(z)=
+    \left(\frac{x}{1+x^2+y^2},
+    \frac{y}{1+x^2+y^2},\frac{x^2+y^2}{1+x^2+y^2}\right).
+\]
+Обратные формулы:
+\[
+    x=\frac\xi{1-\zeta},\qquad y=\frac\eta{1-\zeta}.
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+    \draw[->] (-1.8,0)--(2,0) node[right] {$\xi$};
+    \draw[->] (-.8,-.8)--(1.5,1.5) node[right] {$\eta$};
+    \draw[->] (0,-.3)--(0,2.9) node[above] {$\zeta$};
+    \draw (0,1.15) circle (1.15);
+    \draw[dashed] (-1.15,1.15) arc (180:0:1.15 and .3);
+    \draw (-1.15,1.15) arc (180:360:1.15 and .3);
+    \coordinate (N) at (0,2.3); \coordinate (Z) at (1.8,0);
+    \draw (N)--(Z);
+    \fill (N) circle (1.3pt) node[left] {$N$};
+    \fill (Z) circle (1.3pt) node[below] {$z=(x,y)$};
+    \fill (1.116,.874) circle (1.3pt) node[right] {$\operatorname{Ster}(z)$};
+\end{tikzpicture}
+\end{center}
+Так как $x^2+y^2=|z|^2$,
+\[
+    \{|z|=R\}\longmapsto\left\{\zeta=\frac{R^2}{1+R^2}\right\},
+    \qquad
+    \{|z|>R\}\longmapsto
+    \left\{\frac{R^2}{1+R^2}<\zeta<1\right\}\cap S.
+\]
+Полагая $\operatorname{Ster}(\infty)=N$, получаем гомеоморфизм
+$\overline{\mathbb C}\to S$.
+\input{images/complex/exterior_neighborhood}
+
+
+\subsubsection{Голоморфность и конформность в бесконечности}
+Функция $f$, определённая в окрестности $\infty$, голоморфна
+(соответственно конформна) в $\infty$, если $g(z)=f(1/z)$ голоморфна
+(соответственно конформна) в $0$.
+Если $f$ принимает значение $\infty$ в $z_0$, для проверки голоморфности
+и конформности используют функцию $1/f(z)$ в окрестности $z_0$.
+Здесь $1/\infty=0$, $1/0=\infty$.
+В частности, при $f(\infty)=\infty$ рассматривают
+\[
+    \frac1{f(1/z)}\quad\text{в точке }z=0.
+\]

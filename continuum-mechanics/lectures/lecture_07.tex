@@ -1,0 +1,173 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Лекция 7. Интеграл Коши--Лагранжа. Теоремы о вихрях}
+\subsection{Потенциальные течения. Интеграл Коши--Лагранжа}
+Движение потенциально, если $\vec v=\operatorname{grad}\varphi$.
+Тогда $\vec\omega=\tfrac12\operatorname{rot}\vec v=0$:
+движение безвихревое. Обратно, безвихревое движение локально потенциально.
+Интеграл Коши--Лагранжа относится и к неустановившемуся движению.
+Условия его вывода:
+\begin{enumerate}
+\item жидкость идеальная;
+\item движение баротропное: во всём потоке $\rho=\rho(p)$,
+либо жидкость несжимаемая и однородная;
+\item массовые силы потенциальны: $\vec F=\operatorname{grad}W$;
+\item движение потенциально: $\vec v=\operatorname{grad}\varphi$.
+\end{enumerate}
+Вводим $P(p)=\int dp/\rho(p)$, так что
+$\operatorname{grad}P=\rho^{-1}\operatorname{grad}p$.
+Уравнение Громеки--Лэмба принимает вид
+\[
+ \frac{\partial\vec v}{\partial t}+\operatorname{grad}\frac{v^2}{2}
+ =-\operatorname{grad}P+\operatorname{grad}W.
+\]
+Поскольку $\partial_t\vec v=\operatorname{grad}(\partial_t\varphi)$,
+\[
+ \operatorname{grad}\left(\frac{\partial\varphi}{\partial t}
+ +\frac{v^2}{2}+P-W\right)=0,
+ \qquad
+ \boxed{\frac{\partial\varphi}{\partial t}+\frac{v^2}{2}+P-W=f(t).}
+\]
+Функция $f(t)$ определяется, если в одной точке потока известны величины
+левой части. При установившемся потенциальном движении можно выбрать
+потенциал с $\partial_t\varphi=0$; тогда $f=C=\mathrm{const}$ и
+\[
+ \frac{v^2}{2}+P-W=C.
+\]
+Форма совпадает с интегралом Бернулли, но здесь соотношение выполняется
+во всей области; $P$ и $C$ одни и те же во всём потоке.
+
+\subsection{Теорема Лагранжа. Причины возникновения вихрей}
+\begin{theorem}[Лагранж]
+Если жидкость идеальна, движение баротропно и непрерывно
+(нет ударных волн и других поверхностей разрыва), а массовые силы
+потенциальны, то потенциальность в некоторый момент сохраняется
+в прошлом и в дальнейшем в рассматриваемой части жидкости.
+\end{theorem}
+При $t=t_0$ имеем $\vec v=\operatorname{grad}\varphi_0$.
+Из уравнения Громеки--Лэмба
+\[
+ \left.\frac{\partial\vec v}{\partial t}\right|_{t_0}
+ =\left.\operatorname{grad}\left(-\frac{v^2}{2}-P+W\right)\right|_{t_0}.
+\]
+При малом $\Delta t$ разложение Тейлора даёт
+\[
+ \vec v(t_0+\Delta t)=
+ \operatorname{grad}\left[\varphi_0+
+ \left.\left(-\frac{v^2}{2}-P+W\right)\right|_{t_0}\Delta t\right]
+ +o(\Delta t).
+\]
+Знак $\Delta t$ может быть любым. Полное доказательство сохранения
+потенциальности через циркуляцию приведено ниже.
+В частности, движения, начинающиеся из покоя, потенциальны
+при выполнении условий теоремы: сначала $\vec v=0$ и $\vec\omega=0$.
+
+Вихри могут возникать при нарушении условий:
+\begin{enumerate}
+\item непотенциальные массовые силы, например сила Кориолиса
+$\vec F_{\text{кор}}=-2[\vec\Omega\times\vec v]$,
+где $\vec\Omega$ --- угловая скорость системы координат;
+она вызывает вихревые движения в океанах и атмосфере;
+\item небаротропное движение: $\rho=\rho(p,T)$;
+\item ударные волны и другие поверхности разрыва скорости;
+\item вязкость.
+\end{enumerate}
+\begin{center}\includegraphics[width=\linewidth]{figures/p76_vortices.jpg}\end{center}
+
+\subsection{Циркуляция скорости. Формула Стокса}
+\[
+ \Gamma_C=\oint_C v_l\,dl=\oint_C\vec v\cdot d\vec r.
+\]
+$v_l$ --- проекция скорости на касательную, $l$ --- расстояние вдоль
+контура, $d\vec r$ --- вектор элемента $dl$.
+Если контур $C$ ограничивает поверхность $\Sigma$, на которой скорость
+непрерывна и дифференцируема, то по формуле Стокса
+\[
+ \Gamma_C=\int_\Sigma(\operatorname{rot}\vec v)_n\,d\sigma
+ =2\int_\Sigma\omega_n\,d\sigma.\tag{7.1}
+\]
+\begin{center}\includegraphics[width=.82\linewidth]{figures/p77_stokes.jpg}\end{center}
+\begin{theorem}[Жуковский]
+Подъёмная сила на единицу длины бесконечного профиля в потоке идеальной
+жидкости, набегающей со скоростью $v_\infty$, равна
+$F=-\rho\Gamma v_\infty$, где $\Gamma$ --- циркуляция вокруг профиля.
+\end{theorem}
+
+\subsection{Теорема Томсона}
+\begin{theorem}
+Пусть жидкость идеальна, движение баротропно и непрерывно,
+массовые силы потенциальны, а замкнутый контур $C$ жидкий,
+то есть состоит из одних и тех же движущихся частиц. Тогда
+\[
+ \frac{d\Gamma_C}{dt}=0.
+\]
+\end{theorem}
+\begin{proof}
+Сначала для любого жидкого контура докажем
+\[
+ \frac d{dt}\oint_C\vec v\cdot d\vec r=\oint_C\vec a\cdot d\vec r.
+\]
+Перейдём к лагранжевым координатам $\xi_i$: контур в них неизменен,
+$\vec v=\vec v(t,\xi_i)$, $\vec a=\partial_t\vec v$,
+$d\vec r=(\partial\vec r/\partial\xi_i)d\xi_i$. Поэтому
+\[
+ \partial_t\left(\frac{\partial\vec r}{\partial\xi_i}\right)
+ =\frac{\partial\vec v}{\partial\xi_i},\qquad
+ \partial_t(d\vec r)=d\vec v.
+\]
+Дифференцируя интеграл, получаем
+\begin{align*}
+ \frac d{dt}\oint_C\vec v\cdot d\vec r
+ &=\oint_C\vec a\cdot d\vec r+\oint_C\vec v\cdot d\vec v\\
+ &=\oint_C\vec a\cdot d\vec r+\oint_Cd(v^2/2)
+ =\oint_C\vec a\cdot d\vec r.
+\end{align*}
+При условиях теоремы уравнение Эйлера даёт
+$\vec a=\operatorname{grad}W-\operatorname{grad}P$.
+Следовательно,
+\begin{align*}
+ \oint_C\vec a\cdot d\vec r
+ &=\oint_C\left(\frac{\partial W}{\partial l}
+ -\frac{\partial P}{\partial l}\right)dl
+ =\oint_Cd(W-P)=0.
+\end{align*}
+\end{proof}
+
+\subsection{Ещё одна теорема Лагранжа}
+\begin{proof}[Доказательство сохранения потенциальности]
+При $t=t_0$ движение потенциально в рассматриваемом материальном объёме,
+поэтому циркуляция по любому замкнутому контуру $C_0$ в нём равна нулю.
+Предположим, что при $t=t_1$ в некоторой точке $A$ этого объёма
+$\vec\omega_1\ne0$. Выберем малую площадку $\Sigma$, перпендикулярную
+$\vec\omega_1$, с нормалью по этому вектору. Тогда $\omega_n(A)>0$,
+а по непрерывности $\omega_n>0$ на достаточно малой площадке.
+По Стоксу циркуляция по её границе $C$ положительна.
+Частицы контура $C$ при $t_0$ образовывали контур $C_0$.
+По теореме Томсона $\Gamma_C=\Gamma_{C_0}=0$ --- противоречие.
+Следовательно, $\vec\omega=0$ при $t_1$. Аргумент применим
+как при $t_1>t_0$, так и при $t_1<t_0$.
+Более того, для любого замкнутого материального контура сохраняется
+нулевая циркуляция; интеграл скорости между точками не зависит от пути,
+что и задаёт однозначный потенциал.
+\end{proof}
+\begin{center}\includegraphics[width=.85\linewidth]{figures/p80_contours.jpg}\end{center}
+
+\subsection{Потенциальное течение несжимаемой жидкости}
+\[
+ \operatorname{div}\vec v=0,\qquad
+ v_x=\varphi_x,\quad v_y=\varphi_y,\quad v_z=\varphi_z
+ \quad\Longrightarrow\quad
+ \varphi_{xx}+\varphi_{yy}+\varphi_{zz}=\Delta\varphi=0.
+\]
+$\Delta=\partial_x^2+\partial_y^2+\partial_z^2$ --- оператор Лапласа.
+Его решения называют гармоническими функциями.
+На твёрдой поверхности выполняется непроницаемость:
+\[
+ v_n=v_{n\,\text{гр}},\qquad
+ \left.\frac{\partial\varphi}{\partial n}\right|_{\text{гр}}
+ =v_{n\,\text{гр}}.
+\]
+Это задача Неймана: внутренняя --- для жидкости в сосуде,
+внешняя --- для обтекания тела, с дополнительным условием скорости
+на бесконечности. Для неподвижного тела $\partial_n\varphi=0$.
+\begin{center}\includegraphics[width=.9\linewidth]{figures/p81_neumann.jpg}\end{center}

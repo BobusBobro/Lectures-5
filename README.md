@@ -1,0 +1,79 @@
+# Лекции
+
+Общий репозиторий конспектов. Каждый предмет — отдельный независимый
+LaTeX-проект в собственной папке.
+
+| Предмет | Готовый PDF | Исходники | Замечания к материалу |
+| --- | --- | --- | --- |
+| Комплексный анализ | [Читать PDF](complex-analysis/lectures.pdf) | [Открыть](complex-analysis/) | [Замечания](complex-analysis/complex_analysis_notes.md) |
+| Механика сплошных сред | [Читать PDF](continuum-mechanics/lectures.pdf) | [Открыть](continuum-mechanics/) | [Замечания](continuum-mechanics/mss_notes.md) |
+
+## Структура
+
+```text
+Лекции/
+├── AGENTS.md
+├── CONTRIBUTING.md
+├── scripts/
+├── complex-analysis/
+│   ├── main.tex
+│   ├── preamble.tex
+│   ├── latexmkrc
+│   ├── lectures/
+│   ├── images/
+│   └── lectures.pdf
+└── continuum-mechanics/
+    ├── main.tex
+    ├── preamble.tex
+    ├── latexmkrc
+    ├── lectures/
+    ├── images/
+    └── lectures.pdf
+```
+
+## Ubuntu: установка и сборка
+
+```bash
+bash scripts/setup-ubuntu.sh
+```
+
+Установка TeX Live требует sudo. Затем сборка всех предметов:
+
+```bash
+bash scripts/build.sh
+```
+
+Или одного предмета:
+
+```bash
+bash scripts/build.sh complex-analysis
+bash scripts/build.sh continuum-mechanics
+```
+
+Результат каждого проекта — `build/main.pdf`, его копия для публикации —
+`lectures.pdf` в папке этого предмета. LaTeX Workshop в VS Code собирает
+`build/main.pdf`; для обновления публикуемой копии используйте скрипт выше.
+
+В репозиторий включены исходники, необходимые рисунки, настройки и конечные
+PDF. Оригинальные сканы и фотографии в `sources/`, промежуточные слайды,
+ZIP-архивы и временные файлы сборки сохранены локально и исключены из Git.
+Они не требуются для компиляции. Оговорки к исходному материалу находятся
+в файлах замечаний по каждому предмету.
+
+## Совместная работа
+
+Порядок внесения изменений описан в [CONTRIBUTING.md](CONTRIBUTING.md).
+Публичный репозиторий доступен для чтения всем. Приглашённые collaborators
+могут отправлять ветки; остальные участники предлагают изменения через fork
+и Pull Request. Приглашения: Settings → Collaborators → Add people.
+
+## Автоматическая сборка
+
+GitHub Actions собирает все предметы при push и в Pull Request. Результаты
+можно скачать в разделе Actions. После изменений в main успешно собранные
+`lectures.pdf` автоматически сохраняются в репозиторий отдельным коммитом.
+Если сборка не удалась, опубликованные PDF не заменяются.
+
+Новый предмет добавляется как папка верхнего уровня со своими `main.tex`,
+`preamble.tex`, `latexmkrc`, лекциями и рисунками. Общий скрипт найдёт его
+автоматически; добавьте ссылку на предмет в таблицу выше.

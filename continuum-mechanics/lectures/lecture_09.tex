@@ -1,0 +1,198 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Лекция 9. Плоские потенциальные течения. Комплексная переменная}
+\subsection{Плоские течения}
+Течение называется плоским, или плоскопараллельным, если скорости
+параллельны некоторой плоскости, а характеристики движения не зависят
+от расстояния до неё. При выборе плоскости $xy$
+\[
+ v_z=0,\qquad v_x=v_x(x,y,t),\qquad v_y=v_y(x,y,t).
+\]
+Примеры: обтекание средней части длинного крыла вдали от фюзеляжа
+и конца крыла; обтекание высокого здания ветром; обтекание опоры моста
+вдали от дна и поверхности воды.
+\begin{center}\includegraphics[width=.9\linewidth]{figures/f33_plane.jpg}\end{center}
+
+\subsection{Функция тока}
+Для плоского течения несжимаемой жидкости
+\[
+ \frac{\partial v_x}{\partial x}+\frac{\partial v_y}{\partial y}=0,
+ \qquad \frac{\partial v_x}{\partial x}
+ =\frac{\partial(-v_y)}{\partial y}.\tag{9.1}
+\]
+Рассмотрим форму $v_xdy-v_ydx$. Математическое условие полного
+дифференциала $A\,dx+B\,dy=df$: $\partial_yA=\partial_xB$.
+Оно выполнено в силу непрерывности, поэтому локально можно ввести $\psi$:
+\[
+ v_xdy-v_ydx=d\psi=\psi_xdx+\psi_ydy,
+ \qquad v_x=\psi_y,\quad v_y=-\psi_x.\tag{9.2}
+\]
+$\psi(x,y,t)$ называется функцией тока.
+Течение при этом может быть безвихревым или вихревым:
+\[
+ \omega_x=\omega_y=0,\qquad
+ \omega_z=\frac12(\partial_xv_y-\partial_yv_x)
+ =-\frac12(\psi_{xx}+\psi_{yy})=-\frac12\Delta\psi.
+\]
+\begin{center}\includegraphics[width=.25\linewidth]{figures/f34_vortex.jpg}\end{center}
+
+\subsection{Механический смысл функции тока}
+Первое свойство: $\psi$ постоянно на линиях тока. Действительно,
+$d\vec r=(dx,dy)$ направлен по скорости, откуда
+\[
+ \frac{dx}{v_x}=\frac{dy}{v_y},\qquad
+ v_ydx-v_xdy=-\psi_xdx-\psi_ydy=-d\psi=0.
+\]
+Второе свойство: расход через линию $AB$ на единицу высоты равен
+$\psi(B)-\psi(A)$.
+\begin{center}\includegraphics[width=.55\linewidth]{figures/f35_flux.jpg}\end{center}
+Поверхность $\Sigma$ имеет направляющую $AB$ и единичную высоту:
+\[
+ Q=\int_\Sigma v_n\,d\sigma=\int_A^Bv_n\,dl,\quad
+ v_n=v_xn_x+v_yn_y.
+\]
+Если $n_x=\cos\theta$, $n_y=\sin\theta$, то
+$dy=dl\cos\theta$, $dx=-dl\sin\theta$. Следовательно,
+\begin{align*}
+ Q&=\int_A^B(v_x\cos\theta+v_y\sin\theta)dl
+ =\int_A^B(v_xdy-v_ydx)\\
+ &=\int_A^B(\psi_xdx+\psi_ydy)=\int_A^Bd\psi=\psi(B)-\psi(A).
+\end{align*}
+
+\subsection{Уравнения Лапласа для потенциала и функции тока}
+В потенциальном плоском течении несжимаемой жидкости
+\[
+ v_x=\varphi_x,\quad v_y=\varphi_y,\quad\text{(9.3)}\qquad
+ v_x=\psi_y,\quad v_y=-\psi_x.\quad\text{(9.4)}
+\]
+Непрерывность вместе с (9.3) даёт $\Delta\varphi=0$;
+безвихревость вместе с (9.4) даёт $\Delta\psi=0$.
+Линии тока $\psi=\mathrm{const}$ и равного потенциала
+$\varphi=\mathrm{const}$ взаимно ортогональны.
+\begin{center}\includegraphics[width=.33\linewidth]{figures/f36_orthogonal.jpg}\end{center}
+
+\subsection{Комплексный потенциал и комплексная скорость}
+Введём $z=x+iy$, $i=\sqrt{-1}$. Комплексное число
+$c=a+ib=|c|e^{i\theta}$ соответствует вектору $OC$;
+$\theta$ --- угол с осью $x$. Скорость представляется числом
+$v=v_x+iv_y$.
+\begin{center}\includegraphics[width=.27\linewidth]{figures/f37_complex.jpg}\end{center}
+Из двух представлений скорости следуют условия Коши--Римана:
+\[
+ \varphi_x=\psi_y,\qquad \varphi_y=-\psi_x.\tag{9.5}
+\]
+Они означают, что $W(z)=\varphi(x,y)+i\psi(x,y)$ аналитична:
+её производная не зависит от направления дифференцирования.
+Функция $W$ называется комплексным потенциалом.
+Дифференцируя в направлении $x$, получаем
+\[
+ \frac{dW}{dz}=\frac{\partial W}{\partial x}
+ =\varphi_x+i\psi_x=v_x-iv_y=\bar v.
+\]
+$W'(z)$ называется комплексной скоростью; черта означает сопряжение.
+
+\subsection{Примеры комплексных потенциалов}
+\paragraph{1. Поступательный поток.}
+Вдоль $x$ со скоростью $v_0$:
+$W=v_0z=v_0x+iv_0y$, $dW/dz=v_0$.
+Контрольный вопрос: чему равен комплексный потенциал потока вдоль $y$
+со скоростью $v_0$?
+\paragraph{2. Течение внутри прямого угла.}
+При действительном $a$
+\[
+ W=az^2=a(x+iy)^2=a(x^2-y^2)+i2axy,
+ \quad\varphi=a(x^2-y^2),\quad\psi=2axy.
+\]
+Линии тока: $y=0$, $x=0$, $y=\mathrm{const}/(2ax)$.
+Потенциал описывает течение внутри прямого угла, около критической точки
+при натекании на плоскость, при столкновении двух потоков и около
+критической точки обтекаемого тела: $v=0$, $W=az^2+\cdots$.
+\begin{center}\includegraphics[width=\linewidth]{figures/f38_corner.jpg}\end{center}
+\paragraph{3. Источник или сток на плоскости.}
+\begin{gather*}
+ W=\frac Q{2\pi}\ln z=\frac Q{2\pi}(\ln r+i\theta),\quad Q=Q(t)\in\mathbb R,\\
+ \varphi=\frac Q{2\pi}\ln r,\quad\psi=\frac Q{2\pi}\theta,\\
+ \bar v=\frac{dW}{dz}=\frac Q{2\pi z}=\frac{Q\bar z}{2\pi r^2},
+ \qquad v=\frac{Qz}{2\pi r^2}=\frac Q{2\pi r}e^{i\theta}.
+\end{gather*}
+Линии тока $\theta=\mathrm{const}$ --- лучи из начала координат.
+Расход через $AB$ равен $Q(\theta_B-\theta_A)/(2\pi)$.
+Для замкнутого контура, охватывающего начало, изменение угла $2\pi$,
+расход равен $Q$: $Q>0$ --- источник, $Q<0$ --- сток.
+Пространственное течение одинаково во всех плоскостях $xy$:
+источники расположены на перпендикулярной оси.
+Примеры: разрыв вертикального шнура, приток нефти к скважине.
+\begin{center}\includegraphics[width=.78\linewidth]{figures/f39_source.jpg}\end{center}
+
+\subsection{Задача об обтекании контура}
+Для контура $C$ и скорости на бесконечности $v_0=v_{0x}+iv_{0y}$
+требуется найти $W$ со свойствами:
+\begin{enumerate}
+\item $W$ аналитична в области жидкости;
+\item $\operatorname{Im}W=\psi=\mathrm{const}$ на $C$
+(контур --- линия тока, выполнена непроницаемость);
+\item $dW/dz\to v_{0x}-iv_{0y}$ при $z\to\infty$.
+\end{enumerate}
+\begin{center}\includegraphics[width=.38\linewidth]{figures/f40_profile.jpg}\end{center}
+
+\subsection{Обтекание кругового цилиндра}
+Пусть $v_0>0$, $a>0$ действительны. Рассмотрим
+\[
+ W=v_0\left(z+\frac{a^2}{z}\right).\tag{9.6}
+\]
+Производная существует при $r\ge a$. При $z=re^{i\theta}$
+\begin{gather*}
+ W=v_0\left[r(\cos\theta+i\sin\theta)
+ +\frac{a^2}r(\cos\theta-i\sin\theta)\right],\\
+ \varphi=v_0r\cos\theta\left(1+\frac{a^2}{r^2}\right),\qquad
+ \psi=v_0r\sin\theta\left(1-\frac{a^2}{r^2}\right).
+\end{gather*}
+На оси $x$ и на окружности $r=a$ имеем $\psi=0$;
+значит, непроницаемость выполнена. Кроме того,
+\[
+ v_x-iv_y=\frac{dW}{dz}=v_0\left(1-\frac{a^2}{z^2}\right)\to v_0
+ \quad(z\to\infty).
+\]
+Таким образом, это обтекание круга, а в пространстве --- цилиндра радиуса $a$.
+\begin{center}\includegraphics[width=.7\linewidth]{figures/f41_cylinder.jpg}\end{center}
+На поверхности скорость касательна к окружности,
+$v_s=\partial\varphi/\partial s$, $ds=a\,d\theta$:
+\[
+ (v_s)_{r=a}=\left.\frac1a\frac{\partial\varphi}{\partial\theta}\right|_{r=a}
+ =-2v_0\sin\theta,\qquad |\vec v|=2v_0|\sin\theta|.
+\]
+В точках $B,D$ ($\theta=0,\pi$) скорость нулевая;
+при $\theta=\pm\pi/2$ максимальна: $v_{\max}=2v_0$.
+\begin{center}\includegraphics[width=.35\linewidth]{figures/f42_points.jpg}\end{center}
+Если $v_0$ постоянно, по интегралу Бернулли вдоль $ABCDE$
+при пренебрежении массовыми силами
+\[
+ \frac{v^2}{2}+\frac p\rho=\frac{v_0^2}{2}+\frac{p_0}\rho,
+ \quad v^2=4v_0^2\sin^2\theta,
+ \quad p=p_0+\frac{\rho v_0^2}{2}(1-4\sin^2\theta).
+\]
+Максимум в $B,D$: $p_{\max}=p_0+\rho v_0^2/2$;
+минимум при $\theta=\pm\pi/2$: $p_{\min}=p_0-3\rho v_0^2/2$.
+При увеличении набегающей скорости здесь может впервые начаться кавитация;
+такое течение данным решением не описывается.
+
+\subsection{Метод конформных отображений}
+Пусть известны решение обтекания $L_1$ и конформное отображение внешности
+$L$ на внешность $L_1$:
+\[
+ \zeta=f(z),\qquad z=F(\zeta),\quad
+ f(\infty)=\infty,\quad f'(\infty)=k>0.
+\]
+\begin{center}\includegraphics[width=.42\linewidth]{figures/f43_mapping.jpg}\end{center}
+Ищем $W$, аналитичную вне $L$, с $\operatorname{Im}W=0$ на $L$
+и $W'(\infty)=\bar v_0$.
+Пусть $W^*(\zeta)$ аналитична вне $L_1$,
+$\operatorname{Im}W^*=0$ на $L_1$, $dW^*/d\zeta(\infty)=\bar v_0/k$.
+Тогда $W(z)=W^*(f(z))$. Действительно, композиция аналитична,
+на границе её мнимая часть нулевая, а по правилу цепочки
+\[
+ \frac{dW}{dz}=\frac{dW^*}{d\zeta}\frac{d\zeta}{dz},\qquad
+ \left.\frac{dW}{dz}\right|_\infty=\frac{\bar v_0}k\,k=\bar v_0.
+\]
+Зная обтекание круга, задачу для другого контура сводят к нахождению
+конформного отображения его внешности на внешность круга.

@@ -1,0 +1,31 @@
+# Локальные исходные сканы, фотографии и промежуточные материалы
+**/sources/
+continuum-mechanics/images/slides/*
+!continuum-mechanics/images/slides/pdf_15.jpg
+**/build/
+continuum-mechanics/mss_lectures.pdf
+work/
+outputs/
+*.zip
+
+# Служебные данные окружения
+.agents/
+.aws/
+.codex/
+.DS_Store
+
+# Временные файлы TeX; итоговые lectures.pdf включаются в Git
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+*.vrb
+*.bbl
+*.blg
+*.bcf
+*.run.xml

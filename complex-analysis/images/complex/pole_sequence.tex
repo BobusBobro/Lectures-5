@@ -1,0 +1,9 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+
+\draw[->] (-2.5,0)--(2.5,0);\draw[->] (0,-.5)--(0,.9);
+\foreach \n in {1,...,10}{\fill ({2/\n},0) circle(1.2pt);
+ \fill ({-2/\n},0) circle(1.2pt);}
+\draw[fill=white] (0,0) circle(2pt);\node[below] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}

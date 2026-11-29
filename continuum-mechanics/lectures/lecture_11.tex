@@ -1,0 +1,193 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Лекция 11. Малые возмущения в сжимаемой жидкости}
+\subsection{Баротропное движение. Полная система}
+Предполагается: жидкость идеальна, трение не учитывается; массовых сил нет;
+движение баротропное, $\rho=\rho(p)$, или $p=p(\rho)$.
+Примеры: изотермическое движение совершенного газа с одинаковой
+температурой всех частиц, $p=RT\rho$, $RT=\mathrm{const}$;
+адиабатическое движение с одинаковой энтропией,
+$p=A\rho^\gamma$, $A=A_1e^{s/c_V}=\mathrm{const}$.
+Если движение возникает из покоя, оно потенциально при условиях теоремы
+Лагранжа. В декартовых координатах
+\[
+ \begin{cases}
+ \partial_t\rho+v_k\partial_{x_k}\rho+\rho\operatorname{div}\vec v=0,\\
+ \partial_t\vec v+v_k\partial_{x_k}\vec v+\rho^{-1}\operatorname{grad}p=0,\\
+ p=p(\rho).
+ \end{cases}
+\]
+Вводя $a^2=dp/d\rho=a^2(\rho)$, во втором уравнении заменяем
+$\rho^{-1}\operatorname{grad}p$ на $(a^2/\rho)\operatorname{grad}\rho$.
+Это квазилинейная система: производные входят линейно,
+но коэффициенты зависят от искомых функций.
+
+\subsection{Потенциальные движения}
+При $v_k=\partial_{x_k}\varphi$ уравнения движения интегрируются:
+\[
+ \begin{cases}
+ \partial_t\rho+\partial_{x_k}\varphi\,\partial_{x_k}\rho
+ +\rho\Delta\varphi=0,\\
+ \partial_t\varphi+\tfrac12(\operatorname{grad}\varphi)^2+P(\rho)=f(t),
+ \end{cases}\qquad
+ P(\rho)=\int\frac{dp}\rho=\int\frac{a^2}\rho\,d\rho.
+\]
+Можно выбрать $f(t)=C$, заменив
+$\varphi=\varphi_1+\int(f(t)-C)\,dt$ без изменения скорости.
+
+\subsection{Линеаризация около покоя}
+В исходном состоянии $v_{0k}=0$, $p=p_0$, $\rho=\rho_0$, $a=a_0$
+постоянны. Малые возмущения:
+\[
+ v_k=v'_k,\qquad p=p_0+p',\qquad\rho=\rho_0+\rho',
+ \qquad a^2=a_0^2+(a^2)'.
+\]
+Подставляем их в систему и отбрасываем произведения малых величин.
+В интеграле Коши--Лагранжа полагаем $f(t)=P(\rho_0)$ и
+\[
+ P(\rho_0+\rho')=P(\rho_0)+\left.\frac{dP}{d\rho}\right|_{\rho_0}\rho'
+ =P(\rho_0)+\frac{a_0^2}{\rho_0}\rho'.
+\]
+Линеаризованная система:
+\[
+ \partial_t\rho'+\rho_0\Delta\varphi=0,\qquad
+ \partial_t\varphi+\frac{a_0^2}{\rho_0}\rho'=0.
+\]
+Подстановка $\rho'=-(\rho_0/a_0^2)\partial_t\varphi$ в первое уравнение
+даёт $\varphi_{tt}=a_0^2\Delta\varphi$.
+Дифференцируя первое по $t$ и применяя $\Delta$ ко второму, получаем
+$\rho'_{tt}=a_0^2\Delta\rho'$.
+Также
+\[
+ (v'_k)_{tt}=a_0^2\Delta v'_k,\qquad p'_{tt}=a_0^2\Delta p'.
+\]
+Первое следует дифференцированием по $x_k$; второе --- из
+\[
+ \rho(p_0+p')=\rho_0+\left.\frac{d\rho}{dp}\right|_{p_0}p'
+ =\rho_0+\frac{p'}{a_0^2}=\rho_0+\rho'.
+\]
+Уравнение $f_{tt}=a_0^2\Delta f$ называется волновым.
+Все параметры безвихревого малого возмущения удовлетворяют ему
+в линейном приближении.
+
+\subsection{Плоские волны}
+Для одномерного движения $v_y=v_z=0$, $v_x=v(t,x)$,
+$p=p(t,x)$, $\rho=\rho(t,x)$ волновые уравнения имеют вид
+\[
+ \varphi_{tt}=a_0^2\varphi_{xx},\quad
+ \rho'_{tt}=a_0^2\rho'_{xx},\quad p'_{tt}=a_0^2p'_{xx},\quad
+ (v'_k)_{tt}=a_0^2(v'_k)_{xx}.
+\]
+\begin{center}\includegraphics[width=.52\linewidth]{figures/f60_piston.jpg}\end{center}
+Общий вид: $f_{tt}=a_0^2f_{xx}$, $a_0^2=\mathrm{const}$.
+Решение Даламбера
+\[
+ f=f_1(x-a_0t)+f_2(x+a_0t),
+\]
+где $f_1,f_2$ дважды дифференцируемы и определяются начальными
+и граничными условиями. Первая волна без изменения формы движется вправо,
+вторая --- влево со скоростью $a_0$.
+Если $\rho'=f(x-at)$, одинаковое значение плотности в момент $t_1$
+находится в $x=x_0+at_1$; при $f(x+at)$ оно переносится со скоростью $-a$.
+\begin{center}\includegraphics[width=.55\linewidth]{figures/f61_translation.jpg}\end{center}
+
+\subsection{Задача Коши}
+Пространство безгранично. При $t=0$ заданы малые возмущения
+$v_x=v'(x)$, $\rho=\rho_0+\rho'(x)$.
+Поскольку $\varphi_x=v_x$, $\varphi=\int v_xdx$,
+$\varphi_t=-a_0^2\rho'/\rho_0$, это задаёт
+\[
+ \varphi(0,x)=F(x),\qquad\varphi_t(0,x)=\Phi(x).
+\]
+Из $\varphi=f_1(x-a_0t)+f_2(x+a_0t)$ следуют
+\[
+ f_1+f_2=F,\qquad -a_0f'_1+a_0f'_2=\Phi.
+\]
+Дифференцируя первое равенство и складывая или вычитая второе:
+\[
+ 2a_0f'_1=a_0F'-\Phi,\qquad2a_0f'_2=a_0F'+\Phi.
+\]
+После интегрирования, при $G(x)=\int\Phi(x)\,dx/a_0$,
+\[
+ f_1=\tfrac12(F-G),\quad f_2=\tfrac12(F+G),\qquad
+ \varphi=\tfrac12\bigl[F(x-a_0t)-G(x-a_0t)
+ +F(x+a_0t)+G(x+a_0t)\bigr].
+\]
+Возмущения плотности и скорости:
+\begin{align*}
+ \rho'&=-\frac{\rho_0}{a_0^2}\varphi_t\\
+ &=-\frac{\rho_0}{2a_0}\left[-F'(x-a_0t)+\frac{\Phi(x-a_0t)}{a_0}
+ +F'(x+a_0t)+\frac{\Phi(x+a_0t)}{a_0}\right],\\
+ v'&=\varphi_x=\frac12\left[F'(x-a_0t)-\frac{\Phi(x-a_0t)}{a_0}
+ +F'(x+a_0t)+\frac{\Phi(x+a_0t)}{a_0}\right].
+\end{align*}
+
+\subsection{Свойства решений}
+\paragraph{Связь скорости и плотности.}
+Для правой волны $\varphi=f_1(x-a_0t)$
+\[
+ \rho'=\frac{\rho_0}{a_0}f'_1(x-a_0t),\qquad
+ v'=f'_1(x-a_0t)=a_0\frac{\rho'}{\rho_0}.\tag{11.1}
+\]
+Для левой волны $v'=-a_0\rho'/\rho_0$.
+Если $|\rho'|\ll\rho_0$, $|p'|\ll p_0$, $|(a^2)'|\ll a_0^2$,
+то скорость должна удовлетворять $|v'|\ll a_0$.
+Это условие применимости теории малых возмущений.
+
+\paragraph{Область влияния начальных данных.}
+Возмущение, заданное при $t=0$ на $[x_1,x_2]$, распадается на правую
+и левую волны. Линии $x=x_0\pm a_0t$ со скоростями $dx/dt=\pm a_0$
+называются характеристиками. Передний фронт правой волны
+$x=x_2+a_0t$, левой --- $x=x_1-a_0t$.
+Область влияния заключена между ними:
+$x_1-a_0t\le x\le x_2+a_0t$.
+Вне этой области изменения данных на $[x_1,x_2]$ не меняют решения.
+При непрерывности скорости и плотности на границах вдоль характеристик
+можно склеивать разные решения, например волну и невозмущённое состояние.
+Характеристики могут быть линиями слабого разрыва: параметры непрерывны,
+но некоторые производные имеют скачок. Слабый разрыв обязательно идёт
+по характеристике; характеристика не обязана нести разрыв.
+\begin{center}\includegraphics[width=.56\linewidth]{figures/f65_influence.jpg}\end{center}
+
+\paragraph{Область зависимости. Условие Куранта.}
+Решение в $(x,t)$ зависит только от данных на $[x-a_0t,x+a_0t]$ при $t=0$.
+Для численного счёта явной разностной схемой рассматриваются
+\[
+ \partial_tf\approx\frac{f_i^{n+1}-f_i^n}{\Delta t},\qquad
+ \partial_xf\approx\frac{f_{i+1}^n-f_{i-1}^n}{2\Delta x},
+\]
+$\Delta x=x(i+1)-x(i)$, $\Delta t=t(n+1)-t(n)$.
+Условие Куранта:
+\[
+ \Delta t<\frac{\Delta x}{\max a}.
+\]
+\begin{center}\includegraphics[width=.9\linewidth]{figures/f66_dependence.jpg}\end{center}
+Основные свойства: конечная область зависимости и конечная скорость
+распространения возмущений $a_0>0$.
+
+\subsection{Характеристики произвольного одномерного движения}
+Для баротропного газа без массовых сил
+\[
+ \begin{cases}
+ \rho_t+v\rho_x+\rho v_x=0,\\
+ v_t+vv_x+(a^2/\rho)\rho_x=0,
+ \end{cases}\qquad v=v_x,\quad a^2=dp/d\rho.\tag{11.2}
+\]
+Производная по направлению $dx/dt=\alpha$:
+$df/dt=f_t+\alpha f_x$.
+Умножая первое уравнение на $l$, второе на $m$, получаем
+\[
+ l\left[\rho_t+\left(v+\frac{ma^2}{l\rho}\right)\rho_x\right]
+ +m\left[v_t+\left(v+\frac{l\rho}m\right)v_x\right]=0.
+\]
+Направления совпадают, если $ma^2/(l\rho)=l\rho/m$,
+то есть $l/m=\pm a/\rho$.
+Характеристическая форма:
+\[
+ \frac{dv}{dt}+\frac a\rho\frac{d\rho}{dt}=0\quad\text{на }dx/dt=v+a,
+ \qquad
+ \frac{dv}{dt}-\frac a\rho\frac{d\rho}{dt}=0\quad\text{на }dx/dt=v-a.\tag{11.3}
+\]
+Здесь $d/dt=\partial_t+c_\pm\partial_x$, $c_\pm=v\pm a$.
+Линии $x=x(t)$ с такими скоростями --- характеристики,
+а уравнения (11.3) --- условия на характеристиках.

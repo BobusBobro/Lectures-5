@@ -1,0 +1,145 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Лекция 8. Потенциальные течения однородной несжимаемой жидкости}
+\subsection{Уравнение Лапласа}
+Потенциал скорости $\varphi$ определяется равенствами
+\[
+ \vec v=\operatorname{grad}\varphi,\qquad
+ v_x=\varphi_x,\quad v_y=\varphi_y,\quad v_z=\varphi_z.
+\]
+Из непрерывности $\partial_xv_x+\partial_yv_y+\partial_zv_z=0$
+следует $\Delta\varphi=0$.
+Уравнение линейно: линейные комбинации решений, их производные
+по координатам и времени также являются решениями.
+
+\subsection{Граничные условия. Задача Неймана}
+Непроницаемость твёрдой поверхности:
+\[
+ (v_n)_{\text{гр}}=v_{n\,\text{гр}},\qquad
+ (\partial_n\varphi)_{\text{гр}}=v_{n\,\text{гр}}.
+\]
+Задача нахождения гармонической функции в области $D$ по её нормальной
+производной на границе называется задачей Неймана.
+Внутренняя задача описывает движение жидкости в полностью заполненном
+сосуде; внешняя --- безотрывное обтекание твёрдого тела,
+при этом дополнительно задают скорость на бесконечности.
+\begin{center}\includegraphics[width=.9\linewidth]{figures/f23_neumann.jpg}\end{center}
+Линейность задачи для одного и того же тела позволяет складывать решения.
+Если для $j=1,2$
+\[
+ \Delta\varphi_j=0,\quad
+ (\partial_n\varphi_j)_{\text{гр}}=v_{jn\,\text{гр}},\quad
+ (\operatorname{grad}\varphi_j)_\infty=\vec v_{\infty j},
+\]
+то при постоянных $\lambda,\mu$ функция
+$\varphi=\lambda\varphi_1+\mu\varphi_2$ удовлетворяет
+\[
+ \Delta\varphi=0,\quad
+ (\partial_n\varphi)_{\text{гр}}=\lambda v_{1n\,\text{гр}}+
+ \mu v_{2n\,\text{гр}},\quad
+ (\operatorname{grad}\varphi)_\infty=\lambda\vec v_{\infty1}+\mu\vec v_{\infty2}.
+\]
+\begin{center}\includegraphics[width=.9\linewidth]{figures/f24_superposition.jpg}\end{center}
+
+\subsection{Свободная поверхность. Кинематическое условие}
+Положение и движение свободной поверхности (вода в море,
+верхняя граница потока в неполностью заполненной трубе) заранее неизвестны.
+На ней ставят кинематическое и динамическое граничные условия.
+Кинематическое условие:
+\[
+ (v_n)_{\text{свободная\ граница}}=D_n.\tag{8.1}
+\]
+Жидкость не протекает сквозь поверхность и не отрывается от неё;
+поверхностные частицы остаются на границе.
+Пусть $z=h(t,x,y)$. Дифференцирование вдоль частицы даёт
+\[
+ v_z=\frac{\partial h}{\partial t}+v_x\frac{\partial h}{\partial x}
+ +v_y\frac{\partial h}{\partial y}=\frac{dh}{dt}
+ \quad\text{при }z=h(t,x,y).\tag{8.1'}
+\]
+Для потенциального движения:
+\[
+ \frac{\partial\varphi}{\partial z}=\frac{\partial h}{\partial t}
+ +\frac{\partial\varphi}{\partial x}\frac{\partial h}{\partial x}
+ +\frac{\partial\varphi}{\partial y}\frac{\partial h}{\partial y}
+ =\frac{dh}{dt}\quad\text{при }z=h(t,x,y).\tag{8.2'}
+\]
+Это нелинейное соотношение с двумя неизвестными функциями $\varphi,h$.
+\begin{center}\includegraphics[width=.9\linewidth]{figures/f25_surface.jpg}\end{center}
+
+\subsection{Примеры потенциальных течений}
+\paragraph{1. Поступательный поток.}
+\[
+ \varphi=ax+by+cz,\quad a=a(t),\ b=b(t),\ c=c(t),\qquad
+ v_x=a(t),\ v_y=b(t),\ v_z=c(t).
+\]
+Для потока со скоростью $v_0$ вдоль $x$: $\varphi=v_0x$.
+\paragraph{2. Источник или сток в начале координат.}
+\[
+ \varphi=-\frac{Q(t)}{4\pi r},\quad r=\sqrt{x^2+y^2+z^2},\qquad
+ v_x=\frac{\partial\varphi}{\partial r}\frac{\partial r}{\partial x}
+ =\frac Q{4\pi r^2}\frac{2x}{2r}=\frac{Qx}{4\pi r^3}.
+\]
+Аналогично $v_y=Qy/(4\pi r^3)$, $v_z=Qz/(4\pi r^3)$,
+$\vec v=Q\vec r/(4\pi r^3)$.
+Скорость направлена от центра при $Q>0$ (источник), к центру при $Q<0$ (сток).
+Проверка уравнения Лапласа:
+\begin{align*}
+ \varphi_{xx}&=\frac Q{4\pi}\left[\frac1{r^3}
+ +x\frac{-3}{r^4}\frac xr\right]
+ =\frac Q{4\pi}\left(\frac1{r^3}-\frac{3x^2}{r^5}\right),\\
+ \varphi_{yy}&=\frac Q{4\pi}\left(\frac1{r^3}-\frac{3y^2}{r^5}\right),\qquad
+ \varphi_{zz}=\frac Q{4\pi}\left(\frac1{r^3}-\frac{3z^2}{r^5}\right),\\
+ \Delta\varphi&=\frac Q{4\pi}\left[\frac3{r^3}-\frac3{r^5}(x^2+y^2+z^2)\right]=0.
+\end{align*}
+\begin{center}\includegraphics[width=.9\linewidth]{figures/f26_flows.jpg}\end{center}
+Физический смысл $Q(t)$ --- расход источника или стока.
+На сфере $r=R$ имеем $v_n=v_r=Q/(4\pi R^2)=\mathrm{const}$,
+площадь $4\pi R^2$, поэтому $\int_\Sigma v_n\,d\sigma=Q$.
+Для источника в точке $(x_1,y_1,z_1)$
+\[
+ \varphi=-\frac Q{4\pi\sqrt{(x-x_1)^2+(y-y_1)^2+(z-z_1)^2}}.
+\]
+\begin{center}\includegraphics[width=.48\linewidth]{figures/f27_source.jpg}\end{center}
+
+\paragraph{3. Обтекание полубесконечного тела.}
+Сложим поступательный поток $v_0$ вдоль $x$ и источник $Q>0$:
+\[
+ \varphi=v_0x-\frac Q{4\pi r}.\tag{8.3}
+\]
+Оба слагаемых гармоничны. На бесконечности вклад источника исчезает,
+а в окрестности нуля преобладает источник.
+Поверхность $BAC$ разделяет жидкость из бесконечности и жидкость источника.
+Она образована линиями тока; скорость в $A$ равна нулю.
+Внутреннюю область можно заменить твёрдым телом без изменения внешнего
+потока, поскольку на $BAC$ выполнена непроницаемость.
+\begin{center}\includegraphics[width=.45\linewidth]{figures/f28_halfbody.jpg}\end{center}
+На оси $x$ имеем $r=|x|$, и
+\[
+ v_x=v_0+\frac{Qx}{4\pi|x|^3},\qquad
+ v_0+\frac{Qx_A}{4\pi|x_A|^3}=0,
+ \qquad x_A=-\frac{4\pi v_0|x_A|^3}Q.
+\]
+Следовательно, $|x_A|=\sqrt{Q/(4\pi v_0)}$.
+Расход через поперечное сечение тела на бесконечности
+$v_0\pi R_\infty^2=Q$, откуда $R_\infty=\sqrt{Q/(\pi v_0)}$.
+Форма и толщина тела зависят от $Q$.
+\paragraph{Задача.} Олигарх планирует построить коттедж на мысу высотой
+$300$ м, на расстоянии $100$ м от берега моря. Оценить скорость ветра
+в районе коттеджа, когда с моря дует ветер со скоростью $1$ м/с.
+\begin{center}\includegraphics[width=.3\linewidth]{figures/f29_cape.jpg}\end{center}
+
+\subsection{Метод источников и стоков}
+Поступательный поток, источник расхода $Q$ при $x=-a$ и сток того же
+расхода при $x=a$ дают
+\[
+ \varphi=v_0x+\frac Q{4\pi}\left(
+ -\frac1{\sqrt{(x+a)^2+y^2+z^2}}
+ +\frac1{\sqrt{(x-a)^2+y^2+z^2}}\right).
+\]
+Это обтекание конечного тела. Подбирая, в общем случае непрерывное,
+распределение источников и стоков на оси $x$, можно получить обтекание
+осесимметричного тела заданной формы.
+Метод замены тела системой источников и стоков, при которой его поверхность
+становится поверхностью тока, называется методом источников и стоков.
+\begin{center}\includegraphics[width=.85\linewidth]{figures/f30_bodies.jpg}\end{center}

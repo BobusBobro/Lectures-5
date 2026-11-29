@@ -1,0 +1,167 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Лекция 6. Интеграл Бернулли}
+Далее рассматриваются закономерности движения жидкостей и газов
+в моделях идеальной жидкости и идеального газа. Во многих случаях
+уравнения Эйлера имеют интегралы в общем виде, а движение потенциально:
+существует $\varphi(x_i,t)$, такая что $\vec v=\operatorname{grad}\varphi$.
+
+\subsection{Уравнение Эйлера в форме Громеки--Лэмба}
+\[
+ \frac{d\vec v}{dt}=\vec F-\frac1\rho\operatorname{grad}p,\qquad
+ \vec\omega=\frac12\operatorname{rot}\vec v,\qquad
+ v^2=v_x^2+v_y^2+v_z^2.
+\]
+Формула Громеки--Лэмба для ускорения:
+\[
+ \frac{d\vec v}{dt}\equiv\frac{\partial\vec v}{\partial t}
+ +\operatorname{grad}\frac{v^2}{2}+2[\vec\omega\times\vec v].
+\]
+Поэтому
+\[
+ \frac{\partial\vec v}{\partial t}+\operatorname{grad}\frac{v^2}{2}
+ +2[\vec\omega\times\vec v]=\vec F-\frac1\rho\operatorname{grad}p.
+\]
+\begin{center}\includegraphics[width=.36\linewidth]{figures/p64_streamlines.jpg}\end{center}
+Линия тока определяется при фиксированном времени: касательная
+в каждой точке направлена по скорости той частицы, которая сейчас
+находится в этой точке. В разных точках линии тока находятся разные частицы.
+Траектория --- путь индивидуальной частицы с течением времени.
+При установившемся движении скорость в каждой точке не зависит от времени,
+линии тока неизменны, а траектории совпадают с ними.
+
+\subsection{Установившееся движение. Интеграл Бернулли}
+Условия: жидкость идеальная; движение установившееся
+($\partial\vec v/\partial t=0$); массовые силы потенциальны,
+$\vec F=\operatorname{grad}W$.
+Проецируем уравнение Громеки--Лэмба на элемент линии тока
+$d\vec r$, параллельный скорости. Смешанное произведение
+$[\vec\omega\times\vec v]\cdot d\vec r$ равно нулю.
+Поэтому $d(v^2/2)=dW-dp/\rho$.
+Интегрирование вдоль выбранной линии $L$ даёт
+\[
+ \boxed{\frac{v^2}{2}+P-W=C(L)},\qquad
+ P=\int_L\frac1\rho\,dp=P(p,L).\tag{6.1}
+\]
+$C(L)$ постоянно вдоль выбранной линии и может различаться на разных линиях.
+Для применения нужно выбрать линию тока и знать связь плотности с давлением
+в рассматриваемом процессе. Интеграл подробно рассматривался в лекции 15
+курса М. Э. Эглит «Основы механики сплошных сред», 2026 год.
+\begin{center}\includegraphics[width=.36\linewidth]{figures/p65_line.jpg}\end{center}
+В несжимаемой жидкости плотность постоянна в индивидуальной частице,
+но может различаться между частицами неоднородной жидкости.
+В установившемся движении $\rho$ постоянно вдоль линии тока, поэтому
+$P=p/\rho$. В поле тяжести при оси $z$, направленной вверх, $W=-gz$:
+\[
+ \frac{v^2}{2}+\frac p\rho+gz=C(L).\tag{6.2}
+\]
+\begin{center}\includegraphics[width=.85\linewidth]{figures/p66_examples.jpg}\end{center}
+При обтекании шара и профиля крыла точка $C$ на линии $OCADO'$
+--- точка торможения (критическая): $v=0$, $p=p_{\max}$,
+давление торможения.
+
+\subsection{Адиабатическое движение совершенного газа}
+Обычно пренебрегают тяжестью и притоком тепла. В каждой частице
+$dq=0$, $Tds=dq$, $s=\mathrm{const}$.
+Из адиабаты Пуассона $p=A\rho^\gamma$, где
+$A=A_1e^{s/c_V}$ постоянно в частице, а при установившемся движении
+и на каждой линии тока, следует
+\[
+ \frac1\rho=A^{1/\gamma}p^{-1/\gamma},\qquad
+ P=\int_L\frac{dp}\rho
+ =A^{1/\gamma}\frac\gamma{\gamma-1}p^{1-1/\gamma}.
+\]
+Используя $p=R\rho T$, $R=c_P-c_V=c_V(\gamma-1)$, получаем пять форм:
+\[
+ P=A^{1/\gamma}\frac\gamma{\gamma-1}p^{1-1/\gamma}
+ =\frac\gamma{\gamma-1}\frac p\rho
+ =\frac\gamma{\gamma-1}A\rho^{\gamma-1}
+ =c_PT=\frac{a^2}{\gamma-1},
+\]
+где $a^2=\gamma p/\rho=\gamma RT$ --- квадрат скорости звука.
+Соответственно,
+\begin{gather*}
+ \frac{v^2}{2}+A^{1/\gamma}\frac\gamma{\gamma-1}p^{(\gamma-1)/\gamma}=C(L),\\
+ \frac{v^2}{2}+\frac\gamma{\gamma-1}\frac p\rho=C(L),\qquad
+ \frac{v^2}{2}+c_PT=C(L),\qquad
+ \frac{v^2}{2}+\frac{a^2}{\gamma-1}=C(L).\tag{6.3}
+\end{gather*}
+При увеличении скорости вдоль линии тока $p,\rho,T,a$ уменьшаются;
+при уменьшении --- увеличиваются ($\gamma>1$).
+
+\paragraph{Параметры торможения.}
+$p_*,\rho_*,T_*,a_*$ --- значения в точке линии, где $v=0$.
+Это максимально возможные значения на данной линии.
+Даже если такой точки нет, параметры определяются мысленным адиабатическим
+торможением потока до нулевой скорости.
+
+\paragraph{Максимальная скорость.}
+$v_{\max}$ --- скорость, которая получилась бы при обращении давления
+в нуль, например при установившемся истечении в вакуум.
+\begin{align*}
+ C(L)&=A^{1/\gamma}\frac\gamma{\gamma-1}p_*^{1-1/\gamma}
+ =\frac\gamma{\gamma-1}A\rho_*^{\gamma-1}\\
+ &=\frac\gamma{\gamma-1}\frac{p_*}{\rho_*}
+ =c_PT_* =\frac{a_*^2}{\gamma-1}=\frac{v_{\max}^2}{2}.\tag{6.4}
+\end{align*}
+Разные формы одного интеграла:
+\begin{gather*}
+ \frac{v^2}{2}+A^{1/\gamma}\frac\gamma{\gamma-1}p^{(\gamma-1)/\gamma}
+ =A^{1/\gamma}\frac\gamma{\gamma-1}p_*^{(\gamma-1)/\gamma}
+ =\frac{v_{\max}^2}{2}=\frac{a_*^2}{\gamma-1},\tag{6.5}\\
+ \frac{v^2}{2C(L)}+\frac P{C(L)}=1,\\
+ \frac{v^2}{v_{\max}^2}+\left(\frac p{p_*}\right)^{(\gamma-1)/\gamma}=1,\qquad
+ \frac{\gamma-1}{2}\frac{v^2}{a_*^2}
+ +\left(\frac p{p_*}\right)^{(\gamma-1)/\gamma}=1,\\
+ p=p_*\left(1-\frac{v^2}{v_{\max}^2}\right)^{\gamma/(\gamma-1)},\qquad
+ p=p_*\left(1-\frac{\gamma-1}{2}\frac{v^2}{a_*^2}\right)^{\gamma/(\gamma-1)}.
+\end{gather*}
+
+\subsection{Оценка влияния сжимаемости}
+Без массовых сил для несжимаемой жидкости:
+\[
+ \frac{v^2}{2}+\frac p{\rho_0}=\frac{p_*}{\rho_0},\qquad
+ p=p_*-\frac{\rho_0v^2}{2}.\tag{6.6}
+\]
+Для совершенного газа используем
+$p=p_*(1-v^2/v_{\max}^2)^{\gamma/(\gamma-1)}$.
+При $v<v_{\max}$ разложение даёт
+\begin{align*}
+ p&=p_*\left(1-\frac\gamma{\gamma-1}\frac{v^2}{v_{\max}^2}
+ +\frac1{2!}\frac\gamma{(\gamma-1)^2}\frac{v^4}{v_{\max}^4}+\cdots\right)\\
+ &=p_*-\frac{\rho_*v^2}{2}
+ \left(1-\frac1{2(\gamma-1)}\frac{v^2}{v_{\max}^2}+\cdots\right)\\
+ &=p_*-\frac{\rho_*v^2}{2}\left(1-\frac{v^2}{4a_*^2}+\cdots\right).
+\end{align*}
+Здесь $v_{\max}^2=2a_*^2/(\gamma-1)
+=2\gamma p_*/((\gamma-1)\rho_*)$, поэтому
+$p_*\gamma v^2/((\gamma-1)v_{\max}^2)=\rho_*v^2/2$.
+Ошибка несжимаемого приближения имеет порядок $\rho_*v^4/(8a_*^2)$;
+относительно $\rho_*v^2/2$ она равна $v^2/(4a_*^2)$.
+Она не превосходит $0{,}01$ при $v\le a_*/5$.
+Если $a_*=340\,\text{м}/\text{с}$, то $v\le68\,\text{м}/\text{с}
+\approx245\,\text{км}/\text{ч}$.
+
+\subsection{Труба переменного сечения. Сопло Лаваля}
+Газ идеальный; течение адиабатическое, стационарное, одномерное.
+Во всех точках поперечного сечения параметры одинаковы, скорость
+параллельна оси трубы; массовыми силами пренебрегают.
+$S$ --- площадь сечения, $M=v/a$ --- число Маха.
+\begin{center}\includegraphics[width=.57\linewidth]{figures/p71_nozzle.jpg}\end{center}
+\begin{align*}
+ v\frac{dv}{dx}&=-\frac1\rho\frac{dp}{dx}
+ =-\frac1\rho\frac{dp}{d\rho}\frac{d\rho}{dx}
+ =-\frac{a^2}\rho\frac{d\rho}{dx},&
+ v\,dv&=-a^2\frac{d\rho}\rho,\\
+ \rho vS&=\mathrm{const},&
+ \ln\rho+\ln v+\ln S&=\mathrm{const},\\
+ \frac{d\rho}\rho+\frac{dv}v+\frac{dS}S&=0,&
+ \frac{d\rho}\rho&=-\frac{dv}v-\frac{dS}S,\\
+ (v^2-a^2)\frac{dv}v&=a^2\frac{dS}S,&
+ (M^2-1)\frac{dv}v&=\frac{dS}S.
+\end{align*}
+При $M<1$ знаки $dv$ и $dS$ противоположны: в расширяющейся трубе
+скорость уменьшается, в сужающейся увеличивается.
+При $M>1$ знаки совпадают: сужение замедляет, расширение ускоряет поток.
+Для получения сверхзвуковой струи используют сопло Лаваля
+с сужающейся и расширяющейся частями.

@@ -1,0 +1,13 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+
+\draw[thick] plot[smooth cycle] coordinates {(-2,-.5) (-2,1) (-.4,.8)
+ (1.1,1.4) (2,.5) (1.6,-1) (0,-1.3)};
+\draw (.4,-.45) circle(.28);
+\foreach \x/\y/\lab in {-1/.25/a_1,.85/.7/a_2,1.3/-.5/a_3}{
+ \draw (\x,\y) circle(.28);\fill (\x,\y) circle(1pt);
+ \node[above] at (\x,\y) {$\lab$};}
+\draw[->] (-2,.3)--(-1.98,-.1);
+\node at (-.5,-.8) {$D$};
+\end{tikzpicture}
+\end{center}

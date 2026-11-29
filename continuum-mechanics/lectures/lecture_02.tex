@@ -1,0 +1,282 @@
+% !TeX root = ../main.tex
+\section{Лекция 2. Универсальные физические законы сохранения. Часть 1}
+Лектор: М. Э. Эглит. План: формула Гаусса--Остроградского;
+дифференцирование интеграла по подвижному объёму; законы сохранения массы,
+количества движения и момента количества движения; массовые и поверхностные
+силы; вектор и тензор напряжений; формула Коши; уравнения движения;
+внутренний момент количества движения; массовые и поверхностные пары;
+тензор моментных напряжений и условия симметрии тензора напряжений.
+\begin{center}\includegraphics[width=.7\linewidth]{slides/pdf_15.jpg}\end{center}
+
+\subsection*{2.0. Две математические формулы}
+Формула Гаусса--Остроградского преобразует интеграл по замкнутой поверхности
+$\Sigma$ в интеграл по ограниченному ею объёму $V$:
+\begin{align*}
+ &\int_\Sigma\bigl(P\cos(\vec n,x)+Q\cos(\vec n,y)+R\cos(\vec n,z)\bigr)\,d\sigma\\
+ &\hspace{3em}=\int_V\left(\frac{\partial P}{\partial x}
+ +\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}\right)dV.
+\end{align*}
+Здесь $P,Q,R$ --- произвольные дифференцируемые функции координат;
+$\vec n$ --- внешняя единичная нормаль;
+$n_x=\cos(\vec n,x)$, $n_y=\cos(\vec n,y)$, $n_z=\cos(\vec n,z)$.
+Другой вид:
+\begin{equation}
+ \int_\Sigma(Pn_x+Qn_y+Rn_z)\,d\sigma
+ =\int_V\left(\frac{\partial P}{\partial x}
+ +\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}\right)dV.
+ \tag{2.01}
+\end{equation}
+При $P=v_x$, $Q=v_y$, $R=v_z$:
+\[
+ \int_\Sigma(v_xn_x+v_yn_y+v_zn_z)\,d\sigma
+ =\int_V\left(\frac{\partial v_x}{\partial x}
+ +\frac{\partial v_y}{\partial y}+\frac{\partial v_z}{\partial z}\right)dV,
+ \qquad\int_\Sigma v_n\,d\sigma=\int_V\operatorname{div}\vec v\,dV.
+\]
+\begin{center}\includegraphics[width=.28\linewidth]{figures/p17_volume.jpg}\end{center}
+Пусть $V(t)$ --- подвижный объём, $\Sigma$ --- его поверхность,
+$\vec v$ --- скорость точек поверхности, $v_n$ --- её проекция на внешнюю нормаль.
+Для функции пространственных координат и времени $A(x_i,t)$
+\begin{equation}
+ \frac d{dt}\int_{V(t)}A(x_i,t)\,dV
+ =\int_V\frac{\partial A}{\partial t}\,dV+\int_\Sigma A v_n\,d\sigma.
+ \tag{2.02}
+\end{equation}
+По формуле Гаусса--Остроградского
+\[
+ \int_\Sigma A v_n\,d\sigma
+ =\int_\Sigma(Av_xn_x+Av_yn_y+Av_zn_z)\,d\sigma
+ =\int_V\left(\frac{\partial(Av_x)}{\partial x}
+ +\frac{\partial(Av_y)}{\partial y}+\frac{\partial(Av_z)}{\partial z}\right)dV.
+\]
+Поэтому
+\begin{equation}
+ \frac d{dt}\int_{V(t)}A\,dV
+ =\int_V\left(\frac{\partial A}{\partial t}
+ +\frac{\partial(Av_x)}{\partial x}+\frac{\partial(Av_y)}{\partial y}
+ +\frac{\partial(Av_z)}{\partial z}\right)dV.\tag{2.2}
+\end{equation}
+\begin{center}\includegraphics[width=.3\linewidth]{figures/p18_moving.jpg}\end{center}
+
+\subsection*{2.1. Закон сохранения массы. Уравнение непрерывности}
+Индивидуальный объём --- часть среды, состоящая из одних и тех же
+материальных частиц. Его масса постоянна: $M=\mathrm{const}$, $dM/dt=0$.
+Распределение массы по объёму описывается плотностью $\rho$.
+Для частицы объёмом $\Delta V$ и массой $\Delta m$ средняя плотность
+равна $\Delta m/\Delta V$, а
+\[
+ \rho=\lim_{\Delta V\to0}\frac{\Delta m}{\Delta V}
+ =\frac{dm}{dV},\qquad dm=\rho\,dV,\qquad M=\int_V\rho\,dV.
+\]
+Закон сохранения массы:
+\[
+ \frac d{dt}\int_{V_{\text{инд}}(t)}\rho\,dV=0.
+\]
+Формулы дифференцирования и Гаусса--Остроградского дают
+\[
+ \frac d{dt}\int_{V_{\text{инд}}}\rho\,dV
+ =\int_V\frac{\partial\rho}{\partial t}\,dV+\int_\Sigma\rho v_n\,d\sigma
+ =\int_V\left(\frac{\partial\rho}{\partial t}
+ +\operatorname{div}(\rho\vec v)\right)dV=0.
+\]
+Из этого выводится дифференциальное уравнение непрерывности:
+\[
+ \boxed{\frac{\partial\rho}{\partial t}+\operatorname{div}(\rho\vec v)=0,}
+ \qquad \boxed{\frac{d\rho}{dt}+\rho\operatorname{div}\vec v=0,}
+\]
+где
+\[
+ \frac{d\rho}{dt}=\frac{\partial\rho}{\partial t}
+ +v_x\frac{\partial\rho}{\partial x}+v_y\frac{\partial\rho}{\partial y}
+ +v_z\frac{\partial\rho}{\partial z}.
+\]
+Среда несжимаема, если плотность каждой индивидуальной частицы постоянна,
+$d\rho/dt=0$. Эту модель используют, когда изменением плотности частиц
+можно пренебречь. Тогда $\operatorname{div}\vec v=0$.
+Несжимаемая среда может быть неоднородной: у разных частиц плотности разные.
+При эйлеровом описании $\partial\rho/\partial t$ может не равняться нулю,
+так как через точку пространства проходят частицы с разной плотностью.
+При движении тела в воздухе со скоростью порядка $150$ км/ч
+($\approx40$ м/с) воздух можно считать несжимаемым. При скоростях порядка
+скорости звука и выше сжимаемость учитывать необходимо.
+На иллюстрации сверхзвукового самолёта: $2150$ км/ч, число Маха $1{,}8$.
+\begin{center}\includegraphics[width=.29\linewidth]{figures/p20_plane1.jpg}\hfill
+\includegraphics[width=.38\linewidth]{figures/p20_plane2.jpg}\end{center}
+
+\subsection*{2.2. Закон сохранения количества движения. Силы}
+Количество движения материальной точки $\vec Q=m\vec v$.
+Второй закон Ньютона:
+\[
+ m\frac{d\vec v}{dt}=\frac{d(m\vec v)}{dt}=\frac{d\vec Q}{dt}=\vec F.
+\]
+Скорость изменения количества движения индивидуального объёма среды равна
+сумме всех внешних сил, действующих на этот объём.
+Скорости и плотности разных частиц различны. Для частицы $dm=\rho dV$
+количество движения равно $\vec v\rho dV$; для всего объёма
+\[
+ \vec Q=\int_V\vec v\rho\,dV.
+\]
+Массовые силы действуют на частицы внутри объёма; для малой частицы они
+пропорциональны её массе. Например, сила тяжести
+$\Delta\vec F_{\text{масс}}=\vec g\,\Delta m$.
+Плотность массовых сил и их сумма:
+\[
+ \vec F=\lim_{\Delta V\to0}\frac{\Delta\vec F_{\text{масс}}}{\rho\Delta V},
+ \qquad d\vec F_{\text{масс}}=\vec F\rho\,dV,
+ \qquad\int_V\vec F\rho\,dV.
+\]
+Поверхностные силы приложены к поверхности среды; для малого элемента они
+пропорциональны его площади. Примеры: давление, трение.
+Для внешней нормали $\vec n$ вектор напряжений
+\[
+ \vec P_n=\lim_{\Delta\sigma\to0}
+ \frac{\Delta\vec F_{\text{пов}}}{\Delta\sigma}
+\]
+иногда обозначается $\vec P^{(n)}$. Он есть поверхностная сила на единицу
+площади. На площадку $d\sigma$ действует сила $\vec P_n\,d\sigma$;
+сумма поверхностных сил равна $\int_\Sigma\vec P_n\,d\sigma$.
+Математическая формулировка закона:
+\[
+ \frac d{dt}\int_{V_{\text{инд}}}\vec v\rho\,dV
+ =\int_V\vec F\rho\,dV+\int_\Sigma\vec P_n\,d\sigma.
+\]
+\begin{center}\includegraphics[width=.38\linewidth]{figures/p21_jet.jpg}\hfill
+\includegraphics[width=.38\linewidth]{figures/p22_stress.jpg}\end{center}
+
+\subsection*{2.3. Формула Коши. Тензор напряжений}
+Векторы напряжений вводят и на площадках внутри среды, чтобы описать
+действие одной части на другую. В одной точке на разных площадках,
+то есть при разных нормалях, векторы напряжений различны.
+Из закона сохранения количества движения выводится формула Коши:
+\[
+ \vec P_n=\vec P_1n_1+\vec P_2n_2+\vec P_3n_3=\vec P_kn_k.
+\]
+По трём векторам на координатных площадках вычисляются все векторы
+напряжений в данной точке. Здесь $\vec P_1$ действует на площадке,
+перпендикулярной оси $x_1$, и аналогично для остальных.
+\[
+ \vec P_1=\{p_{11},p_{21},p_{31}\},\quad
+ \vec P_2=\{p_{12},p_{22},p_{32}\},\quad
+ \vec P_3=\{p_{13},p_{23},p_{33}\},\qquad P_{ni}=p_{ik}n_k.
+\]
+Второй индекс $p_{ik}$ --- номер площадки; первый --- номер оси проекции.
+\begin{center}\includegraphics[width=.43\linewidth]{figures/p23_tetrahedron.jpg}\hfill
+\includegraphics[width=.3\linewidth]{figures/p23_coordinate.jpg}\end{center}
+Тензор напряжений (stress tensor) имеет матрицу, столбцы которой являются
+компонентами векторов напряжений на соответствующих координатных площадках:
+\[
+ \begin{pmatrix}p_{11}&p_{12}&p_{13}\\p_{21}&p_{22}&p_{23}\\p_{31}&p_{32}&p_{33}\end{pmatrix},
+ \qquad
+ \begin{pmatrix}\sigma_{11}&\sigma_{12}&\sigma_{13}\\
+ \sigma_{21}&\sigma_{22}&\sigma_{23}\\\sigma_{31}&\sigma_{32}&\sigma_{33}\end{pmatrix}.
+\]
+Компонента $p_{12}$ --- проекция на $x_1$ вектора $\vec P_2$,
+действующего на площадке, перпендикулярной $x_2$.
+Компонента $p_{22}$ --- проекция на $x_2$ того же вектора, то есть его
+нормальная составляющая. Вообще $p_{ii}$ --- нормальная составляющая
+$\vec P_i$, а $p_{ki}$ при $k\ne i$ --- касательные составляющие.
+
+\subsection*{2.4. Дифференциальные уравнения движения}
+В векторной, краткой и компонентной формах соответственно
+\begin{align*}
+ \rho\frac{d\vec v}{dt}
+ &=\rho\vec F+\frac{\partial\vec P_1}{\partial x_1}
+ +\frac{\partial\vec P_2}{\partial x_2}+\frac{\partial\vec P_3}{\partial x_3},\\
+ \rho\frac{d\vec v}{dt}&=\rho\vec F+\frac{\partial\vec P_k}{\partial x_k},\\
+ \rho\frac{dv_i}{dt}&=\rho F_i+\frac{\partial p_{ik}}{\partial x_k},\quad i=1,2,3.
+\end{align*}
+В раскрытом виде
+\begin{align*}
+ \rho\left(\frac{\partial v_1}{\partial t}+v_1\frac{\partial v_1}{\partial x_1}
+ +v_2\frac{\partial v_1}{\partial x_2}+v_3\frac{\partial v_1}{\partial x_3}\right)
+ &=\rho F_1+\frac{\partial p_{11}}{\partial x_1}
+ +\frac{\partial p_{12}}{\partial x_2}+\frac{\partial p_{13}}{\partial x_3},\\
+ \rho\left(\frac{\partial v_2}{\partial t}+v_1\frac{\partial v_2}{\partial x_1}
+ +v_2\frac{\partial v_2}{\partial x_2}+v_3\frac{\partial v_2}{\partial x_3}\right)
+ &=\rho F_2+\frac{\partial p_{21}}{\partial x_1}
+ +\frac{\partial p_{22}}{\partial x_2}+\frac{\partial p_{23}}{\partial x_3},\\
+ \rho\left(\frac{\partial v_3}{\partial t}+v_1\frac{\partial v_3}{\partial x_1}
+ +v_2\frac{\partial v_3}{\partial x_2}+v_3\frac{\partial v_3}{\partial x_3}\right)
+ &=\rho F_3+\frac{\partial p_{31}}{\partial x_1}
+ +\frac{\partial p_{32}}{\partial x_2}+\frac{\partial p_{33}}{\partial x_3}.
+\end{align*}
+Здесь $d\vec v/dt$ --- ускорение, $\vec F$ --- плотность массовых сил.
+
+\subsection*{2.5. Закон сохранения момента количества движения}
+Для материальной точки $\vec M=\vec r\times m\vec v$,
+\[
+ \frac d{dt}(\vec r\times m\vec v)=\vec r\times\vec F.
+\]
+Скорость изменения момента количества движения индивидуального объёма
+равна сумме моментов всех внешних сил и пар.
+Выражение $(\vec r\times\vec v)\rho dV$ для малой частицы подходит
+не всегда: если в среде имеются мелкие вращающиеся частицы, их внутреннее
+вращение входит в момент количества движения.
+Тогда момент частицы равен $(\vec r\times\vec v+\vec k)\rho dV$ и
+\begin{align*}
+ \frac d{dt}\int_{V_{\text{инд}}}(\vec r\times\vec v+\vec k)\rho\,dV
+ &=\int_V(\vec r\times\vec F)\rho\,dV
+ +\int_\Sigma\vec r\times\vec P_n\,d\sigma\\
+ &\quad+\int_V\vec h\rho\,dV+\int_\Sigma\vec M_n\,d\sigma.
+\end{align*}
+Последние два интеграла --- моменты массовых и поверхностных пар.
+Они могут возникать при действии электромагнитного поля: пара сил на
+магнитную стрелку; среда с намагниченными металлическими частицами.
+Примеры сред, требующих учёта $\vec k\ne0$ и моментов пар:
+эритроциты в крови, поток макаронных изделий, макромолекулы в потоке,
+метаматериалы.
+\begin{center}\includegraphics[width=.8\linewidth]{figures/p26_micro.jpg}
+\includegraphics[width=.9\linewidth]{figures/p27_examples.jpg}\end{center}
+Формула Коши для вектора моментных напряжений:
+\[
+ \vec M_n=\vec M_kn_k,\qquad M_{ni}=M_{ik}n_k.
+\]
+$M_{ik}$ --- компоненты тензора моментных напряжений (couple-stress tensor).
+Дифференциальное уравнение момента количества движения:
+\[
+ \rho\frac d{dt}(\vec r\times\vec v+\vec k)
+ =\rho\vec r\times\vec F+
+ \frac{\partial}{\partial x_k}(\vec r\times\vec P_k)
+ +\rho\vec h+\frac{\partial\vec M_k}{\partial x_k}.
+\]
+
+\subsection*{2.7. О симметрии тензора напряжений}
+Если $\vec k=0$, $\vec h=0$, $\vec M_n=0$, то
+\begin{align*}
+ \frac d{dt}\int_{V_{\text{инд}}}(\vec r\times\vec v)\rho\,dV
+ &=\int_V(\vec r\times\vec F)\rho\,dV
+ +\int_\Sigma\vec r\times\vec P_n\,d\sigma,\\
+ \rho\frac d{dt}(\vec r\times\vec v)
+ &=\rho\vec r\times\vec F
+ +\frac{\partial}{\partial x_k}(\vec r\times\vec P_k).
+\end{align*}
+Раскрывая производную, получаем
+\[
+ \frac{\partial}{\partial x_k}(\vec r\times\vec P_k)
+ =\vec e_k\times\vec P_k+
+ \vec r\times\frac{\partial\vec P_k}{\partial x_k}.
+\]
+Поскольку $d\vec r/dt=\vec v$, левая часть равна
+$\rho\vec r\times d\vec v/dt$.
+Уравнение движения сокращает члены с $\vec r$; остаётся
+\[
+ \sum_k\vec e_k\times\vec P_k=0,
+ \quad p_{32}-p_{23}=p_{13}-p_{31}=p_{21}-p_{12}=0.
+\]
+Следовательно, $p_{ik}=p_{ki}$: тензор напряжений симметричен.
+Это условие используется в большинстве классических моделей воды, воздуха,
+деформирования металлов и многих других сред.
+Для композитов сложной структуры, метаматериалов, жидкостей с микро-
+и наночастицами моментные взаимодействия и внутренние вращения могут быть
+существенны; тензор напряжений может быть несимметричным и возникают
+моментные напряжения (couple stress).
+\begin{center}\includegraphics[width=.3\linewidth]{figures/p28_meta.jpg}\end{center}
+\url{https://slide-share.ru/metamateriali-37804}
+
+\subsection*{Исторические имена}
+Исаак Ньютон (Isaac Newton), 1642--1727: законы сохранения количества
+движения и момента количества движения.
+Огюстен Луи Коши (Augustin Louis Cauchy), 1789--1857: тензор напряжений.
+Эжен Коссера (Eugène Cosserat), 1866--1931: упругость с моментными
+напряжениями, 1909.
+\begin{center}\includegraphics[width=.85\linewidth]{figures/p29_portraits.jpg}\end{center}

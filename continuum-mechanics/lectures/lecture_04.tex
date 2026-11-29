@@ -1,0 +1,278 @@
+% !TeX root = ../main.tex
+\section{Лекция 4. Первый и второй законы термодинамики}
+Первая часть: первый закон термодинамики, краткий обзор содержания лекции 3;
+внутренняя и кинетическая энергия; притоки энергии извне; закон сохранения
+энергии индивидуального объёма; вектор потока тепла; уравнения кинетической
+и внутренней энергии. Вторая часть: второй закон термодинамики --- закон
+сохранения и изменения энтропии; общая и дифференциальная формулировки;
+некомпенсированное тепло.
+
+\subsection*{4.1. Закон сохранения энергии}
+Для всякой системы можно ввести полную энергию $E$, характеризующую состояние
+и не зависящую от процесса, с помощью которого система пришла в это состояние.
+Изменение полной энергии в любом процессе равно притоку энергии извне в виде
+работы внешних сил, притока тепла и других видов.
+Состояние системы определяется параметрами состояния: температурой,
+давлением и другими. Оно задано, когда заданы их значения. В процессе
+параметры состояния в общем случае изменяются.
+Для малого элемента процесса за время $dt$:
+\[
+ dE=dA^e+dQ^e+dQ^{**}.
+\]
+Здесь $dE$ --- дифференциал полной энергии; $dA^e$ --- работа внешних сил,
+не дифференциал $A^e$; $dQ^e$ --- приток тепла извне, не дифференциал $Q^e$;
+$dQ^{**}$ --- приток добавочной энергии в формах, отличных от работы сил
+и тепла, также не дифференциал соответствующей функции.
+
+\subsection*{4.2а. Внутренняя и кинетическая энергия}
+\[
+ E=E_{\text{кин}}+U,\qquad U=E-E_{\text{кин}}.
+\]
+Внутренняя энергия включает, в частности: кинетическую энергию хаотического
+теплового движения молекул, потенциальную энергию взаимодействия молекул,
+потенциальную энергию взаимодействия макроскопических частей среды,
+например за счёт всемирного тяготения.
+В газах расстояния между молекулами велики, потенциальная энергия их
+взаимодействия мала; часто считают, что внутренняя энергия зависит только
+от температуры. Абсолютная температура пропорциональна средней кинетической энергии
+хаотического движения: на одну классическую квадратичную степень свободы
+при тепловом равновесии приходится $k_BT/2$, где $k_B$ --- постоянная Больцмана.
+Для твёрдых сред энергия взаимодействия молекул существенна: внутренняя
+энергия зависит не только от температуры, но и от деформации, то есть
+изменения расстояний между частицами.
+Кинетическая энергия материальной точки $mv^2/2$, малой частицы
+$(v^2/2)dm=(v^2/2)\rho dV$, всего объёма
+\[
+ E_{\text{кин}}=\int_V\frac{v^2}{2}\rho\,dV.
+\]
+Плотность внутренней энергии на единицу массы и полная энергия:
+\[
+ u=\lim_{\Delta V\to0}\frac{\Delta U}{\rho\Delta V},\qquad
+ U=\int_Vu\rho\,dV,\qquad E=\int_V\left(\frac{v^2}{2}+u\right)\rho\,dV.
+\]
+\begin{center}\includegraphics[width=.32\linewidth]{figures/p34_particle.jpg}\end{center}
+
+\subsection*{4.2б. Притоки энергии извне}
+Работа внешних сил $dA^e=dA^e_{\text{масс}}+dA^e_{\text{пов}}$.
+На малую частицу действует $\vec F\rho dV$, её перемещение $\vec vdt$,
+поэтому работа массовой силы $(\vec F\cdot\vec v)\rho\,dt\,dV$.
+На элемент поверхности действует $\vec P_n d\sigma$, работа равна
+$(\vec P_n\cdot\vec v)dt\,d\sigma$.
+\[
+ dA^e=\int_V(\vec F\cdot\vec v)\rho\,dt\,dV
+ +\int_\Sigma(\vec P_n\cdot\vec v)dt\,d\sigma.
+\]
+\begin{center}\includegraphics[width=.3\linewidth]{figures/p35_work.jpg}\end{center}
+Приток тепла $dQ^e=dQ^e_{\text{масс}}+dQ^e_{\text{пов}}$.
+Плотность массового притока тепла за $dt$:
+\[
+ dq_{\text{масс}}=\lim_{\Delta V\to0}
+ \frac{\Delta Q_{\text{масс}}}{\rho\Delta V},\qquad
+ dQ^e_{\text{масс}}=\int_Vdq_{\text{масс}}\rho\,dV.
+\]
+Поверхностный приток называют притоком за счёт теплопроводности.
+Величина
+\[
+ q_n=\lim_{\substack{\Delta\sigma\to0\\\Delta t\to0}}
+ \frac{\Delta Q_{\text{пов}}}{\Delta\sigma\Delta t}
+\]
+описывает тепло, проходящее через площадку с нормалью $\vec n$ в ту сторону,
+куда направлена нормаль. Через $d\sigma$ за $dt$ проходит $q_n dt\,d\sigma$.
+Поскольку нормаль к $\Sigma$ внешняя, к объёму поступает противоположное
+по знаку количество:
+\[
+ dQ^e_{\text{пов}}=-\int_\Sigma q_n dt\,d\sigma,\qquad
+ dQ^e=\int_Vdq_{\text{масс}}\rho\,dV-\int_\Sigma q_n dt\,d\sigma.
+\]
+\begin{center}\includegraphics[width=.28\linewidth]{figures/p36_heat.jpg}\end{center}
+
+\subsection*{4.3. Закон сохранения энергии индивидуального объёма}
+Если энергия поступает только в виде работы сил и тепла, $dQ^{**}=0$:
+\begin{equation}
+ \begin{split}
+ \frac d{dt}\int_{V_{\text{инд}}}\left(\frac{v^2}{2}+u\right)\rho\,dV
+ &=\int_V\rho\vec F\cdot\vec v\,dV+\int_\Sigma\vec P_n\cdot\vec v\,d\sigma\\
+ &\quad+\int_V\frac{dq_{\text{масс}}}{dt}\rho\,dV-\int_\Sigma q_n\,d\sigma.
+ \end{split}\tag{4.1}
+\end{equation}
+Из этого закона выводится формула Коши
+\[
+ q_n=q_1n_1+q_2n_2+q_3n_3=q_kn_k=\vec q\cdot\vec n.
+\]
+Здесь $q_i$ --- количества тепла, проходящие через единичные площадки,
+перпендикулярные $x_i$, за единицу времени; это компоненты вектора потока тепла
+$\vec q$. По формуле Гаусса--Остроградского
+$\int_\Sigma q_n d\sigma=\int_V\operatorname{div}\vec q\,dV$.
+Закон энергии преобразуется в
+\[
+ \int_V\left[\frac d{dt}\left(\frac{v^2}{2}+u\right)
+ -\vec F\cdot\vec v-\frac1\rho\frac{\partial(\vec P_k\cdot\vec v)}{\partial x_k}
+ -\frac{dq_{\text{масс}}}{dt}+\frac1\rho\operatorname{div}\vec q\right]
+ \rho\,dV=0.
+\]
+Дифференциальное уравнение энергии:
+\begin{equation}
+ \frac d{dt}\left(\frac{v^2}{2}+u\right)
+ =\vec F\cdot\vec v+\frac1\rho\frac{\partial(p_{ik}v_i)}{\partial x_k}
+ +\frac{dq}{dt},\quad
+ \frac{dq}{dt}=\frac{dq_{\text{масс}}}{dt}
+ -\frac1\rho\operatorname{div}\vec q
+ =\frac{dq_{\text{масс}}}{dt}+\frac{dq_{\text{теплопр}}}{dt}.
+ \tag{4.2}
+\end{equation}
+
+\subsection*{4.5. Уравнение кинетической энергии. Теорема живых сил}
+Умножим уравнение движения скалярно на $\vec vdt$:
+\[
+ \rho\vec v\cdot d\vec v=\rho(\vec F\cdot\vec v)dt
+ +\vec v\cdot\frac{\partial\vec P_k}{\partial x_k}dt.
+\]
+Используя правило дифференцирования произведения, получаем
+\[
+ \rho d\left(\frac{v^2}{2}\right)
+ =\rho(\vec F\cdot\vec v)dt+
+ \frac{\partial(\vec v\cdot\vec P_k)}{\partial x_k}dt
+ -\vec P_k\cdot\frac{\partial\vec v}{\partial x_k}dt.
+\]
+По формуле Гаусса--Остроградского
+\[
+ \int_V\frac{\partial(\vec v\cdot\vec P_k)}{\partial x_k}dt\,dV
+ =\int_\Sigma(\vec v\cdot\vec P_k)n_kdt\,d\sigma
+ =\int_\Sigma\vec v\cdot\vec P_n\,dt\,d\sigma.
+\]
+Следовательно,
+\begin{align*}
+ d\int_{V_{\text{инд}}}\frac{v^2}{2}\rho\,dV
+ &=\int_V\rho\vec F\cdot\vec v\,dt\,dV
+ +\int_\Sigma\vec P_n\cdot\vec v\,dt\,d\sigma\\
+ &\quad-\int_V\vec P_k\cdot\frac{\partial\vec v}{\partial x_k}dt\,dV,
+ \qquad dE_{\text{кин}}=dA^e+dA^i.
+\end{align*}
+Изменение кинетической энергии равно сумме работ внешних и внутренних сил.
+Работа внутренних сил и её плотность на единицу массы:
+\[
+ dA^i=-\int_V\vec P_k\cdot\frac{\partial\vec v}{\partial x_k}dVdt
+ =-\int_Vp_{ik}\frac{\partial v_i}{\partial x_k}dVdt,
+\]
+\begin{equation}
+ (dA^i)_{\text{на единицу массы}}=-\frac1\rho p_{ik}
+ \frac{\partial v_i}{\partial x_k}dt.\tag{4.3}
+\end{equation}
+
+\subsection*{Уравнение внутренней энергии. Уравнение притока тепла}
+Вычитая $dE_{\text{кин}}=dA^e+dA^i$ из
+$d(E_{\text{кин}}+U)=dA^e+dQ^e$, получаем $dU=-dA^i+dQ^e$.
+В дифференциальной записи вычитаются уравнения
+\begin{align*}
+ \frac d{dt}\left(\frac{v^2}{2}+u\right)
+ &=\vec F\cdot\vec v+\frac1\rho\frac{\partial(p_{ik}v_i)}{\partial x_k}
+ +\frac{dq}{dt},\\
+ \frac d{dt}\left(\frac{v^2}{2}\right)
+ &=\vec F\cdot\vec v+\frac1\rho\frac{\partial(p_{ik}v_i)}{\partial x_k}
+ -\frac1\rho p_{ik}\frac{\partial v_i}{\partial x_k}.
+\end{align*}
+Уравнение притока тепла:
+\begin{equation}
+ \frac{du}{dt}=\frac1\rho p_{ik}\frac{\partial v_i}{\partial x_k}
+ +\frac{dq}{dt}.\tag{4.4}
+\end{equation}
+
+\subsection*{Второй закон термодинамики}
+Для каждой термодинамической системы существует функция состояния ---
+энтропия $S$. Её изменение складывается из притока извне и производства
+внутри системы:
+\[
+ dS=d_eS+d_iS,\qquad d_iS\ge0.
+\]
+При обратимом процессе $d_iS=0$.
+Приток энтропии извне связан только с притоком тепла и массы.
+Если притока массы нет и температура всех частей одна и та же,
+$d_eS=dQ^e/T$, где $T$ --- абсолютная температура.
+Обратимый процесс удовлетворяет двум условиям: он может проходить через
+одни и те же состояния в прямом и обратном направлениях; притоки энергии
+извне в прямом и обратном процессах на всех участках и во всех частях
+отличаются только знаком. Если хотя бы одно условие не выполнено, процесс
+необратим.
+При отсутствии массообмена на границе объёма, то есть диффузии, приток
+энтропии возможен только за счёт массового и поверхностного притока тепла:
+\[
+ d_eS=(d_eS)_{\text{масс}}+(d_eS)_{\text{пов}},\qquad
+ (d_eS)_{\text{масс}}=\int_V\frac{dq_{\text{масс}}\rho\,dV}{T}.
+\]
+Объём разбивают на малые частицы, температуру каждой считают одинаковой
+в её пределах; для частицы приток энтропии равен
+$dq_{\text{масс}}\rho dV/T$.
+\begin{center}\includegraphics[width=.32\linewidth]{figures/p41_entropy.jpg}\end{center}
+Плотность энтропии на единицу массы:
+\[
+ s=\lim_{\Delta V\to0}\frac{\Delta S}{\rho\Delta V},\qquad
+ S=\int_Vs\rho\,dV.
+\]
+Второй закон для индивидуального объёма при отсутствии диффузии:
+\begin{equation}
+ \frac d{dt}\int_{V_{\text{инд}}}s\rho\,dV
+ =\int_V\left(\frac1T\frac{dq_{\text{масс}}}{dt}
+ -\frac1\rho\operatorname{div}\frac{\vec q}{T}\right)\rho\,dV
+ +\frac{d_iS}{dt},\qquad\frac{d_iS}{dt}\ge0.\tag{4.5}
+\end{equation}
+Введём плотность производства энтропии $d_is$:
+$d_iS=\int_Vd_is\rho\,dV$. Тогда
+\[
+ \int_V\left(\frac{ds}{dt}-\frac1T\frac{dq_{\text{масс}}}{dt}
+ +\frac1\rho\operatorname{div}\frac{\vec q}{T}
+ -\frac{d_is}{dt}\right)\rho\,dV=0.
+\]
+Это верно для любого объёма, поэтому подынтегральное выражение равно нулю.
+\begin{equation}
+ \frac{ds}{dt}=\frac1T\frac{dq_{\text{масс}}}{dt}
+ -\frac1\rho\operatorname{div}\frac{\vec q}{T}+\frac{d_is}{dt},
+ \qquad\frac{d_is}{dt}\ge0.\tag{4.6}
+\end{equation}
+Или $ds=d_es+d_is$, $d_is\ge0$, где
+$d_es=dq_{\text{масс}}/T-(1/\rho)\operatorname{div}(\vec q/T)dt$.
+
+\subsection*{4.7. Некомпенсированное тепло}
+Если температура во всех точках одна и та же и внутри среды нет
+теплопроводности, то $d_eS=dQ/T$,
+\[
+ dS=\frac{dQ}{T}+d_iS,\quad d_iS\ge0,
+ \qquad TdS=dQ+dQ',\quad dQ'=Td_iS\ge0.
+\]
+$dQ'$ называют некомпенсированным теплом.
+Для различной температуры в разных точках
+\begin{align*}
+ ds&=\frac{dq_{\text{масс}}}{T}
+ -\frac1\rho\operatorname{div}\frac{\vec q}{T}dt+d_is\\
+ &=\frac{dq_{\text{масс}}}{T}-\frac1{\rho T}\operatorname{div}\vec q\,dt
+ +\frac1{\rho T^2}q_k\frac{\partial T}{\partial x_k}dt+d_is\\
+ &=\frac{dq}{T}+\bigl(d_is-d_is_{\text{теплопр}}\bigr)
+ =\frac{dq}{T}+\overline{d_is}.
+\end{align*}
+Здесь $\overline{d_is}=d_is-d_is_{\text{теплопр}}$ --- производство
+энтропии во всех процессах за вычетом производства за счёт теплопроводности.
+Итак,
+\[
+ Tds=dq+dq',\qquad dq'=T\overline{d_is}.
+\]
+$dq'$ --- плотность некомпенсированного тепла.
+Если процесс теплопроводности явно не зависит от других необратимых
+процессов, из второго закона следует $dq'\ge0$.
+
+\subsection*{Задачи}
+\paragraph{Задача 1.} Доказать, что для симметричного тензора напряжений
+\[
+ -\frac1\rho p_{ik}\frac{\partial v_i}{\partial x_k}dt
+ =-\frac1\rho p_{ik}e_{ik}\,dt,
+\]
+где $e_{ik}$ --- компоненты тензора скоростей деформаций.
+\paragraph{Задача 2.} Для идеальной жидкости, в которой нет касательных
+напряжений и трения, $p_{ik}=-p\delta_{ik}$. Доказать
+\[
+ (dA^i)_{\text{на единицу массы}}
+ =\frac p\rho\frac{\partial v_i}{\partial x_i}dt
+ =-\frac p{\rho^2}\,d\rho.
+\]
+Уравнение притока тепла для идеальной жидкости:
+\[
+ \frac{du}{dt}=\frac p{\rho^2}\frac{d\rho}{dt}+\frac{dq}{dt}.
+\]

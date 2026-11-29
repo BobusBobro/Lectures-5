@@ -1,0 +1,245 @@
+% !TeX root = ../main.tex
+\section{Лекция 1. Комплексные числа и дифференцируемость}
+
+\subsection{Литература}
+\noindent
+\includegraphics[width=0.48\linewidth]{complex/bibliography_names.png}
+
+«Лекции по комплексному анализу».
+
+Лаврентьев, Шабат. «Методы теории функций комплексного переменного».
+
+
+\subsection{Арифметика поля комплексных чисел}
+Рассмотрим пары $(a,b)$, где $a,b\in\mathbb R$, и определим операции
+\begin{align*}
+    (a,b)+(c,d)&=(a+c,b+d),\\
+    (a,b)(c,d)&=(ac-bd,ad+bc).
+\end{align*}
+Множество этих пар обозначается $\mathbb C$.
+Для пар с нулевой второй компонентой
+\[
+    (a,0)+(c,0)=(a+c,0),\qquad (a,0)(c,0)=(ac,0).
+\]
+Кроме того, $(\alpha,0)(c,d)=(\alpha c,\alpha d)$.
+Поэтому отождествляем $(\alpha,0)$ с $\alpha\in\mathbb R$.
+Полагая $i=(0,1)$, получаем
+\[
+    (a,b)=(a,0)+(b,0)(0,1)=a+bi,\qquad i^2=-1.
+\]
+Свойства сложения и умножения:
+\begin{enumerate}
+    \item $z_1+z_2=z_2+z_1$.
+    \item $(z_1+z_2)+z_3=z_1+(z_2+z_3)$.
+    \item $0=(0,0)=0+0i$, причём $z+0=z$.
+    \item Для $z=a+bi$ число $-z=-a+(-b)i$ удовлетворяет $z+(-z)=0$.
+    \item $z_1z_2=z_2z_1$.
+    \item $(z_1z_2)z_3=z_1(z_2z_3)$.
+    \item $z\cdot1=z$, где $1=(1,0)$.
+    \item Если $z\ne0$, существует $z^{-1}$ такое, что $z^{-1}z=1$.
+\end{enumerate}
+Последнее свойство проверяется непосредственно: для $z=a+bi\ne0$
+\[
+    z^{-1}=\frac{a}{a^2+b^2}-\frac{b}{a^2+b^2}i,
+    \qquad
+    (a+bi)\frac{a-bi}{a^2+b^2}=1.
+\]
+Деление определяется формулой
+\[
+    \frac{z_1}{z_2}=z_1z_2^{-1},\qquad z_2\ne0.
+\]
+Также $z\cdot0=0$ и $(z_1+z_2)z_3=z_1z_3+z_2z_3$.
+Тем самым $\mathbb C$ является полем.
+
+Для $z=a+bi$ сопряжённое число равно $\overline z=a-bi$.
+Тогда
+\[
+    z\overline z=a^2+b^2,\qquad
+    \frac1z=\frac{\overline z}{z\overline z}
+    =\frac{\overline z}{a^2+b^2}\quad(z\ne0).
+\]
+
+\subsection{Комплексная плоскость}
+Числу $z=a+bi$ соответствует точка $(a,b)$ плоскости:
+$a=\operatorname{Re}z$, $b=\operatorname{Im}z$.
+Модуль числа определяется равенством $|z|=\sqrt{a^2+b^2}$.
+Аргумент ненулевого числа --- угол от положительного направления
+вещественной оси до радиус-вектора числа.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+    \draw[->] (-.6,0)--(4,0) node[right] {$\operatorname{Re}z$};
+    \draw[->] (0,-2.4)--(0,2.5) node[above] {$\operatorname{Im}z$};
+    \draw[->,thick] (0,0)--(3,1.8) node[above right] {$z$};
+    \draw[->,thick] (0,0)--(3,-1.8) node[below right] {$\overline z$};
+    \draw[dashed] (0,1.8) node[left] {$b$}--(3,1.8)--(3,-1.8)
+        --(0,-1.8) node[left] {$-b$};
+    \node[below right] at (3,0) {$a$};
+    \node[below left] at (0,0) {$0$};
+    \draw (0.8,0) arc (0:31:0.8) node[right] {$\varphi$};
+    \node[above,rotate=31] at (1.7,1.02) {$|z|$};
+\end{tikzpicture}
+\end{center}
+Если $\varphi$ --- один из аргументов $z$, то
+\[
+    \operatorname{Arg}z=\{\varphi+2\pi k:k\in\mathbb Z\}.
+\]
+Главное значение аргумента обозначается $\arg z\in(-\pi,\pi]$.
+При $r=|z|>0$ имеем тригонометрическую форму
+\[
+    z=r(\cos\varphi+i\sin\varphi)=r\cos\varphi+ir\sin\varphi.
+\]
+Обратно, если $z=\rho(\cos\psi+i\sin\psi)$, $\rho>0$, то
+\[
+    |z|=\sqrt{\rho^2\cos^2\psi+\rho^2\sin^2\psi}=\rho,
+    \qquad \psi\in\operatorname{Arg}z.
+\]
+При этом $\cos\psi=a/\rho$, $\sin\psi=b/\rho$.
+Для $z_j=r_j(\cos\varphi_j+i\sin\varphi_j)$ получаем
+\begin{align*}
+    z_1z_2
+    &=r_1r_2\bigl(\cos\varphi_1\cos\varphi_2
+        -\sin\varphi_1\sin\varphi_2\\
+    &\hspace{3em}+i(\cos\varphi_1\sin\varphi_2
+        +\sin\varphi_1\cos\varphi_2)\bigr)\\
+    &=r_1r_2\bigl(\cos(\varphi_1+\varphi_2)
+        +i\sin(\varphi_1+\varphi_2)\bigr).
+\end{align*}
+Следовательно, $|z_1z_2|=|z_1||z_2|$, а
+\[
+    \arg(z_1z_2)\equiv\arg z_1+\arg z_2\pmod{2\pi}.
+\]
+Расстояние между $z_1=a_1+ib_1$ и $z_2=a_2+ib_2$ равно
+\[
+    \rho(z_1,z_2)=|z_1-z_2|
+    =\sqrt{(a_1-a_2)^2+(b_1-b_2)^2}.
+\]
+
+\subsection{Топология комплексной плоскости}
+Окрестность точки:
+\[
+    U_\varepsilon(z_0)=\{z\in\mathbb C:|z-z_0|<\varepsilon\},
+    \qquad\varepsilon>0.
+\]
+Используются понятия открытого и замкнутого множества,
+внутренней, граничной и предельной точки, ограниченного и компактного множества.
+
+\begin{definition}
+Последовательность $z_n$ сходится к $A\in\mathbb C$, если
+\[
+    \forall\varepsilon>0\ \exists N(\varepsilon)\in\mathbb N\
+    \forall n>N(\varepsilon):\quad |z_n-A|<\varepsilon.
+\]
+\end{definition}
+Для комплексных чисел теоремы о пределах последовательностей
+формулируются так же, как для вещественных.
+
+\begin{definition}
+Пусть $f:\{z:0<|z-z_0|<r\}\to\mathbb C$.
+Равенство $\lim_{z\to z_0}f(z)=A$ означает
+\[
+    \forall\varepsilon>0\ \exists\delta>0:\quad
+    0<|z-z_0|<\delta\ \Longrightarrow\ |f(z)-A|<\varepsilon.
+\]
+\end{definition}
+Аналогичное определение даётся для $f:E\to\mathbb C$, если $z_0$ ---
+предельная точка $E$; тогда дополнительно требуется $z\in E$.
+
+\begin{definition}
+Непрерывный путь в $\mathbb C$ --- непрерывное отображение
+$\gamma:[\alpha,\beta]\to\mathbb C$, где $\alpha,\beta\in\mathbb R$,
+$\alpha<\beta$. Пишем $\gamma(t)=x(t)+iy(t)$, где
+$x,y\in C[\alpha,\beta]$.
+\end{definition}
+\begin{definition}
+Множество $E\subset\mathbb C$ линейно связно, если для любых
+$z_1,z_2\in E$ существует непрерывный путь
+$\gamma:[\alpha,\beta]\to E$ с концами
+$\gamma(\alpha)=z_1$, $\gamma(\beta)=z_2$.
+\end{definition}
+\begin{definition}
+Область --- открытое и линейно связное множество.
+\end{definition}
+Открытая полуплоскость является областью. Две открытые части,
+соприкасающиеся лишь граничной точкой, области не образуют.
+\begin{center}
+\begin{tikzpicture}[scale=.65]
+    \fill[blue!10] (0,-1.4) rectangle (2,1.4);
+    \draw[dashed] (0,-1.5)--(0,1.5);
+    \draw[->] (-.8,0)--(2.4,0); \draw[->] (0,-1.7)--(0,1.8);
+    \node at (1,-2) {Область};
+    \begin{scope}[xshift=6cm]
+        \fill[blue!10] (-1.8,-1)--(0,0)--(-1.8,1)--cycle;
+        \fill[blue!10] (1.8,-1)--(0,0)--(1.8,1)--cycle;
+        \draw[dashed] (-1.8,-1)--(0,0)--(-1.8,1)--cycle;
+        \draw[dashed] (1.8,-1)--(0,0)--(1.8,1)--cycle;
+        \node at (0,-2) {Не область};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Вещественная и комплексная дифференцируемость}
+Пусть $f:U_\varepsilon(z_0)\to\mathbb C$,
+\[
+    f(x+iy)=u(x,y)+iv(x,y),\qquad z_0=x_0+iy_0,
+    \qquad \Delta z=z-z_0=\Delta x+i\Delta y.
+\]
+\begin{definition}
+Функция $f$ вещественно дифференцируема в $z_0$, если $u$ и $v$
+дифференцируемы в $(x_0,y_0)$ как функции двух вещественных переменных.
+\end{definition}
+Например,
+\[
+    u(x,y)-u(x_0,y_0)=\alpha_1\Delta x+\alpha_2\Delta y+o(|\Delta z|),
+\]
+где $\alpha_1=u_x(x_0,y_0)$, $\alpha_2=u_y(x_0,y_0)$.
+
+\begin{definition}
+Комплексная производная функции $f$ в $z_0$ --- конечный предел
+\[
+    f'(z_0)=\lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0}.
+\]
+Если этот предел существует, функция комплексно дифференцируема в $z_0$.
+\end{definition}
+Эквивалентная запись:
+\[
+    f'(z_0)=C\quad\Longleftrightarrow\quad
+    f(z)-f(z_0)=C\Delta z+o(|\Delta z|),\quad\Delta z\to0.
+\]
+
+\begin{theorem}[Условия Коши--Римана]
+Функция $f=u+iv$, определённая в окрестности $z_0$, комплексно
+дифференцируема в $z_0$ тогда и только тогда, когда она вещественно
+дифференцируема в $z_0$ и
+\[
+    u_x(x_0,y_0)=v_y(x_0,y_0),\qquad
+    u_y(x_0,y_0)=-v_x(x_0,y_0).
+\]
+\end{theorem}
+\begin{proof}
+Пусть $f'(z_0)=A+iB$. Тогда
+\[
+    f(z)-f(z_0)=(A+iB)(\Delta x+i\Delta y)+o(|\Delta z|).
+\]
+Поскольку
+\[
+    (A+iB)(\Delta x+i\Delta y)
+    =A\Delta x-B\Delta y+i(A\Delta y+B\Delta x),
+\]
+выделение вещественной и мнимой частей даёт
+\begin{align*}
+    u(x,y)-u(x_0,y_0)&=A\Delta x-B\Delta y+o(|\Delta z|),\\
+    v(x,y)-v(x_0,y_0)&=B\Delta x+A\Delta y+o(|\Delta z|).
+\end{align*}
+Следовательно, $u,v$ дифференцируемы и
+$u_x=A=v_y$, $u_y=-B=-v_x$ в рассматриваемой точке.
+
+Обратно, пусть $u,v$ дифференцируемы и выполнены условия Коши--Римана.
+Обозначим $A=u_x=v_y$, $B=v_x=-u_y$. Тогда
+\begin{align*}
+    f(z)-f(z_0)
+    &=(A+iB)\Delta x+(-B+iA)\Delta y+o(|\Delta z|)\\
+    &=(A+iB)(\Delta x+i\Delta y)+o(|\Delta z|)\\
+    &=(A+iB)\Delta z+o(|\Delta z|).
+\end{align*}
+Значит, $f'(z_0)=A+iB$.
+\end{proof}

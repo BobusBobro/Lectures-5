@@ -1,0 +1,212 @@
+% !TeX root = ../main.tex
+\section{Лекция 11. Вычеты и вычисление интегралов}
+
+\subsection{Вычет в конечной точке}
+Точка $a\in\mathbb C$ является изолированной особой точкой функции,
+если функция голоморфна в некоторой проколотой окрестности
+$0<|z-a|<\varepsilon$.
+\begin{definition}
+Вычет функции $f$ в такой точке --- число
+\[
+    \operatorname{res}_a f
+    =\frac1{2\pi i}\int_{|z-a|=\rho}^{+}f(z)\,dz,
+    \qquad0<\rho<\varepsilon.
+\]
+\end{definition}
+\begin{proposition}
+Если $f(z)=\sum_{n\in\mathbb Z}c_n(z-a)^n$ в проколотой
+окрестности $a$, то $\operatorname{res}_a f=c_{-1}$.
+\end{proposition}
+\begin{proof}
+В формуле для коэффициентов ряда Лорана при $n=-1$ получаем
+\[
+    c_{-1}=\frac1{2\pi i}\int_{|z-a|=\rho}^{+}f(z)\,dz.
+\]
+Тот же результат даёт почленное интегрирование ряда по окружности.
+\end{proof}
+
+\subsection{Теорема Коши о вычетах}
+\input{images/complex/residue_holes}
+
+\begin{theorem}
+Пусть $D$ --- ограниченная область с простой кусочно-гладкой
+границей, $\overline D\subset G$, а $f$ голоморфна в
+$G\setminus\{a_1,\ldots,a_N\}$, где $a_j\in D$ --- различные точки.
+Тогда
+\[
+    \int_{\partial^+D}f(z)\,dz
+    =2\pi i\sum_{j=1}^N\operatorname{res}_{a_j}f.
+\]
+\end{theorem}
+\begin{proof}
+Выберем круги $U_j$ с центрами $a_j$ так, чтобы их замыкания
+попарно не пересекались и лежали в $D$.
+В области $\widetilde D=D\setminus\bigcup_{j=1}^N\overline{U_j}$
+функция голоморфна вплоть до границы. По интегральной теореме Коши
+\[
+    0=\int_{\partial^+\widetilde D}f\,dz
+    =\int_{\partial^+D}f\,dz
+    -\sum_{j=1}^N\int_{\partial^+U_j}f\,dz.
+\]
+Каждый внутренний интеграл равен $2\pi i\operatorname{res}_{a_j}f$.
+\end{proof}
+
+\subsection{Вычет в бесконечности}
+\input{images/complex/exterior_residue}
+
+\begin{definition}
+Если $f$ голоморфна при $|z|>R$, то
+\[
+    \operatorname{res}_\infty f
+    =-\frac1{2\pi i}\int_{|z|=\rho}^{+}f(z)\,dz,
+    \qquad\rho>R.
+\]
+\end{definition}
+Если $f(z)=\sum_{n\in\mathbb Z}c_nz^n$ в этой области, то
+\[
+    \operatorname{res}_\infty f=-c_{-1}.
+\]
+Это непосредственно следует из формулы для коэффициента $c_{-1}$.
+
+\begin{theorem}[Полная сумма вычетов]
+Если $f$ голоморфна в $\mathbb C\setminus\{a_1,\ldots,a_N\}$,
+то
+\[
+    \sum_{j=1}^N\operatorname{res}_{a_j}f
+        +\operatorname{res}_\infty f=0.
+\]
+\end{theorem}
+\begin{proof}
+Выберем $R>\max_j|a_j|$. Теорема о вычетах и определение вычета
+в бесконечности дают для одного и того же интеграла
+\[
+    \int_{|z|=R}^{+}f(z)\,dz
+    =2\pi i\sum_{j=1}^N\operatorname{res}_{a_j}f
+    =-2\pi i\operatorname{res}_\infty f.
+\]
+\end{proof}
+В конечной точке голоморфности или устранимой особенности вычет
+равен нулю. Для устранимой особенности в бесконечности это
+необязательно: у $f(z)=1/z$ предел при $z\to\infty$ равен нулю,
+но $\operatorname{res}_\infty f=-1$.
+
+\subsection{Лемма Жордана}
+\input{images/complex/sum_residue_circle}
+
+\begin{lemma}[Жордана]
+Пусть $f$ непрерывна на множестве
+$\{z:\operatorname{Im}z\ge0,\ |z|>R_0\}$ и
+\[
+    M(R)=\max_{\substack{|z|=R\\\operatorname{Im}z\ge0}}|f(z)|
+        \longrightarrow0\quad(R\to\infty).
+\]
+Тогда при каждом $t>0$
+\[
+    \lim_{R\to\infty}\int_{\gamma_R}f(z)e^{itz}\,dz=0,
+\]
+где $\gamma_R$ --- верхняя полуокружность от $R$ до $-R$.
+\end{lemma}
+\begin{proof}
+Параметризуем дугу: $z=Re^{i\theta}$, $0\le\theta\le\pi$.
+Тогда
+\[
+    \int_{\gamma_R}f(z)e^{itz}\,dz
+    =\int_0^\pi f(Re^{i\theta})e^{itRe^{i\theta}}
+        iRe^{i\theta}\,d\theta.
+\]
+Для непрерывной комплексной функции $g$ на вещественном отрезке
+\[
+    \left|\int_\alpha^\beta g(s)\,ds\right|
+    \le\int_\alpha^\beta|g(s)|\,ds.
+\]
+Это следует из неравенства треугольника для интегральных сумм
+\[
+    \left|\sum_{j=1}^Ng(\xi_j)(s_j-s_{j-1})\right|
+    \le\sum_{j=1}^N|g(\xi_j)|(s_j-s_{j-1})
+\]
+после предельного перехода.
+Так как
+\[
+    \left|e^{itRe^{i\theta}}\right|
+    =\left|e^{itR\cos\theta-tR\sin\theta}\right|
+    =e^{-tR\sin\theta},
+\]
+получаем
+\begin{align*}
+    \left|\int_{\gamma_R}f(z)e^{itz}\,dz\right|
+    &\le RM(R)\int_0^\pi e^{-tR\sin\theta}\,d\theta\\
+    &=2RM(R)\int_0^{\pi/2}e^{-tR\sin\theta}\,d\theta.
+\end{align*}
+На $[0,\pi/2]$ вогнутость синуса даёт
+$\sin\theta\ge2\theta/\pi$. Поэтому
+\begin{align*}
+    \left|\int_{\gamma_R}f(z)e^{itz}\,dz\right|
+    &\le2RM(R)\int_0^{\pi/2}e^{-2tR\theta/\pi}\,d\theta\\
+    &=\frac{\pi M(R)}t(1-e^{-tR})
+    \le\frac\pi tM(R)\longrightarrow0.
+\end{align*}
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,xscale=1.6,yscale=1.2]
+    \draw[->] (0,0)--(2,0) node[right] {$\theta$};
+    \draw[->] (0,0)--(0,1.3) node[above] {$y$};
+    \draw[domain=0:1.8,smooth] plot (\x,{sin(\x r)});
+    \draw (0,0)--(1.5708,1);
+    \draw[dashed] (1.5708,0) node[below] {$\pi/2$}--(1.5708,1)
+        --(0,1) node[left] {$1$};
+    \node[above] at (1.2,1) {$y=\sin\theta$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Пример вычисления несобственного интеграла}
+\input{images/complex/jordan_contour}
+
+Вычислим при $t>0$, $a>0$
+\[
+    I=\int_{-\infty}^{\infty}\frac{x\sin(tx)}{x^2+a^2}\,dx.
+\]
+Интеграл $\int_0^\infty$ сходится по признаку Дирихле:
+$x/(x^2+a^2)$ убывает к нулю при $x>a$, а
+\[
+    \left|\int_0^A\sin(tx)\,dx\right|
+    =\frac{|1-\cos(tA)|}{t}\le\frac2t.
+\]
+По чётности подынтегральной функции интеграл на всей прямой
+сходится как сумма двух односторонних несобственных интегралов.
+Пусть $D_R=\{z:|z|<R,\ \operatorname{Im}z>0\}$, $R>a$.
+Для $F(z)=ze^{itz}/(z^2+a^2)$ теорема о вычетах даёт
+\[
+    \int_{-R}^{R}\frac{xe^{itx}}{x^2+a^2}\,dx
+    +\int_{\gamma_R}\frac{ze^{itz}}{z^2+a^2}\,dz
+    =2\pi i\operatorname{res}_{ia}F.
+\]
+Второй интеграл стремится к нулю по лемме Жордана:
+\input{images/complex/example_contour}
+
+\[
+    \max_{|z|=R}\left|\frac z{z^2+a^2}\right|
+    \le\frac R{R^2-a^2}\longrightarrow0.
+\]
+В окрестности $ia$
+\[
+    F(z)=\frac{ze^{itz}}{z+ia}\frac1{z-ia}.
+\]
+Разложение голоморфного множителя в ряд Тейлора показывает, что
+вычет равен его значению в $ia$:
+\[
+    \operatorname{res}_{ia}F
+    =\left.\frac{ze^{itz}}{z+ia}\right|_{z=ia}
+    =\frac{ia\,e^{-at}}{2ia}=\frac{e^{-at}}2.
+\]
+Следовательно,
+\[
+    \lim_{R\to\infty}\int_{-R}^{R}\frac{xe^{itx}}{x^2+a^2}\,dx
+    =\pi i e^{-at}.
+\]
+Выделяя мнимую часть и пользуясь уже доказанной обычной сходимостью
+исходного несобственного интеграла, получаем
+\[
+    \boxed{\displaystyle
+    \int_{-\infty}^{\infty}\frac{x\sin(tx)}{x^2+a^2}\,dx
+        =\pi e^{-at}.}
+\]

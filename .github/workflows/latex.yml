@@ -1,0 +1,44 @@
+name: Build lecture PDFs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: latex-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-lang-cyrillic texlive-fonts-recommended cm-super latexmk
+      - name: Build all subjects
+        run: bash scripts/build.sh
+      - name: Upload PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: lecture-pdfs
+          path: '*/lectures.pdf'
+          if-no-files-found: error
+      - name: Update published PDFs
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- */lectures.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update compiled lecture PDFs'
+            git push origin HEAD:main
+          fi

@@ -1,0 +1,161 @@
+% !TeX root = ../main.tex
+\clearpage
+\section{Лекция 10. Комплексные потенциалы. Силы при движении тел}
+\subsection*{План}
+Дополнительные комплексные потенциалы; обтекание цилиндра и парадокс
+Даламбера; циркуляционное обтекание; обтекание профиля и подъёмная сила.
+
+\subsection{Дополнительные примеры}
+\paragraph{1. Точечный вихрь.}
+При действительном $\Gamma$
+\begin{gather*}
+ W=\frac\Gamma{2\pi i}\ln z
+ =\frac\Gamma{2\pi}\theta-i\frac\Gamma{2\pi}\ln r,
+ \qquad \varphi=\frac\Gamma{2\pi}\theta,\quad
+ \psi=-\frac\Gamma{2\pi}\ln r,\\
+ \frac{dW}{dz}=v_x-iv_y=\frac\Gamma{2\pi iz}
+ =\frac\Gamma{2\pi r}e^{-i(\pi/2+\theta)},\qquad
+ |v|=\frac{|\Gamma|}{2\pi r}.
+\end{gather*}
+При $r\to0$ скорость стремится к бесконечности, при $r\to\infty$ --- к нулю;
+при вращении твёрдого тела зависимость иная.
+Почему это точечный вихрь, хотя вне начала $\vec v=\operatorname{grad}\varphi$
+и $\vec\omega=0$? По окружности $r=R$
+\[
+ \Gamma_C=\oint_Cv_s\,ds=\int_0^{2\pi}v_\theta R\,d\theta=\Gamma.
+\]
+Формула Стокса $\Gamma_C=2\int_\Sigma\omega_n\,d\sigma$
+неприменима к диску, содержащему особенность $z=0$.
+Заменим поле внутри малого круга $r<\varepsilon$ гладким полем
+с конечными производными, сохранив скорость на его границе.
+Тогда $2\int_{\Sigma_0}\omega_n\,d\sigma=\Gamma$;
+внутри круга вихрь ненулевой. При $\varepsilon\to0$ вихрь сосредоточивается
+в начале координат с бесконечной локальной величиной.
+\begin{center}\includegraphics[width=.7\linewidth]{figures/f45_vortex.jpg}\end{center}
+
+\paragraph{2. Вихресток --- модель смерча.}
+\[
+ W=\frac Q{2\pi}\ln z+\frac\Gamma{2\pi i}\ln z,
+ \qquad Q,\Gamma\in\mathbb R,\quad Q<0.
+\]
+\[
+ \psi=\frac{Q\theta-\Gamma\ln r}{2\pi},\qquad
+ r=Ce^{(Q/\Gamma)\theta},\qquad
+ \frac{dW}{dz}=\frac Q{2\pi r}e^{-i\theta}
+ +\frac\Gamma{2\pi r}e^{-i(\pi/2+\theta)}.
+\]
+Линии тока --- логарифмические спирали; $|v|\to\infty$ при $r\to0$.
+Для стационарного движения без тяжести, если далеко от центра
+$p=p_{\text{атм}}$, $v=0$,
+\[
+ p=p_{\text{атм}}-\frac{\rho v^2}{2},\qquad p\to-\infty\quad(r\to0).
+\]
+\begin{center}\includegraphics[width=.47\linewidth]{figures/f46_spirals.jpg}\end{center}
+
+\paragraph{3. Течение около угла.}
+\[
+ W=Az^n,\qquad n=\frac\pi\alpha,\quad
+ \psi=Ar^n\sin n\theta,
+ \]\[
+ \frac{dW}{dz}=nAz^{n-1},\quad
+ |v|=n|A|r^{n-1}=n|A|r^{\pi/\alpha-1}.
+\]
+Границы $\theta=0$ и $\theta=\alpha$ имеют $\psi=0$.
+При $\alpha<\pi$ скорость в вершине нулевая;
+при $\pi<\alpha\le2\pi$ бесконечная.
+\begin{center}\includegraphics[width=.9\linewidth]{figures/f47_corners.jpg}\end{center}
+
+\subsection{Симметричное обтекание цилиндра. Парадокс Даламбера}
+Для цилиндра радиуса $a$ ось $x$ направлена вдоль набегающей скорости:
+\[
+ W=v_0(z+a^2/z),\qquad W'=v_0(1-a^2/z^2),\qquad
+ |v|_{r=a}=2v_0|\sin\theta|.
+\]
+При постоянном $v_0$ и отсутствии массовых сил
+\[
+ p=p_0+\frac{\rho v_0^2}{2}(1-4\sin^2\theta),\qquad
+ p(\theta)=p(-\theta)=p(\pi-\theta).
+\]
+\begin{center}\includegraphics[width=.45\linewidth]{figures/f48_pressure.jpg}\end{center}
+Сила на единицу длины цилиндра:
+\[
+ \vec R=\int_\Sigma\vec P_n\,d\sigma=-\int_\Sigma p\vec n\,d\sigma,
+ \quad R_x=-\int_0^{2\pi}pn_xa\,d\theta,\quad
+ R_y=-\int_0^{2\pi}pn_ya\,d\theta.
+\]
+$R_x$ --- сопротивление, $R_y$ --- подъёмная сила.
+Поскольку $n_y(\theta)=-n_y(-\theta)$,
+$n_x(\theta)=-n_x(\pi-\theta)$, симметрия давления даёт $R_x=R_y=0$.
+Нулевое сопротивление при стационарном безотрывном обтекании
+--- парадокс Даламбера.
+На практике при больших скоростях распределения несимметричны,
+течение за цилиндром сложное, возможна кавитационная каверна.
+На иллюстрации при $\mathrm{Re}=9{,}6$ произошёл отрыв
+и образовалась пара невращающихся вихрей.
+\[
+ \mathrm{Re}=\frac{vD\rho}\mu,
+\]
+где $\mu$ --- коэффициент вязкости.
+\begin{center}\includegraphics[width=\linewidth]{figures/f49_realflow.jpg}\end{center}
+
+Практическая ценность решения: методом конформных отображений
+оно переносится на другие контуры; для хорошо обтекаемых тел
+согласуется с измерениями. Сравниваются тела одной площади миделева сечения:
+пластинка ($c_x\simeq2$), круговой цилиндр ($c_x\simeq1$),
+обтекаемый профиль ($c_x\simeq0{,}1$).
+Коэффициент сопротивления для полной силы $R_x^{\mathrm{tot}}$
+и площади миделева сечения $S$:
+\[
+ c_x=\frac{R_x^{\mathrm{tot}}}{\tfrac12\rho v_0^2S}.
+\]
+Для цилиндра, если $R_x$ рассчитано на единицу длины,
+$c_x=R_x/(\tfrac12\rho v_0^2D)$, где $D$ --- диаметр.
+\begin{center}\includegraphics[width=.95\linewidth]{figures/f51_comparison.jpg}\end{center}
+
+\paragraph{Замечания о парадоксе Даламбера.}
+См. Л. И. Седов, «Механика сплошной среды», том 2, глава VIII, §§ 8--16.
+Отсутствие сопротивления при установившемся безотрывном обтекании
+идеальной несжимаемой жидкостью доказывается для тела любой формы.
+При переменной скорости сила ненулевая и зависит от ускорения.
+Для прямолинейного движения
+\[
+ \vec F=-\lambda\frac{d\vec v_0}{dt}.
+\]
+$\lambda$ --- коэффициент присоединённой массы; для сферы объёма $V$
+$\lambda=\rho V/2$. Для произвольной формы вводят тензор $\lambda_{ik}$.
+
+\subsection{Циркуляционное обтекание цилиндра}
+Сумма потенциалов симметричного обтекания и точечного вихря:
+\begin{gather*}
+ W=v_0\left(z+\frac{a^2}z\right)+\frac\Gamma{2\pi i}\ln z,\\
+ \psi=v_0r\sin\theta\left(1-\frac{a^2}{r^2}\right)-\frac\Gamma{2\pi}\ln r,\\
+ W'=v_0\left(1-\frac{a^2}{z^2}\right)+\frac\Gamma{2\pi iz}.
+\end{gather*}
+Вне круга потенциал локально аналитичен; $\psi$ постоянно на границе,
+$v\to v_0$ на бесконечности. Положение критических точек зависит от $\Gamma$.
+Вычисление силы даёт
+\[
+ R_x=0,\qquad R_y=-\rho|v_0|\Gamma.
+\]
+Возникает поперечная сила; примеры --- вращающийся цилиндр и эффект Магнуса.
+\begin{center}\includegraphics[width=.95\linewidth]{figures/f53_circulation.jpg}\end{center}
+
+\subsection{Подъёмная сила крыла}
+Применим конформные отображения к профилю с острой задней кромкой.
+Существует семейство решений с параметром $\Gamma$.
+При $\Gamma=0$ у задней кромки обтекается угол больше $\pi$:
+скорость бесконечна, давление стремится к минус бесконечности;
+кроме того, подъёмная сила отсутствует.
+Постулат Жуковского--Чаплыгина (правило Кутта--Жуковского):
+скорость на задней кромке должна быть конечной.
+Он выделяет единственное значение циркуляции; задняя критическая точка
+находится на задней кромке профиля. Вычисляемая подъёмная сила
+\[
+ R_y=-\rho|v_0|\Gamma
+\]
+подтверждается практикой.
+\begin{center}\includegraphics[width=.9\linewidth]{figures/f54_wing.jpg}\end{center}
+Возникновение циркуляции вокруг острой кромки связано с вязкостью.
+\begin{center}\includegraphics[width=.63\linewidth]{figures/f55_startingvortex.jpg}\end{center}
+Источник пояснения: Н. Е. Кочин, И. А. Кибель, Н. В. Розе,
+«Теоретическая гидромеханика», том I, глава VI, § 3.

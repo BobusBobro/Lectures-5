@@ -1,0 +1,9 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+
+\draw (0,0) circle(1.5);\draw (0,0) circle(.75);\draw (0,0) circle(.375);
+\fill (0,0) circle(1.3pt) node[above] {$a$};
+\foreach \x/\y/\lab in {1.2/.15/z_1,.5/-.35/z_2,.2/.1/z_3}{
+ \fill (\x,\y) circle(1.3pt);\node[right] at (\x,\y) {$\lab$};}
+\end{tikzpicture}
+\end{center}

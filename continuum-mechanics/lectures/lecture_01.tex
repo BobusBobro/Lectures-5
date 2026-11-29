@@ -1,0 +1,259 @@
+% !TeX root = ../main.tex
+\section{Лекция 1. Геометрические и кинематические характеристики}
+Лектор: М. Э. Эглит.
+Краткий обзор геометрических и кинематических характеристик, используемых
+для описания движения сплошных сред.
+\begin{enumerate}
+\item Пространственные и материальные координаты. Лагранжев и эйлеров
+способы описания движения. Материальная производная. Вычисление ускорений.
+\item Тензор малых деформаций: физический смысл компонент в декартовой
+системе, выражение через перемещения, относительное изменение объёма.
+\item Тензор скоростей деформаций, физический смысл компонент, выражение
+через скорость, скорость относительного изменения объёма.
+\item Вектор вихря.
+\item Потенциальное движение.
+\end{enumerate}
+
+\subsection{Пространственные и материальные координаты}
+Пространственная система координат --- система, относительно которой изучается
+движение. Пространственные, или эйлеровы, координаты --- координаты точек
+среды в пространственной системе координат.
+В основном используется декартова пространственная система, координаты
+обозначаются $x_1,x_2,x_3$ или $x,y,z$. Индексы у координат и компонент
+векторов и тензоров можно ставить внизу: ковариантные и контравариантные
+векторы базиса совпадают, а матрица метрического тензора единична,
+\[
+ g_{ij}=\delta_{ij}.
+\]
+Материальные, или лагранжевы, координаты --- параметры $\xi_1,\xi_2,\xi_3$,
+выделяющие индивидуальные точки среды. Для индивидуальной точки они
+не меняются в процессе движения. Например, это могут быть пространственные
+координаты точки в начальный момент времени $x_{01},x_{02},x_{03}$.
+Пространственные координаты индивидуальных точек --- функции времени,
+разные для разных частиц:
+\[
+ x_i=x_i(t,\xi_1,\xi_2,\xi_3).
+\]
+При описании по Лагранжу следят за происходящим в каждой индивидуальной
+точке среды. Все величины рассматриваются как функции времени и
+лагранжевых координат:
+\[
+ \vec v=\vec v(t,\xi_1,\xi_2,\xi_3),\quad
+ T=T(t,\xi_1,\xi_2,\xi_3),\quad p=p(t,\xi_1,\xi_2,\xi_3).
+\]
+При описании по Эйлеру следят за происходящим в точках пространства,
+через которые движется среда. Величины рассматриваются как функции $t,x_i$:
+\[
+ \vec v=\vec v(t,x_1,x_2,x_3),\quad T=T(t,x_1,x_2,x_3),\quad
+ p=p(t,x_1,x_2,x_3),\quad \xi_i=\xi_i(t,x_1,x_2,x_3).
+\]
+\begin{center}\includegraphics[width=.43\linewidth]{figures/p04_flow.jpg}\hfill
+\includegraphics[width=.35\linewidth]{figures/p04_body.jpg}\end{center}
+
+\subsection{Материальная производная и ускорение}
+Материальная, или индивидуальная, производная по времени от величины $f$
+описывает, как $f$ меняется со временем в индивидуальной точке среды.
+Это её физический смысл. По традиции механики сплошных сред она обозначается
+$df/dt$. В математике такое обозначение обычно используют, когда $f$
+зависит только от времени. В сплошных средах характеристики зависят также
+от лагранжевых или эйлеровых координат.
+Если $f=f(t,\xi_1,\xi_2,\xi_3)$, то для индивидуальной частицы $\xi_i$
+постоянны и
+\[
+ \frac{df}{dt}=\left.\frac{\partial f(t,\xi_i)}{\partial t}
+ \right|_{\xi_i=\mathrm{const}}.
+\]
+Если $f=f(t,x_1,x_2,x_3)$, следует учесть, что
+$x_i=x_i(t,\xi_1,\xi_2,\xi_3)$. По правилу производной сложной функции
+\[
+ \frac{df}{dt}=\frac{\partial f}{\partial t}
+ +\sum_{k=1}^3\frac{\partial f}{\partial x_k}
+ \left.\frac{\partial x_k}{\partial t}\right|_{\xi_i=\mathrm{const}}.
+\]
+Для индивидуальной точки $\partial x_k/\partial t|_{\xi_i}=v_k$, поэтому
+\[
+ \boxed{\frac{df}{dt}=\frac{\partial f}{\partial t}
+ +v_1\frac{\partial f}{\partial x_1}+v_2\frac{\partial f}{\partial x_2}
+ +v_3\frac{\partial f}{\partial x_3}
+ =\frac{\partial f}{\partial t}+v_k\frac{\partial f}{\partial x_k}.}
+\]
+Используется правило суммирования Эйнштейна: по индексу, повторяющемуся
+в одночлене дважды, производится суммирование от 1 до 3.
+Ускорение индивидуальной точки --- скорость изменения её скорости:
+\[
+ \vec a=\frac{d\vec v}{dt}.
+\]
+При лагранжевом описании $\vec a=\partial\vec v(t,\xi_i)/\partial t$;
+при эйлеровом
+\[
+ \vec a=\frac{\partial\vec v}{\partial t}
+ +v_1\frac{\partial\vec v}{\partial x_1}
+ +v_2\frac{\partial\vec v}{\partial x_2}
+ +v_3\frac{\partial\vec v}{\partial x_3}.
+\]
+В компонентах обеих употребляемых систем обозначений:
+\begin{align*}
+ a_1&=\frac{dv_1}{dt}=\frac{\partial v_1}{\partial t}
+ +v_1\frac{\partial v_1}{\partial x_1}+v_2\frac{\partial v_1}{\partial x_2}
+ +v_3\frac{\partial v_1}{\partial x_3},\\
+ a_2&=\frac{dv_2}{dt}=\frac{\partial v_2}{\partial t}
+ +v_1\frac{\partial v_2}{\partial x_1}+v_2\frac{\partial v_2}{\partial x_2}
+ +v_3\frac{\partial v_2}{\partial x_3},\\
+ a_3&=\frac{dv_3}{dt}=\frac{\partial v_3}{\partial t}
+ +v_1\frac{\partial v_3}{\partial x_1}+v_2\frac{\partial v_3}{\partial x_2}
+ +v_3\frac{\partial v_3}{\partial x_3},\\
+ a_x&=\frac{\partial v_x}{\partial t}+v_x\frac{\partial v_x}{\partial x}
+ +v_y\frac{\partial v_x}{\partial y}+v_z\frac{\partial v_x}{\partial z},\\
+ a_y&=\frac{\partial v_y}{\partial t}+v_x\frac{\partial v_y}{\partial x}
+ +v_y\frac{\partial v_y}{\partial y}+v_z\frac{\partial v_y}{\partial z},\\
+ a_z&=\frac{\partial v_z}{\partial t}+v_x\frac{\partial v_z}{\partial x}
+ +v_y\frac{\partial v_z}{\partial y}+v_z\frac{\partial v_z}{\partial z}.
+\end{align*}
+\paragraph{Задание.} $v_x=5y$, $v_y=2$, $v_z=0$.
+Чему равны компоненты ускорения? Является ли движение установившимся?
+Написать уравнения линий тока.
+\begin{center}\includegraphics[width=.36\linewidth]{figures/p07_curves.jpg}\end{center}
+
+\subsection{Тензор деформаций}
+Деформации --- изменения длин всевозможных материальных отрезков и углов
+между ними по сравнению с начальным недеформированным состоянием.
+В разных частях тела они могут различаться, поэтому при количественном
+описании рассматривают малую окрестность некоторой точки $M$ среды.
+\begin{center}\includegraphics[width=.65\linewidth]{figures/p08_beams.jpg}
+\includegraphics[width=.62\linewidth]{figures/p08_deformation.jpg}\end{center}
+До деформации координаты точек $M$ и $M'$:
+\[
+ M\{x_{01},x_{02},x_{03}\},\quad
+ M'\{x_{01}+dx_{01},x_{02}+dx_{02},x_{03}+dx_{03}\}.
+\]
+Длина $MM'$ до деформации $ds_0$, после деформации $ds$.
+Тензор деформаций Коши--Грина определяется соотношением
+\[
+ ds^2-ds_0^2=2\varepsilon_{kl}\,dx_{0k}\,dx_{0l}.
+\]
+Физический смысл компонент тензора малых деформаций в декартовых координатах:
+\[
+ (\varepsilon_{ij})=
+ \begin{pmatrix}
+ e_1&\frac12\chi_{12}&\frac12\chi_{13}\\
+ \frac12\chi_{21}&e_2&\frac12\chi_{23}\\
+ \frac12\chi_{31}&\frac12\chi_{32}&e_3
+ \end{pmatrix}.
+\]
+Диагональные элементы --- коэффициенты относительного удлинения отрезков,
+до деформации параллельных соответствующим осям:
+\[
+ e_1=\frac{ds_1-ds_{01}}{ds_{01}},\qquad
+ e_i=\frac{ds_i-ds_{0i}}{ds_{0i}}.
+\]
+Внедиагональные элементы --- половины изменений углов между отрезками,
+до деформации параллельными $x_i,x_k$:
+\[
+ \varepsilon_{ik}=\tfrac12\chi_{ik}
+ =\tfrac12\left(\tfrac\pi2-\psi_{ik}\right),\quad i\ne k,
+ \qquad\chi_{12}=\tfrac\pi2-\psi_{12}.
+\]
+\begin{center}\includegraphics[width=.64\linewidth]{figures/p09_axes.jpg}\end{center}
+Вектор перемещения $\vec w$ с компонентами $w_i$ соединяет начальное
+положение индивидуальной точки с её положением после деформации.
+При малых относительных перемещениях
+\[
+ \varepsilon_{ij}=\frac12\left(\frac{\partial w_i}{\partial x_j}
+ +\frac{\partial w_j}{\partial x_i}\right).
+\]
+\begin{center}\includegraphics[width=.6\linewidth]{figures/p10_displacement.jpg}\end{center}
+Коэффициент относительного изменения объёма:
+\[
+ \theta=\frac{dV-dV_0}{dV_0},\qquad
+ \theta=I_1(\varepsilon_{ij})=\varepsilon_{11}+\varepsilon_{22}+\varepsilon_{33}.
+\]
+Последнее равенство верно при малых деформациях. Если малы также
+относительные повороты, то
+\[
+ \theta=\frac{\partial w_1}{\partial x_1}
+ +\frac{\partial w_2}{\partial x_2}+\frac{\partial w_3}{\partial x_3}
+ =\operatorname{div}\vec w.
+\]
+
+\subsection{Тензор скоростей деформаций}
+Рассмотрим положения движущейся частицы в моменты $t$ и $t+\Delta t$.
+Обозначим через $\Delta\varepsilon_{ij}$ компоненты тензора малых деформаций
+второго состояния относительно первого, а через $\Delta\vec w$ --- малые
+перемещения за это время. Тензор скоростей деформаций имеет компоненты
+\[
+ e_{ij}=\lim_{\Delta t\to0}\frac{\Delta\varepsilon_{ij}}{\Delta t}.
+\]
+\begin{center}\includegraphics[width=.25\linewidth]{figures/p11_particle.jpg}\end{center}
+Диагональные $e_{ii}$ --- скорости относительного удлинения отрезков,
+лежащих в данный момент вдоль координатных осей:
+\[
+ e_{ii}=\lim_{\Delta t\to0}\frac{\Delta\varepsilon_{ii}}{\Delta t}
+ =\lim_{\Delta t\to0}\frac{e_i}{\Delta t}.
+\]
+При $i\ne j$ это половины скоростей изменения углов между отрезками,
+параллельными в данный момент осям $x_i,x_j$:
+\[
+ e_{ij}=\lim_{\Delta t\to0}\frac{\Delta\varepsilon_{ij}}{\Delta t}
+ =\frac12\lim_{\Delta t\to0}\frac{\chi_{ij}}{\Delta t}.
+\]
+Из формулы
+\[
+ \Delta\varepsilon_{ij}=\frac12\left(
+ \frac{\partial\Delta w_i}{\partial x_j}+\frac{\partial\Delta w_j}{\partial x_i}
+ \right)
+\]
+получаем
+\[
+ \boxed{e_{ij}=\frac12\left(\frac{\partial v_i}{\partial x_j}
+ +\frac{\partial v_j}{\partial x_i}\right).}
+\]
+Обозначим $\Delta\theta$ относительное изменение объёма малой частицы
+за время $\Delta t$. Тогда
+\begin{align*}
+ \lim_{\Delta t\to0}\frac{\Delta\theta}{\Delta t}
+ &=\lim_{\Delta t\to0}\frac1{\Delta t}\frac{dV-dV_0}{dV_0},\\
+ \Delta\theta&=\Delta\varepsilon_{11}+\Delta\varepsilon_{22}+\Delta\varepsilon_{33},\\
+ \lim_{\Delta t\to0}\frac{\Delta\theta}{\Delta t}
+ &=e_{11}+e_{22}+e_{33}=I_1(e),\\
+ \Delta\theta&=\operatorname{div}\Delta\vec w,\qquad
+ \lim_{\Delta t\to0}\frac{\Delta\theta}{\Delta t}
+ =\lim_{\Delta t\to0}\frac{\operatorname{div}\Delta\vec w}{\Delta t}
+ =\operatorname{div}\vec v.
+\end{align*}
+Скорость относительного изменения объёма малой окрестности любой точки
+равна первому инварианту тензора скоростей деформаций и дивергенции скорости.
+Это физический смысл как $I_1(e)$, так и $\operatorname{div}\vec v$.
+
+\subsection{Вектор вихря}
+Вектором вихря называется
+\[
+ \vec\omega=\frac12\operatorname{rot}\vec v
+ =\frac12\begin{vmatrix}
+ \vec e_1&\vec e_2&\vec e_3\\
+ \partial/\partial x_1&\partial/\partial x_2&\partial/\partial x_3\\
+ v_1&v_2&v_3
+ \end{vmatrix}.
+\]
+Механический смысл --- угловая скорость вращения частицы, которую она
+имела бы, если бы мгновенно затвердела. Если среда движется как твёрдое тело,
+без деформаций, вектор вихря --- угловая скорость тела.
+Компоненты тензоров связаны соотношениями
+\[
+ \omega_{ij}=\frac{\partial v_i}{\partial x_j}-\frac{\partial v_j}{\partial x_i},
+ \qquad e_{ij}=\frac12\left(\frac{\partial v_i}{\partial x_j}+\frac{\partial v_j}{\partial x_i}\right),
+ \qquad\frac{\partial\omega_{ij}}{\partial x_k}
+ =2\left(\frac{\partial e_{ik}}{\partial x_j}-\frac{\partial e_{jk}}{\partial x_i}\right).
+\]
+Если всюду $e_{ij}=0$, вектор вихря во всех точках один и тот же ---
+угловая скорость тела. При движении с деформированием вектор вихря
+может различаться в разных точках.
+\begin{center}\includegraphics[width=.5\linewidth]{figures/p13_wake.jpg}\end{center}
+Вектор вихря может быть отличен от нуля, даже когда все частицы движутся
+по прямым линиям. Пример --- течение Куэтта: верхняя пластина движется,
+нижняя неподвижна.
+\[
+ v_x=v_0y/h,\quad v_y=v_z=0,\qquad \omega_x=\omega_y=0,\quad
+ \omega_z=\frac12\left(\frac{\partial v_y}{\partial x}
+ -\frac{\partial v_x}{\partial y}\right)=-\frac{v_0}{2h}.
+\]
+\begin{center}\includegraphics[width=.55\linewidth]{figures/p13_couette.jpg}\end{center}

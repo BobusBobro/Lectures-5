@@ -1,0 +1,10 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+
+\draw[->] (0,0)--(5.4,0) node[right] {$t$};
+\draw[thick] plot[smooth] coordinates {(0,1.2) (1,1.7) (2,1.4) (3,1.5) (4,2) (5,2.2)};
+\foreach \x/\y/\lab in {0/1.2/\alpha,1/1.7/t_1,2/1.4/t_2,3/1.5/t_3,5/2.2/\beta}{
+ \draw[->] (\x,0)--(\x,\y);\node[below] at (\x,0) {$\lab$};}
+\node[below] at (.5,0) {$\tau_1$};
+\end{tikzpicture}
+\end{center}
