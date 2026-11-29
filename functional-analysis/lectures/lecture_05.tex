@@ -1,0 +1,214 @@
+% !TeX root = ../main.tex
+\section{Лекция 5. Алгебра множеств и меры на полукольцах}
+
+\subsection{Алгебра множеств}
+
+Для множеств \(A,B,C\subset X\) используются операции
+
+\[
+\begin{aligned}
+A\cup B&=\{x:x\in A\text{ или }x\in B\},\\
+A\cap B&=\{x:x\in A\text{ и }x\in B\},\\
+A\setminus B&=\{x:x\in A,\ x\notin B\},\\
+A\triangle B&=(A\setminus B)\cup(B\setminus A).
+\end{aligned}
+\]
+
+Обозначение \(A\sqcup B\) означает объединение непересекающихся множеств. Символ \(A'\) в этой лекции означает дополнение \(X\setminus A\), а не множество предельных точек.
+
+\textbf{Свойства операций.}
+\begin{enumerate}[start=1]
+\item Коммутативность: \(A\cup B=B\cup A\), \(A\cap B=B\cap A\), \(A\triangle B=B\triangle A\).
+\item Ассоциативность: \((A\circ B)\circ C=A\circ(B\circ C)\) для каждой операции \(\circ\in\{\cup,\cap,\triangle\}\).
+\item Дистрибутивные соотношения:
+\end{enumerate}
+
+\[
+\begin{aligned}
+(A\cup B)\cap C&=(A\cap C)\cup(B\cap C),\\
+(A\cap B)\cup C&=(A\cup C)\cap(B\cup C),\\
+(A\cup B)\setminus C&=(A\setminus C)\cup(B\setminus C),\\
+(A\cap B)\setminus C&=(A\setminus C)\cap(B\setminus C),\\
+(A\triangle B)\cap C&=(A\cap C)\triangle(B\cap C),\\
+(A\triangle B)\setminus C&=(A\setminus C)\triangle(B\setminus C).
+\end{aligned}
+\]
+
+\begin{enumerate}[start=4]
+\item Соотношения двойственности:
+\end{enumerate}
+
+\[
+\begin{gathered}
+A''=A,\qquad(A\cup B)'=A'\cap B',\qquad(A\cap B)'=A'\cup B',\\
+(A\setminus B)'=(A\cap B')'=A'\cup B.
+\end{gathered}
+\]
+
+\textbf{Свойства симметрической разности.}
+\begin{enumerate}[start=1]
+\item \(A\triangle B=A'\triangle B'\), поскольку \(A'\setminus B'=B\setminus A\) и \(B'\setminus A'=A\setminus B\).
+\item \(A\triangle B\subset(A\triangle C)\cup(C\triangle B)\). Действительно,
+\end{enumerate}
+
+\[
+A\setminus B\subset(A\setminus C)\cup(C\setminus B),\qquad
+B\setminus A\subset(B\setminus C)\cup(C\setminus A).
+\]
+
+Объединение этих включений даёт требуемое.
+\begin{enumerate}[start=3]
+\item Для \(\circ\in\{\cup,\cap,\setminus\}\) выполнено
+\end{enumerate}
+
+\[
+(A_1\circ A_2)\triangle(B_1\circ B_2)
+\subset(A_1\triangle B_1)\cup(A_2\triangle B_2).
+\]
+
+Для объединения это следует из
+
+\[
+(A_1\cup A_2)\setminus(B_1\cup B_2)
+\subset(A_1\setminus B_1)\cup(A_2\setminus B_2)
+\]
+
+и симметричного включения с переставленными \(A\) и \(B\). Для пересечения применяем доказанное к дополнениям и используем двойственность. Для разности используем \(A_1\setminus A_2=A_1\cap A_2'\) и первое свойство симметрической разности. \(\square\)
+
+\subsection{Кольца и полукольца}
+
+Пусть \(X\ne\varnothing\), \(2^X=\{A:A\subset X\}\).
+
+\begin{nameddefinition}{Определение 5.1}
+Семейство \(\sigma\subset2^X\) называется системой множеств. В конспекте \(X=\bigcup_{A\in\sigma}A\) называется единицей системы. Всюду предполагается \(\varnothing\in\sigma\). Условие \(X\in\sigma\) указывается отдельно.
+\end{nameddefinition}
+
+\begin{nameddefinition}{Определение 5.2}
+Система \(\sigma\) называется кольцом, если из \(A,B\in\sigma\) следует \(A\cup B,A\setminus B\in\sigma\). Кольцо, содержащее \(X\), называется алгеброй.
+\end{nameddefinition}
+
+\begin{nameddefinition}{Определение 5.3}
+Система \(\sigma\) называется полукольцом, если \(A\cap B\in\sigma\) для \(A,B\in\sigma\), а разность \(A\setminus B\) представляется конечным дизъюнктным объединением элементов \(\sigma\). Каждое кольцо является полукольцом.
+\end{nameddefinition}
+
+\begin{namedstatement}{Лемма 1}
+Если \(\sigma\) --- полукольцо, \(A,B_1,\ldots,B_n\in\sigma\), то \(A\setminus\bigcup_{i=1}^nB_i\) является конечным дизъюнктным объединением элементов \(\sigma\).
+\end{namedstatement}
+
+\textbf{Доказательство.} При \(n=1\) это определение. Если утверждение доказано для \(n\), то
+
+\[
+A\setminus\bigcup_{i=1}^{n+1}B_i
+=\left(\bigsqcup_jC_j\right)\setminus B_{n+1}
+=\bigsqcup_j(C_j\setminus B_{n+1})=\bigsqcup_{j,k}C_{jk},
+\]
+
+где \(C_{jk}\in\sigma\). \(\square\)
+
+\begin{nameddefinition}{Определение 5.4}
+Пересечение всех колец, содержащих \(\sigma\), обозначается \(\mathcal R(\sigma)\) и называется минимальным кольцом, содержащим \(\sigma\).
+\end{nameddefinition}
+
+\begin{namedstatement}{Теорема 1}
+Для полукольца \(\sigma\)
+\[
+\mathcal R(\sigma)=\left\{\bigsqcup_{i=1}^nA_i:A_i\in\sigma,\ n<\infty\right\}.
+\]
+\end{namedstatement}
+
+\textbf{Доказательство.} Обозначим правую часть через \(\mathcal R\). Она содержится в \(\mathcal R(\sigma)\). Если \(A=\bigsqcup_iA_i\) и \(B=\bigsqcup_jB_j\), то по лемме
+
+\[
+A\setminus B=\bigsqcup_i\left(A_i\setminus\bigcup_jB_j\right)=\bigsqcup_{i,k}C_{ik}\in\mathcal R.
+\]
+
+Кроме того, \(A\cup B=(A\setminus B)\sqcup B\in\mathcal R\). Значит, \(\mathcal R\) --- кольцо, содержащее \(\sigma\), что даёт обратное включение. \(\square\)
+
+\subsection{Меры на полукольцах}
+
+\begin{namedstatement}{Лемма 2}
+Пусть \(m:\sigma\to\mathbb R\) задана на кольце и \(m(\varnothing)=0\). Эквивалентны следующие условия:
+\begin{enumerate}[start=1]
+\item \(m(\bigsqcup_{i=1}^nA_i)=\sum_{i=1}^nm(A_i)\);
+\item \(m(A\sqcup B)=m(A)+m(B)\) для непересекающихся \(A,B\);
+\item \(m(A\cup B)+m(A\cap B)=m(A)+m(B)\).
+\end{enumerate}
+\end{namedstatement}
+
+\textbf{Доказательство.} Первое условие влечёт второе; второе влечёт первое по индукции. Третье влечёт второе при \(A\cap B=\varnothing\). Наконец, из второго и разложений \(A=(A\cap B)\sqcup(A\setminus B)\), \(B=(A\cap B)\sqcup(B\setminus A)\) получаем третье. \(\square\)
+
+\begin{nameddefinition}{Определение 5.5}
+Неотрицательная конечнозначная функция \(m:\sigma\to\mathbb R_+\) на полукольце называется аддитивной мерой, если \(m(\varnothing)=0\) и
+\[
+A=\bigsqcup_{i=1}^nA_i,\quad A,A_i\in\sigma
+\quad\Longrightarrow\quad m(A)=\sum_{i=1}^nm(A_i).
+\]
+\end{nameddefinition}
+
+Здесь \(\mathbb R_+=[0,\infty)\). Мера называется счётно аддитивной, или \(\sigma\)-аддитивной, если то же равенство выполняется для счётного дизъюнктного объединения, принадлежащего \(\sigma\).
+
+\begin{nameddefinition}{Определение 5.6}
+Мера \(m_1\) на \(\sigma_1\supset\sigma\) продолжает \(m\), если \(m_1|_\sigma=m\).
+\end{nameddefinition}
+
+\begin{namedstatement}{Теорема 2}
+Каждая конечнозначная аддитивная мера на полукольце имеет единственное аддитивное продолжение \(m'\) на \(\mathcal R(\sigma)\). Если \(m\) счётно аддитивна, то \(m'\) также счётно аддитивна.
+\end{namedstatement}
+
+\textbf{Доказательство.} Для конечного разбиения \(A=\bigsqcup_iA_i\), \(A_i\in\sigma\), полагаем \(m'(A)=\sum_im(A_i)\). При другом разбиении \(A=\bigsqcup_jB_j\)
+
+\[
+\sum_im(A_i)=\sum_{i,j}m(A_i\cap B_j)=\sum_jm(B_j).
+\]
+
+Значит, определение корректно; аддитивность и единственность следуют из него. Для счётного разбиения \(A=\bigsqcup_kB_k\), где \(B_k\in\mathcal R(\sigma)\), раскладываем каждый \(B_k\) в конечное объединение \(B_{kj}\in\sigma\). Тогда
+
+\[
+m'(A)=\sum_i\sum_{k,j}m(A_i\cap B_{kj})
+=\sum_{k,j}m(B_{kj})=\sum_km'(B_k).
+\]
+
+Все слагаемые неотрицательны. \(\square\)
+
+\subsection{Примеры и произведения полуколец}
+
+\begin{nameddefinition}{Пример 1. Мера Стилтьеса}
+В записи конспекта \(\{a,b\}\) обозначает промежуток одного из типов \((a,b),[a,b],(a,b],[a,b)\). В полукольцо включаются также пустое множество и одноточечные замкнутые промежутки. Для неубывающей функции \(\alpha:\mathbb R\to\mathbb R\) положим
+\[
+\begin{aligned}
+m_\alpha((a,b))&=\alpha(b-0)-\alpha(a+0),\\
+m_\alpha([a,b])&=\alpha(b+0)-\alpha(a-0),\\
+m_\alpha((a,b])&=\alpha(b+0)-\alpha(a+0),\\
+m_\alpha([a,b))&=\alpha(b-0)-\alpha(a-0),\\
+m_\alpha(\{a\})&=\alpha(a+0)-\alpha(a-0).
+\end{aligned}
+\]
+\end{nameddefinition}
+
+Аддитивность проверяется разбиением промежутка с учётом масс общих концов. Если \(\alpha\) непрерывна, мера любого из четырёх промежутков равна \(\alpha(b)-\alpha(a)\). При \(\alpha(x)=x\) получается длина \(b-a\).
+
+\begin{nameddefinition}{Пример 2}
+Для \(a,b\in\mathbb R^n\) прямоугольник \(\{a,b\}=\prod_{i=1}^n\{a_i,b_i\}\) имеет стандартную меру
+\[
+m(\{a,b\})=\prod_{i=1}^n(b_i-a_i).
+\]
+\end{nameddefinition}
+
+Типы концов выбираются покоординатно; вырожденные прямоугольники имеют нулевой объём.
+
+\begin{namedstatement}{Лемма 3}
+Произведение полуколец \(\sigma_1\times\cdots\times\sigma_n\) является полукольцом прямоугольников \(A_1\times\cdots\times A_n\).
+\end{namedstatement}
+
+\textbf{Доказательство.} Для двух множителей
+
+\[
+\begin{aligned}
+(A_1\times A_2)\cap(B_1\times B_2)&=(A_1\cap B_1)\times(A_2\cap B_2),\\
+(A_1\times A_2)\setminus(B_1\times B_2)
+&=(A_1\times(A_2\setminus B_2))\\
+&\quad\sqcup((A_1\setminus B_1)\times(A_2\cap B_2)).
+\end{aligned}
+\]
+
+Каждую разность в координате раскладываем по определению полукольца. Общий случай следует по индукции. \(\square\)
