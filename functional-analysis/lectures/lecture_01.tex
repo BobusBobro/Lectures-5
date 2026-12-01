@@ -1,0 +1,403 @@
+% !TeX root = ../main.tex
+\section{Лекция 1. Метрические пространства. Сходимость и непрерывность}
+
+\subsection{Литература}
+\begin{enumerate}
+\item Колмогоров Андрей Николаевич, Фомин Сергей Васильевич.
+«Элементы теории функций и функционального анализа».
+\item Дьяченко Михаил Иванович, Ульянов Пётр Лаврентьевич.
+«Мера и интеграл».
+\item Богачёв Владимир Игоревич. «Функциональный анализ».
+\item «Курс функционального анализа»\footnote{Фамилия и инициалы автора в рукописи требуют уточнения.}.
+\item Рудин Уолтер. «Основы математического анализа».
+\end{enumerate}
+
+\subsection{Метрика, сходимость и полнота}
+
+\begin{nameddefinition}{Определение 1.1. Метрика}
+Пусть $X$ --- непустое множество. Отображение
+$\rho\colon X\times X\to\R$ называется \emph{метрикой} на $X$, если
+для любых $x,y,z\in X$ выполнены условия:
+\begin{enumerate}
+\item $\rho(x,y)=\rho(y,x)$;
+\item $\rho(x,y)\le\rho(x,z)+\rho(z,y)$;
+\item $\rho(x,y)\ge0$, причём $\rho(x,y)=0$ тогда и только тогда, когда $x=y$.
+\end{enumerate}
+Пара $(X,\rho)$ называется \emph{метрическим пространством}.
+\end{nameddefinition}
+
+Если сохранить неотрицательность, симметрию, неравенство треугольника
+и условие $\rho(x,x)=0$, но допустить $\rho(x,y)=0$ при $x\ne y$,
+получится \emph{полуметрика}.
+
+\begin{nameddefinition}{Определение 1.2. Сходящаяся последовательность}
+Последовательность $\{x_n\}\subset X$ \emph{сходится} к $x\in X$, если
+\[
+\forall\varepsilon>0\ \exists N\in\N\ \forall n>N
+\qquad \rho(x_n,x)<\varepsilon.
+\]
+Обозначение: $x_n\to x$.
+\end{nameddefinition}
+
+\textbf{Единственность предела.}
+Пусть $x_n\to x$ и $x_n\to y$. Тогда
+\[
+0\le\rho(x,y)\le\rho(x,x_n)+\rho(x_n,y)\longrightarrow0.
+\]
+Следовательно, $\rho(x,y)=0$, поэтому $x=y$.
+
+\begin{nameddefinition}{Определение 1.3. Фундаментальная последовательность}
+Последовательность $\{x_n\}\subset X$ называется \emph{фундаментальной},
+или \emph{последовательностью Коши}, если
+\[
+\forall\varepsilon>0\ \exists N\in\N\ \forall n,m\ge N
+\qquad \rho(x_n,x_m)<\varepsilon.
+\]
+\end{nameddefinition}
+
+\begin{nameddefinition}{Определение 1.4. Полное пространство}
+Метрическое пространство $(X,\rho)$ называется \emph{полным}, если
+каждая фундаментальная последовательность в нём сходится к элементу $X$.
+\end{nameddefinition}
+
+\begin{nameddefinition}{Пример 1}
+Пространство $\R$ с метрикой $\rho(x,y)=|x-y|$ полно.
+\end{nameddefinition}
+
+\subsection{Шары и множества в метрическом пространстве}
+
+\begin{nameddefinition}{Определение 1.5. Открытый и замкнутый шары}
+Для $x\in X$ и $r>0$ положим
+\begin{align*}
+U_r(x)&=\{y\in X:\rho(x,y)<r\},
+&&\text{открытый шар},\\
+S_r(x)&=\{y\in X:\rho(x,y)\le r\},
+&&\text{замкнутый шар}.
+\end{align*}
+Проколотый открытый шар обозначается
+$\punctured r x=U_r(x)\setminus\{x\}$.
+\end{nameddefinition}
+
+Пусть $A\subset X$.
+\begin{nameddefinition}{Определение 1.6. Внутренность множества}
+\[
+\mathring A=\{x\in X:\exists r>0\quad U_r(x)\subset A\}.
+\]
+Точки $\mathring A$ называются \emph{внутренними точками} множества $A$.
+\end{nameddefinition}
+
+\begin{nameddefinition}{Определение 1.7. Замыкание множества}
+\[
+\overline A=\{x\in X:\forall r>0\quad U_r(x)\cap A\ne\varnothing\}.
+\]
+\end{nameddefinition}
+
+\begin{nameddefinition}{Определение 1.8. Предельные точки}
+\[
+A'=\{x\in X:\forall r>0\quad\punctured r x\cap A\ne\varnothing\}.
+\]
+Множество $A'$ состоит из всех \emph{предельных точек} множества $A$.
+\end{nameddefinition}
+
+\begin{nameddefinition}{Определение 1.9. Изолированные точки}
+\[
+\widetilde A=\{x\in X:\exists r>0\quad U_r(x)\cap A=\{x\}\}.
+\]
+Множество $\widetilde A$ состоит из всех \emph{изолированных точек}
+множества $A$.
+\end{nameddefinition}
+
+\begin{nameddefinition}{Определение 1.10. Открытые и замкнутые множества}
+Множество $A$ называется \emph{открытым}, если $\mathring A=A$,
+и \emph{замкнутым}, если $\overline A=A$.
+\end{nameddefinition}
+
+\begin{nameddefinition}{Определение 1.11. Плотность}
+Множество $A\subset X$ называется \emph{всюду плотным} в $X$,
+если $\overline A=X$, и \emph{нигде не плотным}, если
+$\mathring{\overline A}=\varnothing$.
+\end{nameddefinition}
+
+\begin{nameddefinition}{Пример 2}
+В пространстве $\R$ с метрикой $\rho(x,y)=|x-y|$ при $a<b$:
+\begin{itemize}
+\item интервал $(a,b)=\{x\in\R:a<x<b\}$ открыт;
+\item отрезок $[a,b]=\{x\in\R:a\le x\le b\}$ замкнут;
+\item множество $\mathbb Q$ всюду плотно в $\R$;
+\item множество $\N$ нигде не плотно в $\R$.
+\end{itemize}
+\end{nameddefinition}
+
+\textbf{Связь открытых и замкнутых множеств.}
+Если $A=X\setminus B$, то
+\[
+A\text{ открыто}\quad\Longleftrightarrow\quad B\text{ замкнуто}.
+\]
+Действительно, если $A$ открыто и $x\in A$, то некоторый шар $U_r(x)$
+не пересекает $B$. Поэтому $x\notin\overline B$, откуда
+$\overline B\subset B$. Обратное включение выполняется всегда,
+следовательно, $B$ замкнуто.
+Обратно, если $B=\overline B$ и $x\notin B$, то $x\notin\overline B$.
+Существует $r>0$, для которого $U_r(x)\cap B=\varnothing$.
+Тогда $U_r(x)\subset A$, поэтому $A$ открыто.
+
+\begin{nameddefinition}{Определение 1.12. Сепарабельное пространство}
+Метрическое пространство $(X,\rho)$ называется \emph{сепарабельным},
+если в нём существует счётное всюду плотное подмножество.
+\end{nameddefinition}
+
+\subsection{Примеры метрических пространств}
+
+\begin{nameddefinition}{Пример 3. Евклидово пространство}
+Пусть $x=(x_1,\ldots,x_n)$ и $y=(y_1,\ldots,y_n)$ --- элементы $\R^n$.
+Операции задаются формулами
+\[
+x+y=(x_1+y_1,\ldots,x_n+y_n),\qquad
+\lambda x=(\lambda x_1,\ldots,\lambda x_n),\quad\lambda\in\R.
+\]
+Норма и метрика имеют вид
+\[
+\norm x=\left(\sum_{i=1}^n|x_i|^2\right)^{1/2},\qquad
+\rho(x,y)=\norm{x-y}.
+\]
+Неравенство треугольника следует из
+\[
+\left(\sum_{i=1}^n|x_i+y_i|^2\right)^{1/2}
+\le\left(\sum_{i=1}^n|x_i|^2\right)^{1/2}
++\left(\sum_{i=1}^n|y_i|^2\right)^{1/2}.
+\]
+\end{nameddefinition}
+
+\begin{nameddefinition}{Пример 4. Ограниченные функции}
+Для непустого множества $X$ положим
+\[
+B(X)=\{f\colon X\to\R:\exists C>0\ \forall x\in X\quad |f(x)|\le C\}.
+\]
+Операции, норма и метрика задаются формулами
+\begin{gather*}
+(f+g)(x)=f(x)+g(x),\qquad (\lambda f)(x)=\lambda f(x),\quad\lambda\in\R,\\
+\norm f=\sup_{x\in X}|f(x)|,\qquad\rho(f,g)=\norm{f-g}.
+\end{gather*}
+\end{nameddefinition}
+
+\textbf{Полнота $B(X)$.}
+Пусть $\{f_n\}\subset B(X)$ --- фундаментальная последовательность.
+Для любого $\varepsilon>0$ существует $N\in\N$, такое что
+\[
+\forall n,m\ge N\qquad
+\sup_{x\in X}|f_n(x)-f_m(x)|<\varepsilon.
+\]
+При каждом фиксированном $x\in X$ числовая последовательность
+$\{f_n(x)\}$ фундаментальна. По полноте $\R$ существует предел
+\[
+f(x)=\lim_{m\to\infty}f_m(x).
+\]
+Фиксируем $n\ge N$ и переходим к пределу по $m$. Получаем
+\[
+|f_n(x)-f(x)|\le\varepsilon\qquad\forall x\in X.
+\]
+Сначала проверим, что $f\in B(X)$. Применяя эту оценку при
+$\varepsilon=1$ и фиксируя подходящий $n$, имеем
+\[
+|f(x)|\le|f(x)-f_n(x)|+|f_n(x)|\le1+\norm{f_n}
+\qquad\forall x\in X.
+\]
+Следовательно, $f$ ограничена. Теперь для произвольного $\varepsilon>0$
+применяем фундаментальность с точностью $\varepsilon/2$. Тогда при
+достаточно больших $n$
+\[
+\norm{f_n-f}=\sup_{x\in X}|f_n(x)-f(x)|
+\le\varepsilon/2<\varepsilon.
+\]
+Таким образом, $f_n\to f$ в $B(X)$, и пространство $B(X)$ полно.
+\hfill$\square$
+
+\subsection{Непрерывные отображения}
+
+\begin{nameddefinition}{Определение 1.13. Непрерывность}
+Отображение $f\colon X\to Y$ метрических пространств $(X,\rho)$
+и $(Y,\rho_1)$ называется \emph{непрерывным}, если
+\[
+\forall x\in X\ \forall\varepsilon>0\ \exists\delta>0\ \forall y\in X
+\quad\rho(x,y)<\delta\ \Longrightarrow\
+\rho_1(f(x),f(y))<\varepsilon.
+\]
+\end{nameddefinition}
+
+\begin{nameddefinition}{Пример 5. Непрерывность метрики}
+Функция $(x,y)\mapsto\rho(x,y)$ непрерывна на $X\times X$.
+Действительно,
+\begin{align*}
+|\rho(x,y)-\rho(x_0,y_0)|
+&\le|\rho(x,y)-\rho(x_0,y)|\\
+&\quad+|\rho(x_0,y)-\rho(x_0,y_0)|\\
+&\le\rho(x,x_0)+\rho(y,y_0).
+\end{align*}
+Поэтому при $\rho(x,x_0)<\varepsilon/2$ и
+$\rho(y,y_0)<\varepsilon/2$ разность значений метрики меньше $\varepsilon$.
+\end{nameddefinition}
+
+\begin{namedstatement}{Теорема 1. Эквивалентные условия непрерывности}
+Для отображения $f\colon X\to Y$ метрических пространств
+следующие условия эквивалентны:
+\begin{enumerate}
+\item $f$ непрерывно;
+\item из $x_n\to x$ следует $f(x_n)\to f(x)$;
+\item прообраз любого замкнутого множества $A\subset Y$ замкнут в $X$;
+\item прообраз любого открытого множества $A\subset Y$ открыт в $X$.
+\end{enumerate}
+\end{namedstatement}
+
+\begin{proof}
+$1\Rightarrow2$.
+Пусть $x_n\to x$ и $\varepsilon>0$. По непрерывности существует
+$\delta>0$, такое что из $\rho(y,x)<\delta$ следует
+$\rho_1(f(y),f(x))<\varepsilon$.
+По сходимости существует $N$, для которого
+$\rho(x_n,x)<\delta$ при $n>N$. Тогда
+$\rho_1(f(x_n),f(x))<\varepsilon$, поэтому $f(x_n)\to f(x)$.
+
+$2\Rightarrow3$.
+Пусть $A\subset Y$ замкнуто, $x_n\in f^{-1}(A)$ и $x_n\to x$.
+По условию $f(x_n)\to f(x)$. Поскольку $f(x_n)\in A$ и $A$ замкнуто,
+$f(x)\in A$. Значит, $x\in f^{-1}(A)$.
+Используем характеристику замкнутых множеств через пределы
+последовательностей, приведённую в конце лекции.
+
+$3\Rightarrow4$.
+Пусть $B\subset Y$ открыто. Тогда $A=Y\setminus B$ замкнуто,
+поэтому $f^{-1}(A)$ замкнуто. Следовательно,
+\[
+f^{-1}(B)=X\setminus f^{-1}(A)
+\]
+открыто.
+
+$4\Rightarrow1$.
+Фиксируем $x\in X$ и $\varepsilon>0$. Шар $U_\varepsilon(f(x))$
+открыт в $Y$, поэтому его прообраз открыт в $X$ и содержит $x$.
+Существует $\delta>0$, такое что
+\[
+U_\delta(x)\subset f^{-1}\bigl(U_\varepsilon(f(x))\bigr).
+\]
+Значит, из $\rho(x,y)<\delta$ следует
+$\rho_1(f(x),f(y))<\varepsilon$. Это непрерывность $f$.
+\end{proof}
+
+\begin{namedstatement}{Лемма 1. Замкнутое подмножество полного пространства}
+Пусть $M\subset X$ --- замкнутое множество в полном метрическом
+пространстве $(X,\rho)$. Тогда $(M,\rho)$ полно.
+\end{namedstatement}
+\begin{proof}
+Пусть $\{x_n\}\subset M$ --- фундаментальная последовательность.
+Она фундаментальна и в $X$, поэтому по полноте $X$ существует
+$x\in X$, для которого $x_n\to x$.
+По замкнутости $M$ имеем $x\in M$.
+Следовательно, последовательность сходится в $M$.
+\end{proof}
+
+\subsection{Пополнение метрического пространства}
+
+\begin{namedstatement}{Теорема 2. О пополнении метрического пространства}
+Для каждого метрического пространства $(X,\rho)$ существует полное
+метрическое пространство $(Y,\rho_1)$ и отображение $F\colon X\to Y$,
+для которых:
+\begin{enumerate}
+\item $\rho_1(F(x),F(y))=\rho(x,y)$ для всех $x,y\in X$;
+\item образ $F(X)$ всюду плотен в $Y$.
+\end{enumerate}
+\end{namedstatement}
+
+\begin{proof}
+Фиксируем $x_0\in X$ и для каждого $x\in X$ определим функцию
+\[
+\varphi_x(z)=\rho(x,z)-\rho(x_0,z),\qquad z\in X.
+\]
+Из неравенства треугольника следует
+\[
+|\varphi_x(z)|=|\rho(x,z)-\rho(x_0,z)|\le\rho(x,x_0).
+\]
+Следовательно, $\varphi_x\in B(X)$.
+Определим отображение $F\colon X\to B(X)$ формулой $F(x)=\varphi_x$.
+Положим
+\[
+Y=\overline{F(X)}\subset B(X),\qquad
+\rho_1(g,h)=\norm{g-h}.
+\]
+Пространство $B(X)$ полно, а $Y$ замкнуто в нём.
+По лемме 1 пространство $Y$ полно. По определению замыкания
+образ $F(X)$ всюду плотен в $Y$.
+
+Остаётся проверить сохранение расстояний:
+\begin{align*}
+\rho_1(F(x),F(y))
+&=\sup_{z\in X}|\varphi_x(z)-\varphi_y(z)|\\
+&=\sup_{z\in X}|\rho(x,z)-\rho(y,z)|\le\rho(x,y).
+\end{align*}
+При $z=y$ выражение под супремумом равно $\rho(x,y)$.
+Поэтому выполняется и обратная оценка, откуда
+\[
+\rho_1(F(x),F(y))=\rho(x,y).
+\]
+Таким образом, $F$ --- изометрическое отображение.
+\end{proof}
+
+\subsection{Сжимающие отображения}
+
+\begin{nameddefinition}{Определение 1.14. Сжимающее отображение}
+Отображение $f\colon X\to Y$ называется \emph{сжимающим}, если
+существует $\lambda\in(0,1)$, такое что
+\[
+\rho_1(f(x),f(y))\le\lambda\rho(x,y)
+\qquad\forall x,y\in X.
+\]
+\end{nameddefinition}
+
+\begin{namedstatement}{Теорема 3. О неподвижной точке сжимающего отображения}
+Пусть $(X,\rho)$ --- непустое полное метрическое пространство.
+Тогда каждое сжимающее отображение $f\colon X\to X$ имеет
+единственную неподвижную точку:
+\[
+\exists!x_0\in X\qquad f(x_0)=x_0.
+\]
+\end{namedstatement}
+
+\begin{proof}
+Выберем $x_1\in X$ и положим $x_{n+1}=f(x_n)$ для $n\ge1$.
+Последовательно применяя условие сжатия, получаем
+\[
+\rho(x_k,x_{k+1})\le\lambda^{k-1}\rho(x_1,x_2),\qquad k\ge1.
+\]
+При $m>n$ по неравенству треугольника
+\begin{align*}
+\rho(x_n,x_m)
+&\le\sum_{k=n}^{m-1}\rho(x_k,x_{k+1})\\
+&\le\rho(x_1,x_2)\sum_{k=n}^{m-1}\lambda^{k-1}\\
+&\le\frac{\lambda^{n-1}}{1-\lambda}\rho(x_1,x_2)
+\longrightarrow0\qquad(n\to\infty).
+\end{align*}
+Правая часть не зависит от $m$, поэтому $\{x_n\}$ фундаментальна.
+По полноте существует $x_0\in X$, такое что $x_n\to x_0$.
+Условие сжатия даёт
+\[
+\rho(f(x_n),f(x_0))\le\lambda\rho(x_n,x_0)\longrightarrow0.
+\]
+Следовательно, $x_{n+1}=f(x_n)\to f(x_0)$.
+Но $x_{n+1}\to x_0$, поэтому по единственности предела $f(x_0)=x_0$.
+
+Если $y_0$ --- ещё одна неподвижная точка, то
+\[
+\rho(x_0,y_0)=\rho(f(x_0),f(y_0))\le\lambda\rho(x_0,y_0).
+\]
+Поскольку $\lambda<1$, отсюда $\rho(x_0,y_0)=0$, то есть $x_0=y_0$.
+\end{proof}
+
+\subsection{Свойства операции замыкания}
+
+Для множеств $A,B\subset X$ выполняются свойства:
+\begin{enumerate}[nosep]
+\item $\overline A=\{x\in X:\exists\{x_n\}\subset A\quad x_n\to x\}$.
+В частности, множество замкнуто тогда и только тогда, когда оно
+содержит пределы всех сходящихся в $X$ последовательностей своих точек.
+\item $\overline{A\cup B}=\overline A\cup\overline B$.
+\item $\overline{\overline A}=\overline A$.
+\end{enumerate}

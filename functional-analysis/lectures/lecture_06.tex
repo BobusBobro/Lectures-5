@@ -1,0 +1,164 @@
+% !TeX root = ../main.tex
+\section{Лекция 6. Внешняя мера и продолжение меры по Лебегу}
+
+\subsection{Свойства мер}
+
+Пусть \(m:\sigma\to\mathbb R_+\) --- конечнозначная аддитивная мера, \(m'\) --- её продолжение на \(\mathcal R(\sigma)\).
+
+\begin{enumerate}[start=1]
+\item Счётная монотонность: если \(A\supset\bigsqcup_{i=1}^{\infty}A_i\), то \(m(A)\ge\sum_i m(A_i)\). Действительно, \(B_n=A\setminus\bigsqcup_{i=1}^nA_i\in\mathcal R(\sigma)\), и
+\end{enumerate}
+
+\[
+m(A)=m'(B_n)+\sum_{i=1}^nm(A_i)\ge\sum_{i=1}^nm(A_i).
+\]
+
+Переходим к пределу по \(n\).
+
+\begin{enumerate}[start=2]
+\item Полуаддитивность: из \(A\subset\bigcup_{i=1}^nA_i\) следует \(m(A)\le\sum_{i=1}^nm(A_i)\). Для счётного покрытия эта оценка верна, если мера счётно аддитивна. Положим \(B_1=A_1\), \(B_i=A_i\setminus\bigcup_{j<i}A_j\). Это непересекающиеся элементы кольца; \(A=\bigsqcup_i(A\cap B_i)\). Поэтому
+\end{enumerate}
+
+\[
+m(A)=\sum_im'(A\cap B_i)\le\sum_im'(B_i)\le\sum_im(A_i).
+\]
+
+\begin{enumerate}[start=3]
+\item Непрерывность снизу для счётно аддитивной меры: если \(A_n\uparrow A\), то \(m(A_n)\to m(A)\). При \(A_0=\varnothing\)
+\end{enumerate}
+
+\[
+A=\bigsqcup_{i\ge1}(A_i\setminus A_{i-1}),\qquad
+m(A)=\lim_n\sum_{i=1}^n\bigl(m(A_i)-m(A_{i-1})\bigr)=\lim_nm(A_n).
+\]
+
+\begin{enumerate}[start=4]
+\item Непрерывность сверху: если \(A_n\downarrow A\) и \(m(A_1)<\infty\), то \(m(A_n)\to m(A)\). Используем
+\end{enumerate}
+
+\[
+A_1\setminus A=\bigsqcup_{i\ge1}(A_i\setminus A_{i+1}),\qquad
+m(A_1)-m(A)=m(A_1)-\lim_nm(A_n).
+\]
+
+При переходе к мерам со значением \(+\infty\) условие конечности \(m(A_1)\) существенно.
+
+\subsection{Внешняя мера}
+
+Пусть теперь \(m\) счётно аддитивна. Через \(\mathcal U\) обозначим систему множеств, допускающих счётное покрытие элементами \(\sigma\).
+
+\begin{nameddefinition}{Определение 6.1}
+Внешняя мера задаётся формулой
+\[
+\mu^*(A)=\inf\left\{\sum_{i=1}^{\infty}m(B_i):A\subset\bigcup_iB_i,\ B_i\in\sigma\right\},
+\qquad A\in\mathcal U.
+\]
+\end{nameddefinition}
+
+Она принимает значения в \(\overline{\mathbb R}_+=[0,\infty]\). Используются соглашения \(a+\infty=\infty\), \(0\cdot\infty=0\), \(a\cdot\infty=\infty\) при \(a>0\).
+
+\textbf{Свойства внешней меры.}
+\begin{enumerate}[start=1]
+\item \(\mu^*(\varnothing)=0\).
+\item Если \(A\subset B\), то \(\mu^*(A)\le\mu^*(B)\).
+\item Если \(A\subset\bigcup_iA_i\), то \(\mu^*(A)\le\sum_i\mu^*(A_i)\).
+\end{enumerate}
+
+Для третьего свойства достаточно рассмотреть \(\mu^*(A_i)<\infty\). Выбираем покрытия \(A_i\subset\bigcup_jB_{ij}\), для которых \(\sum_jm(B_{ij})<\mu^*(A_i)+\varepsilon/2^i\). Тогда
+
+\[
+\mu^*(A)\le\sum_{i,j}m(B_{ij})\le\sum_i\mu^*(A_i)+\varepsilon.
+\]
+
+Устремляя \(\varepsilon\) к нулю, получаем утверждение.
+
+\begin{enumerate}[start=4]
+\item Для \(A\in\mathcal R(\sigma)\) имеем \(\mu^*(A)=m'(A)\). Покрытие собственным конечным разбиением даёт \(\mu^*(A)\le m'(A)\), а счётная полуаддитивность \(m'\) даёт обратную оценку для любого покрытия. \(\square\)
+\end{enumerate}
+
+\subsection{Регулярность}
+
+\begin{nameddefinition}{Определение 6.2}
+Мера на полукольце ограниченных промежутков в \(\mathbb R^n\) регулярна, если для каждого \(A\in\sigma\) и \(\varepsilon>0\) существуют замкнутый \(F\) и открытый \(G\) из \(\sigma\), такие что
+\[
+F\subset A\subset G,\qquad m(G)-\varepsilon<m(A)<m(F)+\varepsilon.
+\]
+\end{nameddefinition}
+
+\begin{namedstatement}{Теорема}
+Регулярная аддитивная мера на этом полукольце счётно аддитивна.
+\end{namedstatement}
+
+\textbf{Доказательство.} Пусть \(A=\bigsqcup_iA_i\). Нижняя оценка \(m(A)\ge\sum_i m(A_i)\) уже доказана. Выбираем компакт \(F\subset A\), для которого \(m(A)<m(F)+\varepsilon/2\), и открытые \(G_i\supset A_i\), для которых \(m(G_i)<m(A_i)+\varepsilon/2^{i+1}\). Из покрытия компакта выделяется конечное подпокрытие, поэтому
+
+\[
+m(A)<m(F)+\varepsilon/2
+\le\sum_{i=1}^nm(G_i)+\varepsilon/2
+\le\sum_{i=1}^{\infty}m(A_i)+\varepsilon.
+\]
+
+Переходим к пределу \(\varepsilon\downarrow0\). \(\square\)
+
+\begin{namedstatement}{Следствие}
+Меры Стилтьеса на прямой и стандартная мера в \(\mathbb R^n\) счётно аддитивны.
+\end{namedstatement}
+
+\subsection{Измеримые множества и продолжение меры}
+
+\begin{nameddefinition}{Определение 6.3}
+Кольцо называется \(\sigma\)-кольцом, если замкнуто относительно счётных объединений. Если оно содержит \(X\), оно называется \(\sigma\)-алгеброй.
+\end{nameddefinition}
+
+Положим \(\widehat{\mathcal U}=\{A\in\mathcal U:\mu^*(A)<\infty\}\).
+
+\begin{nameddefinition}{Определение 6.4}
+Множество \(A\in\widehat{\mathcal U}\) измеримо, если
+\[
+\forall\varepsilon>0\ \exists B\in\mathcal R(\sigma)\qquad
+\mu^*(A\triangle B)<\varepsilon.
+\]
+\end{nameddefinition}
+
+Систему таких множеств обозначаем \(\widehat{\mathcal M}\).
+
+Положим \(\rho(A,B)=\mu^*(A\triangle B)\). Симметрия очевидна, а неравенство треугольника следует из \(A\triangle B\subset(A\triangle C)\cup(C\triangle B)\). Это полуметрика. После отождествления \(A\sim B\), если \(\mu^*(A\triangle B)=0\), получаем метрику на классах эквивалентности. В этой метрике \(\widehat{\mathcal M}\) является замыканием \(\mathcal R(\sigma)\).
+
+\begin{namedstatement}{Лемма}
+Внешняя мера непрерывна на \(\widehat{\mathcal U}\) относительно \(\rho\).
+\end{namedstatement}
+
+\textbf{Доказательство.} Из \(A\subset B\cup(A\triangle B)\) и симметричного включения следует
+
+\[
+|\mu^*(A)-\mu^*(B)|\le\mu^*(A\triangle B)=\rho(A,B).
+\]
+
+Таким образом, внешняя мера удовлетворяет условию Липшица. \(\square\)
+
+\begin{nameddefinition}{Определение 6.5}
+Множество \(A\in\mathcal U\) измеримо в общем случае, если \(A=\bigcup_iA_i\), где \(A_i\in\widehat{\mathcal M}\). Система всех таких множеств обозначается \(\mathcal M\).
+\end{nameddefinition}
+
+\begin{namedstatement}{Теорема о продолжении меры}
+Система \(\mathcal M\) является \(\sigma\)-кольцом, а \(\mu=\mu^*|_{\mathcal M}\) --- счётно аддитивной мерой, продолжающей \(m\).
+\end{namedstatement}
+
+\textbf{Доказательство.} Сохраняем построение конспекта через приближение множеств кольца.
+
+I. Система \(\widehat{\mathcal M}\) является кольцом. Для приближений \(A_n\to A\), \(B_n\to B\) в полуметрике \(\rho\) оценки симметрических разностей дают для каждой операции \(\circ\in\{\cup,\cap,\setminus\}\)
+
+\[
+\rho(A\circ B,A_n\circ B_n)\le\rho(A,A_n)+\rho(B,B_n)\to0.
+\]
+
+II. Мера \(\mu\) конечна и аддитивна на \(\widehat{\mathcal M}\). Это следует из непрерывности внешней меры и равенства
+
+\[
+m'(A_n\cup B_n)+m'(A_n\cap B_n)=m'(A_n)+m'(B_n).
+\]
+
+III. Если \(E_i\in\widehat{\mathcal M}\) попарно не пересекаются и \(E=\bigcup_iE_i\) имеет конечную внешнюю меру, то \(E\in\widehat{\mathcal M}\). Конечная аддитивность и монотонность дают \(\sum_i\mu(E_i)\le\mu^*(E)<\infty\). Внешняя мера хвоста объединения не больше хвоста этого ряда. Поэтому \(E\) приближается конечными объединениями \(E_i\), а они приближаются множествами \(\mathcal R(\sigma)\). Для произвольного объединения множеств конечной меры сначала заменяем их непересекающимися разностями. Тем самым доказан тот же факт без предположения попарной непересекаемости.
+
+IV. Система \(\mathcal M\) замкнута относительно счётных объединений по определению. Если \(A=\bigcup_iA_i\), \(B=\bigcup_jB_j\), где все части принадлежат \(\widehat{\mathcal M}\), то \(A_i\cap B=\bigcup_j(A_i\cap B_j)\) имеет конечную внешнюю меру. По пункту III оно принадлежит \(\widehat{\mathcal M}\). Тогда \(A_i\setminus B\in\widehat{\mathcal M}\), а \(A\setminus B=\bigcup_i(A_i\setminus B)\in\mathcal M\). Значит, \(\mathcal M\) --- \(\sigma\)-кольцо.
+
+V. Для непересекающихся \(E_i\in\mathcal M\) полуаддитивность даёт \(\mu(\bigcup_iE_i)\le\sum_i\mu(E_i)\). Для обратной оценки берём конечное число непересекающихся частей конечной меры внутри этих \(E_i\). Их объединение измеримо, его мера равна сумме мер частей и не превосходит \(\mu(\bigcup_iE_i)\). Каждое \(E_i\) можно разложить на счётное число непересекающихся частей конечной меры; для такого разложения равенство меры сумме следует из конечной аддитивности и полуаддитивности. Устремляя число выбранных частей к бесконечности, получаем обратную оценку. Поэтому \(\mu\) счётно аддитивна. \(\square\)
