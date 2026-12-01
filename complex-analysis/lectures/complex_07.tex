@@ -1,184 +1,228 @@
 % !TeX root = ../main.tex
+% Рукопись, с. 21–24.
 \section{Лекция 7. Формула Коши и степенной ряд}
 
 \subsection{Теорема Коши для неконцентрического кольца}
-Напомним: лемма Гурса даёт треугольное условие для голоморфной
-функции. Непрерывная функция с этим условием имеет первообразную
-в любом круге, целиком лежащем в её области определения.
+Было. Лемма Гурса:
+\[
+    f\in\mathcal O(D),\quad\Delta\text{ --- треугольник},\quad
+    \overline\Delta\subset D
+    \ \Rightarrow\ \int_{\partial^+\Delta}f(z)\,dz=0.
+\]
+Если $U$ --- круг, $f\in C(U)$ и удовлетворяет условию треугольника:
+\[
+    \forall\Delta\subset\overline\Delta\subset U
+    \qquad \int_{\partial^+\Delta}f(z)\,dz=0,
+\]
+то $f$ имеет первообразную в $U$.
 
-Пусть $U_1,U_2$ --- открытые круги, $\overline{U_2}\subset U_1$,
-$D=U_1\setminus\overline{U_2}$, $\overline D\subset G$,
-$f\in\mathcal O(G)$. Докажем
+Пусть $U_1,U_2$ --- открытые круги, $\overline U_2\subset U_1$,
+$D=U_1\setminus\overline U_2$, $G\supset\overline D$ --- область
+и $f$ голоморфна в $G$. Тогда
 \[
     \int_{\partial^+D}f(z)\,dz=0.
 \]
-Обозначим радиусы $U_1,U_2$ через $R,r$.
-По компактности границы можно выбрать $d>0$ так, чтобы каждый
-круг радиуса $d$ с центром на $\partial U_1\cup\partial U_2$
-лежал в $G$, а приближающие многоугольники оставались разделёнными.
-Например, при $G\ne\mathbb C$ можно взять $d$ меньше
+\begin{proof}
+Обозначим
 \[
-    \frac12\min\{\operatorname{dist}(\partial D,\mathbb C\setminus G),
-       \operatorname{dist}(\partial U_1,\partial U_2)\}.
+    d_1=\operatorname{dist}(\partial D,\partial G),\qquad
+    d_2=\operatorname{dist}(\partial U_1,\partial U_2),\qquad
+    d=\min\{d_1,d_2\}.
 \]
-Впишем в $\partial U_1$ правильный $N$-угольник $P_{1N}$.
-Выберем $N$ настолько большим, чтобы
+Пусть $R$ --- радиус $U_1$, $r$ --- радиус $U_2$.
+% При G=C принимаем d_1=∞.
+В $\partial U_1$ вписан правильный $N$-угольник $P_{1N}$.
+Тогда $P_{1N}$ лежит в $R(1-\cos(\pi/N))$-окрестности $\partial U_1$.
+Возьмём $N$ столь большим, что
 \[
-    R\bigl(1-\cos(\pi/N)\bigr)<d,\qquad \frac{2\pi R}{N}<d,
+    R\left(1-\cos\frac\pi N\right)<d,\qquad
+    \frac{2\pi R}N<d.
 \]
-и $\overline{U_2}\subset P_{1N}$.
-Длина хорды равна $2R\sin(\pi/N)\le2\pi R/N$.
-Каждая малая дуга и соответствующая хорда лежат в одном из кругов,
-где у $f$ есть первообразная. По формуле Ньютона--Лейбница их
-интегралы совпадают. Следовательно,
+Длина хорды равна $2R\sin(\pi/N)\leqslant2\pi R/N$.
+Тогда
 \[
-    \int_{\partial^+U_1}f\,dz=\int_{\partial^+P_{1N}}f\,dz.
+    \int_{\partial^+U_1}f(z)\,dz
+    =\int_{\partial^+P_{1N}}f(z)\,dz.
 \]
-Аналогично опишем около $\partial U_2$ правильный $N$-угольник
-$P_{2N}$. При увеличении $N$ его стороны и соответствующие дуги
-также помещаются в указанные круги, поэтому
+В кругах радиуса $d$ с центрами на границе $\partial U_1$
+функция $f$ голоморфна. Поэтому
 \[
-    \int_{\partial^-U_2}f\,dz=\int_{\partial^-P_{2N}}f\,dz.
+    \int_{\text{дуга }1/N}f(z)\,dz
+    =\int_{\text{сторона }P_{1N}}f(z)\,dz
+    =F(\text{конец})-F(\text{начало}),
 \]
-Здесь достаточно увеличить $N$ ещё раз так, чтобы
-\[
-    2r\tan(\pi/N)<d,\qquad r\bigl(1/\cos(\pi/N)-1\bigr)<d.
-\]
-Длина описанной стороны и её максимальное отклонение от окружности
-тогда малы, поскольку обе указанные величины стремятся к нулю. Тогда $\overline{P_{2N}}\subset P_{1N}$ и всё замкнутое
-многоугольное кольцо содержится в $G$.
-Разобьём его на треугольники. Интеграл по границе каждого равен
-нулю по лемме Гурса, а интегралы по общим сторонам сокращаются.
-Итак,
-\[
-    \int_{\partial^+D}f\,dz
-    =\int_{\partial^+P_{1N}}f\,dz
-        +\int_{\partial^-P_{2N}}f\,dz=0.
-\]
+где $F$ --- первообразная для $f$ в соответствующем малом круге.
+% Подпись после «в круге» на с. 22 сокращена; имеется в виду малый круг.
 
-\input{images/complex/ring_approximation}
+Впишем в $\partial U_2$ правильный $N$-угольник $P_{2N}$.
+Тогда $2\pi r/N<d$ и
+\[
+    \int_{\partial^-U_2}f(z)\,dz
+    =\int_{\partial^-P_{2N}}f(z)\,dz
+\]
+(в кругах радиуса $d$ с центрами на $\partial U_2$
+функция $f$ тоже голоморфна).
+Значит,
+\begin{align*}
+    \int_{\partial^+D}f(z)\,dz
+    &=\int_{\partial^+U_1}f(z)\,dz+\int_{\partial^-U_2}f(z)\,dz\\
+    &=\int_{\partial^+P_{1N}}f(z)\,dz+\int_{\partial^-P_{2N}}f(z)\,dz\\
+    &=\int_{\partial^+(P_{1N}\setminus\overline P_{2N})}f(z)\,dz.
+\end{align*}
+Область $P_{1N}\setminus\overline P_{2N}$ разбивается на треугольники,
+лежащие вместе с замыканием в $G$.
+Сумма интегралов от $f$ по их положительно ориентированным границам равна
+\[
+    \int_{\partial^+P_{1N}}f(z)\,dz+\int_{\partial^-P_{2N}}f(z)\,dz.
+\]
+По лемме Гурса
+\[
+    \int_{\partial^+\Delta}f(z)\,dz=0
+    \qquad\forall\Delta\subset\overline\Delta\subset G.
+\]
+Следовательно,
+\[
+    \int_{\partial^+(P_{1N}\setminus\overline P_{2N})}f(z)\,dz=0.
+\]
+\end{proof}
 
 \subsection{Интегральная формула Коши для круга}
-
 \begin{theorem}
-Пусть $U=\{z:|z-a|<R\}$, $\overline U\subset G$,
-$f\in\mathcal O(G)$. Для любого $z_0\in U$
+Пусть $U=\{|z-a|<R\}$ --- круг, $\overline U\subset G$,
+$f$ голоморфна в $G$. Тогда $\forall z_0\in U$ верна формула
 \[
-    f(z_0)=\frac1{2\pi i}\int_{\partial^+U}
-        \frac{f(z)}{z-z_0}\,dz.
+    f(z_0)=\frac1{2\pi i}\int_{\partial^+U}\frac{f(z)}{z-z_0}\,dz.
 \]
 \end{theorem}
 \begin{proof}
-Возьмём малый круг $U_r=\{z:|z-z_0|<r\}$,
-$\overline{U_r}\subset U$. Функция $f(z)/(z-z_0)$ голоморфна
-в окрестности замкнутого кольца, поэтому
+Пусть $U_r$ --- круг с центром $z_0$ радиуса $r$,
+$\overline U_r\subset U$. По интегральной теореме Коши
 \[
+    \int_{\partial^+(U\setminus\overline U_r)}
+        \frac{f(z)}{z-z_0}\,dz=0
+    \ \Rightarrow\
     \int_{\partial^+U}\frac{f(z)}{z-z_0}\,dz
-    =\int_{\partial^+U_r}\frac{f(z)}{z-z_0}\,dz.
+        =\int_{\partial^+U_r}\frac{f(z)}{z-z_0}\,dz.
 \]
-По параметризации $z=z_0+re^{it}$, $0\le t\le2\pi$,
-\[
-    \int_{\partial^+U_r}\frac{dz}{z-z_0}
-    =\int_0^{2\pi}i\,dt=2\pi i.
-\]
-Следовательно,
 \begin{align*}
-    \left|\frac1{2\pi i}\int_{\partial^+U}
-        \frac{f(z)}{z-z_0}\,dz-f(z_0)\right|
+    \left|\frac1{2\pi i}\int_{\partial^+U}\frac{f(z)}{z-z_0}\,dz-f(z_0)\right|
+    &=\left|\frac1{2\pi i}\left(
+        \int_{\partial^+U_r}\frac{f(z)}{z-z_0}\,dz
+        -\int_{\partial^+U_r}\frac{f(z_0)}{z-z_0}\,dz\right)\right|\\
     &=\left|\frac1{2\pi i}\int_{\partial^+U_r}
         \frac{f(z)-f(z_0)}{z-z_0}\,dz\right|\\
-    &\le\frac1{2\pi}\,
-        \frac{\max_{|z-z_0|=r}|f(z)-f(z_0)|}{r}\,2\pi r\\
-    &=\max_{|z-z_0|=r}|f(z)-f(z_0)|\longrightarrow0.
+    &\leqslant\frac1{2\pi}
+        \max_{z\in\partial U_r}\left|\frac{f(z)-f(z_0)}{z-z_0}\right|
+        \,2\pi r\\
+    &=\max_{z\in\partial U_r}\frac{|f(z)-f(z_0)|}{r}\,r\\
+    &=\max_{z\in\partial U_r}|f(z)-f(z_0)|\to0\qquad(r\to0^+).
 \end{align*}
-Левая часть не зависит от $r$, поэтому равна нулю.
-\input{images/complex/cauchy_circle}
-
+% Использовано ∫_{∂⁺U_r} dz/(z-z_0)=2πi. В рукописи вычисление опущено.
+Так как левая часть не зависит от $r$, она должна быть нулём.
 \end{proof}
 
-\subsection{Равномерная сходимость рядов функций}
-Ряд $\sum_{n=1}^\infty f_n(z)$ функций $f_n:E\to\mathbb C$
-равномерно сходится на $E$ к $f$, если
+\subsection{Равномерно сходящиеся ряды функций}
+Напоминание. Ряд $\sum_{n=1}^{\infty}f_n(z)$ из функций
+$f_n\colon E\to\mathbb C$ сходится равномерно на $E$
+к функции $f\colon E\to\mathbb C$, если
 \[
-    \forall\varepsilon>0\ \exists N(\varepsilon)\in\mathbb N\
-    \forall n>N(\varepsilon)\ \forall z\in E:\quad
-    \left|\sum_{j=1}^n f_j(z)-f(z)\right|<\varepsilon.
+    \forall\varepsilon>0\ \exists N(\varepsilon)\in\mathbb N:
+    \quad\forall n>N(\varepsilon)\ \forall z\in E
+    \quad\left|\sum_{j=1}^nf_j(z)-f(z)\right|<\varepsilon.
 \]
 
 \begin{proposition}[Мажорантный признак Вейерштрасса]
-Если $|f_n(z)|\le M_n$ для всех $z\in E$ и
-$\sum_{n=1}^\infty M_n<\infty$, то $\sum f_n$ равномерно
-сходится на $E$.
+Пусть $f_n\colon E\to\mathbb C$,
+$\forall z\in E$ $|f_n(z)|\leqslant M_n$
+и $\sum_{n=1}^{\infty}M_n<\infty$.
+Тогда ряд $\sum_{n=1}^{\infty}f_n(z)$ сходится равномерно на $E$.
 \end{proposition}
 \begin{proof}
-Для любых $m\ge1$
 \[
-    \left|\sum_{j=1}^{n+m}f_j(z)-\sum_{j=1}^n f_j(z)\right|
-    \le\sum_{j=n+1}^{n+m}M_j\le\sum_{j=n+1}^\infty M_j\to0.
+    \left|\sum_{j=1}^{n+m}f_j(z)-\sum_{j=1}^nf_j(z)\right|
+    =\left|\sum_{j=n+1}^{n+m}f_j(z)\right|
+    \leqslant\sum_{j=n+1}^{n+m}M_j\to0\qquad(n\to\infty).
 \]
-Оценка не зависит от $z$ и $m$. По полноте $\mathbb C$ частичные
-суммы сходятся в каждой точке; переход к пределу по $m$ даёт
-равномерную оценку остатка.
 \end{proof}
 
-\begin{proposition}[Почленное интегрирование]
-Пусть $\gamma$ кусочно-гладкий путь, $f_n\in C([\gamma])$,
-а $\sum f_n$ равномерно сходится на $[\gamma]$ к $f$.
-Тогда
+\begin{proposition}[Почленное интегрирование равномерно сходящегося ряда]
+Пусть $\gamma$ --- кусочно-гладкий путь,
+$f_n\in C([\gamma])$, ряд $\sum_{n=1}^{\infty}f_n(z)$
+сходится равномерно на $[\gamma]$ к $f$. Тогда
 \[
-    \int_\gamma f(z)\,dz=\sum_{n=1}^\infty\int_\gamma f_n(z)\,dz.
+    \int_\gamma f(z)\,dz=\sum_{n=1}^{\infty}\int_\gamma f_n(z)\,dz.
 \]
 \end{proposition}
 \begin{proof}
-Равномерный предел непрерывных функций непрерывен. Кроме того,
-\[
-    \left|\int_\gamma f\,dz-\sum_{j=1}^n\int_\gamma f_j\,dz\right|
-    \le L(\gamma)\max_{z\in[\gamma]}
-        \left|f(z)-\sum_{j=1}^nf_j(z)\right|\to0.
-\]
+\begin{align*}
+    \left|\int_\gamma f(z)\,dz-\sum_{j=1}^n\int_\gamma f_j(z)\,dz\right|
+    &=\left|\int_\gamma\left(f(z)-\sum_{j=1}^nf_j(z)\right)\,dz\right|\\
+    &\leqslant\max_{z\in[\gamma]}
+        \left|f(z)-\sum_{j=1}^nf_j(z)\right|\,L(\gamma)\to0.
+\end{align*}
 \end{proof}
 
 \subsection{Разложение голоморфной функции в степенной ряд}
 \begin{theorem}
-Пусть $f$ голоморфна в $U=\{z:|z-a|<R\}$.
-Для $n=0,1,2,\ldots$ и $0<r<R$ положим
+Пусть $f$ голоморфна в круге $U=\{|z-a|<R\}$.
+Положим
 \[
-    c_n(r)=\frac1{2\pi i}\int_{|z-a|=r}^{+}
-        \frac{f(z)}{(z-a)^{n+1}}\,dz.
+    c_n(r):=\frac1{2\pi i}\int_{|z-a|=r}^{+}
+        \frac{f(z)}{(z-a)^{n+1}}\,dz,
+    \qquad n=0,1,\dots,\quad0<r<R.
 \]
-Тогда $c_n(r)$ не зависит от $r$ и
-\[
-    f(z)=\sum_{n=0}^\infty c_n(z-a)^n,\qquad |z-a|<R.
-\]
+Тогда:
+\begin{enumerate}
+    \item $c_n(r)$ не зависит от $r$;
+    \item $\forall z\in U$ ряд $\sum_{n=0}^{\infty}c_n(r)(z-a)^n$
+        сходится к $f(z)$.
+\end{enumerate}
 \end{theorem}
 \begin{proof}
-Для $0<r_1<r_2<R$ теорема Коши в кольце даёт
+Первое утверждение следует из интегральной теоремы Коши для кольца:
 \[
     \int_{|z-a|=r_2}^{+}\frac{f(z)}{(z-a)^{n+1}}\,dz
-    -\int_{|z-a|=r_1}^{+}\frac{f(z)}{(z-a)^{n+1}}\,dz=0.
+    -\int_{|z-a|=r_1}^{+}\frac{f(z)}{(z-a)^{n+1}}\,dz
+    =\int_{\partial^+\{r_1<|z-a|<r_2\}}
+        \frac{f(z)}{(z-a)^{n+1}}\,dz=0.
 \]
-Это доказывает независимость от $r$.
-Фиксируем $z\in U$ и выберем $r$ так, чтобы $|z-a|<r<R$.
-По формуле Коши
+Пусть $z\in U$, $r$ таково, что $|z-a|<r<R$.
+Напишем интегральную формулу Коши для $f$ и круга
+$U_r=\{|z-a|<r\}$:
 \[
-    f(z)=\frac1{2\pi i}\int_{|s-a|=r}^{+}\frac{f(s)}{s-z}\,ds.
+    f(z)=\frac1{2\pi i}\int_{\partial^+U_r}\frac{f(s)}{s-z}\,ds.
 \]
-На окружности интегрирования
+Пусть $s\in\partial U_r$. Тогда
 \begin{align*}
     \frac1{s-z}
-    &=\frac1{s-a}\frac1{1-(z-a)/(s-a)}\\
-    &=\sum_{n=0}^\infty\frac{(z-a)^n}{(s-a)^{n+1}}.
+    &=\frac1{(s-a)-(z-a)}
+    =\frac1{s-a}\frac1{1-\frac{z-a}{s-a}}\\
+    &=\frac1{s-a}\sum_{n=0}^{\infty}\left(\frac{z-a}{s-a}\right)^n
+    =\sum_{n=0}^{\infty}\frac{(z-a)^n}{(s-a)^{n+1}}.
 \end{align*}
-Поскольку
+При этом
+\[
+    \left|\frac{(z-a)^n}{(s-a)^{n+1}}\right|
+        =\frac{|z-a|^n}{r^{n+1}},
+\]
+и ряд $\sum_{n=0}^{\infty}(|z-a|/r)^n$ сходится.
+Более того,
 \[
     \left|\frac{f(s)(z-a)^n}{(s-a)^{n+1}}\right|
-    \le\max_{|s-a|=r}|f(s)|\,\frac{|z-a|^n}{r^{n+1}},
+    \leqslant\max_{s\in\partial U_r}|f(s)|\,
+        \frac{|z-a|^n}{r^{n+1}}.
 \]
-а справа члены сходящейся геометрической прогрессии, ряд равномерно
-сходится по $s$. Интегрируя почленно, получаем
-\[
-    f(z)=\sum_{n=0}^\infty(z-a)^n\frac1{2\pi i}
-        \int_{|s-a|=r}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds
-    =\sum_{n=0}^\infty c_n(z-a)^n.
-\]
+Поэтому ряд $\sum_{n=0}^{\infty}f(s)(z-a)^n/(s-a)^{n+1}$
+равномерно на $\partial U_r$ сходится к $f(s)/(s-z)$.
+Интегрируя почленно, получим:
+\begin{align*}
+    f(z)
+    &=\frac1{2\pi i}\int_{\partial^+U_r}\frac{f(s)}{s-z}\,ds\\
+    &=\sum_{n=0}^{\infty}\frac1{2\pi i}
+        \int_{\partial^+U_r}\frac{f(s)(z-a)^n}{(s-a)^{n+1}}\,ds\\
+    &=\sum_{n=0}^{\infty}(z-a)^n
+        \underbrace{\frac1{2\pi i}\int_{\partial^+U_r}
+            \frac{f(s)}{(s-a)^{n+1}}\,ds}_{c_n(r)}
+    =\sum_{n=0}^{\infty}c_n(z-a)^n.
+\end{align*}
 \end{proof}

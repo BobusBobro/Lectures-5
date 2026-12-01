@@ -1,125 +1,192 @@
 % !TeX root = ../main.tex
+% Рукопись, с. 18–21.
 \section{Лекция 6. Интегральная теорема Коши}
 
-\subsection{Теорема для области с простой границей}
-Положительная ориентация границы означает, что область остаётся
-слева при обходе. Внешняя компонента обходится против часовой
-стрелки, внутренние --- по часовой стрелке.
-\begin{theorem}[Интегральная теорема Коши]
-Пусть $D$ --- ограниченная область с простой кусочно-гладкой
-границей, состоящей из конечного числа замкнутых компонент,
-$G$ --- область, $\overline D\subset G$, $f\in\mathcal O(G)$.
-Тогда
+\subsection{Интегральная теорема Коши с простой границей}
+\begin{theorem}
+Пусть $D$ --- область с простой границей, $G$ --- область,
+$\overline D\subset G$, а также $f\colon G\to\mathbb C$
+голоморфна в $G$. Тогда
 \[
     \int_{\partial^+D}f(z)\,dz
     =\int_{\gamma^+}f(z)\,dz
-    +\sum_{j=1}^k\int_{\gamma_j^-}f(z)\,dz=0.
+        +\sum_{j=1}^k\int_{\gamma_j^-}f(z)\,dz=0.
 \]
 \end{theorem}
-При дополнительном условии вещественной гладкости $f\in C^1(G)$
-доказательство получается из формулы Грина и условий Коши--Римана:
+% Как в прежней редакции, здесь и далее предполагается ограниченность D
+% и конечное число кусочно-гладких компонент границы.
+% В рукописи эти условия отдельно не выписаны.
+Обозначения ориентации: внешняя граница $\gamma^+$ обходится
+против часовой стрелки, внутренние $\gamma_j^-$ --- по часовой стрелке.
+% Описание ориентации перенесено с удалённого рисунка.
+
+Схема доказательства при дополнительном условии
+$f\in C^1(G)$ ($\Leftrightarrow f'\in C(G)$).
+Пусть $f(z)=u(x,y)+iv(x,y)$. По формуле Грина
 \begin{align*}
     \int_{\partial^+D}f(z)\,dz
-    &=\int_{\partial^+D}(u\,dx-v\,dy)
-        +i\int_{\partial^+D}(u\,dy+v\,dx)\\
-    &=\iint_D(-v_x-u_y)\,dx\,dy
-        +i\iint_D(u_x-v_y)\,dx\,dy=0.
+    &=\int_{\partial^+D}\bigl(u(x,y)\,dx-v(x,y)\,dy\bigr)\\
+    &\qquad+i\int_{\partial^+D}\bigl(u(x,y)\,dy+v(x,y)\,dx\bigr)\\
+    &=\iint_D\bigl(-u'_y(x,y)-v'_x(x,y)\bigr)\,dx\,dy\\
+    &\qquad+i\iint_D\bigl(u'_x(x,y)-v'_y(x,y)\bigr)\,dx\,dy=0.
 \end{align*}
-Оба подынтегральных выражения равны нулю.
-Ниже доказательство для треугольника не требует непрерывности $f'$.
+Оба выражения под двойными интегралами равны нулю
+в силу условий Коши--Римана.
 
 \subsection{Лемма Гурса}
-\input{images/complex/orientation_and_triangles}
-
 \begin{lemma}[Гурса]
-Если $f\in\mathcal O(G)$, а замкнутый треугольник
-$\overline T\subset G$, то
+Пусть $G$ --- область в $\mathbb C$, $f$ голоморфна в $G$,
+$T$ --- треугольник такой, что $\overline T\subset G$.
+Тогда
 \[
     \int_{\partial^+T}f(z)\,dz=0.
 \]
+% В формулировке на с. 19 после интеграла отсутствует =0.
 \end{lemma}
 \begin{proof}
-Предположим противное и положим
-$M=|\int_{\partial^+T}f(z)\,dz|>0$.
-Разделим $T$ средними линиями на четыре треугольника $T_{0j}$.
-Интегралы по внутренним сторонам взаимно сокращаются, поэтому
+Доказательство от противного. Пусть
 \[
-    \int_{\partial^+T}f\,dz
-    =\sum_{j=1}^4\int_{\partial^+T_{0j}}f\,dz.
+    \left|\int_{\partial^+T}f(z)\,dz\right|=M>0.
 \]
-Хотя бы для одного из них модуль интеграла не меньше $M/4$;
-обозначим его $T_1$. Повторяя разбиение, выбираем
-$\overline T\supset\overline T_1\supset\overline T_2\supset\cdots$,
-причём
+Разделим $\overline T$ на четыре треугольника
+$\overline T_{01},\overline T_{02},\overline T_{03},\overline T_{04}$
+средними линиями. Тогда
 \[
-    \left|\int_{\partial^+T_n}f\,dz\right|\ge\frac M{4^n},
-    \qquad L(\partial T_n)=\frac{L(\partial T)}{2^n}.
+    \int_{\partial^+T}f(z)\,dz
+    =\sum_{j=1}^4\int_{\partial^+T_{0j}}f(z)\,dz.
 \]
-Диаметры стремятся к нулю, поэтому по теореме о вложенных компактах
-пересечение состоит из единственной точки $z_0$.
-В ней
+Следовательно, один из интегралов удовлетворяет оценке
+\[
+    \left|\int_{\partial^+T_{0j}}f(z)\,dz\right|\geqslant\frac M4.
+\]
+Обозначим соответствующий треугольник $T_1$.
+Разделим теперь $T_1$ на четыре части
+$\overline T_{11},\overline T_{12},\overline T_{13},\overline T_{14}$
+средними линиями. Тогда
+\[
+    \int_{\partial^+T_1}f(z)\,dz
+    =\sum_{j=1}^4\int_{\partial^+T_{1j}}f(z)\,dz,
+\]
+и для одного из них
+\[
+    \left|\int_{\partial^+T_{1j}}f(z)\,dz\right|\geqslant\frac M{16}.
+\]
+Выберем один из таких треугольников $T_{1j}$ и обозначим его $T_2$.
+Разделим $T_2$ на четыре части средними линиями и так далее.
+
+Получим последовательность замкнутых вложенных треугольников
+$\overline T_1\supset\overline T_2\supset\dots$ и
+\[
+    \left|\int_{\partial^+T_n}f(z)\,dz\right|
+    \geqslant\frac M{4^n}>0\qquad\forall n\in\mathbb N.
+\]
+Эта последовательность треугольников имеет единственную общую точку $z_0$.
+
+Функция $f$ $\mathbb C$-дифференцируема в $z_0$, следовательно,
 \[
     f(z)=f(z_0)+f'(z_0)(z-z_0)+\alpha(z),
-    \qquad \alpha(z)=o(|z-z_0|).
+    \qquad \alpha(z)=\bar{\bar o}(z-z_0).
 \]
-Для любого $\varepsilon>0$ существует $\delta>0$ такое, что
-$|\alpha(z)|\le\varepsilon|z-z_0|$ при $|z-z_0|<\delta$.
-Для всех достаточно больших $n$ весь $T_n$ лежит в этой окрестности.
-Постоянная и линейная функции имеют первообразные, значит,
+Отсюда $\forall\varepsilon>0\ \exists U_\delta(z_0)$:
+при $z\in U_\delta(z_0)$
 \[
-    \int_{\partial^+T_n}f(z)\,dz
-    =\int_{\partial^+T_n}\alpha(z)\,dz.
+    |\alpha(z)|\leqslant\varepsilon|z-z_0|.
 \]
-Поскольку $z_0\in\overline T_n$ и
-$|z-z_0|\le\operatorname{diam}T_n\le L(\partial T_n)$,
+Все треугольники $\overline T_n$ при $n\geqslant N(\delta)$
+лежат в $U_\delta(z_0)$. При $n\geqslant N(\delta)$
+\begin{align*}
+    \int_{\partial^+T_n}f(z)\,dz
+    &=\underbrace{\int_{\partial^+T_n}f(z_0)\,dz}_{0}
+        +\underbrace{\int_{\partial^+T_n}f'(z_0)(z-z_0)\,dz}_{0}
+        +\int_{\partial^+T_n}\alpha(z)\,dz.
+\end{align*}
+Здесь
+\[
+    \int_\Gamma z^m\,dz=0
+\]
+для всякой замкнутой кусочно-гладкой $\Gamma$,
+так как $z^m$ имеет первообразную $z^{m+1}/(m+1)$ в $\mathbb C$
+($m=0,1,\dots$).
+\begin{align*}
+    \left|\int_{\partial^+T_n}f(z)\,dz\right|
+    &=\left|\int_{\partial^+T_n}\alpha(z)\,dz\right|\\
+    &\leqslant\max_{\partial T_n}|\alpha(z)|\,L(\partial T_n)
+    \leqslant\varepsilon L^2(\partial T_n).
+\end{align*}
+Тогда
 \[
     \frac M{4^n}
-    \le\left|\int_{\partial^+T_n}\alpha\,dz\right|
-    \le\varepsilon L(\partial T_n)^2
-    =\frac{\varepsilon L(\partial T)^2}{4^n}.
+    \leqslant\left|\int_{\partial^+T_n}f(z)\,dz\right|
+    \leqslant\varepsilon L^2(\partial T_n)
+    =\frac{\varepsilon L^2(\partial T)}{4^n}.
 \]
-Отсюда $M\le\varepsilon L(\partial T)^2$ при любом
-$\varepsilon>0$, следовательно, $M=0$. Получено противоречие.
+Значит, $M\leqslant\varepsilon L^2(\partial T)$.
+Поскольку $\varepsilon>0$ произвольно, получаем $M=0$ --- противоречие.
+% В рукописи T и ∂T в обозначении длины смешаны; везде указан периметр.
 \end{proof}
 
-\subsection{Треугольное условие и существование первообразной}
-Непрерывная в $G$ функция удовлетворяет треугольному условию, если
-её интеграл по положительной границе любого треугольника
-$\overline T\subset G$ равен нулю.
+\subsection{Треугольное условие}
+Будем говорить, что непрерывная в $G$ функция удовлетворяет в $G$
+условию треугольника, если
+\[
+    \forall T:\ T\subset\overline T\subset G
+    \qquad\int_{\partial^+T}f(z)\,dz=0.
+\]
 
 \begin{proposition}
-Пусть $U=\{z:|z-a|<R\}$, $0<R\le\infty$, $f\in C(U)$
-и $f$ удовлетворяет треугольному условию в $U$.
-Тогда $f$ имеет в $U$ первообразную
+Пусть $U=\{|z-a|<R\}$ --- круг, $0<R\leqslant\infty$,
+$f\in C(U)$ и удовлетворяет условию треугольника в $U$.
+Тогда $f$ имеет в $U$ первообразную вида
 \[
     F(z)=\int_{[a,z]}f(s)\,ds.
 \]
 \end{proposition}
 \begin{proof}
-Пусть $z,z+h\in U$. По выпуклости круга треугольник с вершинами
-$a,z,z+h$ лежит в $U$. Треугольное условие даёт
+Пусть $z\in U$, $h\in\mathbb C$, $z+h\in U$.
+Тогда
 \[
-    \int_{[a,z]}f\,ds+\int_{[z,z+h]}f\,ds
-    +\int_{[z+h,a]}f\,ds=0,
+    F(z+h)-F(z)=\int_{[z,z+h]}f(s)\,ds
 \]
-следовательно, $F(z+h)-F(z)=\int_{[z,z+h]}f(s)\,ds$.
-Если треугольник вырожден, это равенство следует из аддитивности
-интеграла по отрезкам.
-Поэтому
+в силу условия треугольника:
+\[
+    \int_{[a,z]}f(s)\,ds+\int_{[z,z+h]}f(s)\,ds
+        +\int_{[z+h,a]}f(s)\,ds=0.
+\]
+% На с. 20 в первой разности написано F(h), исправлено на F(z).
 \begin{align*}
     \frac{F(z+h)-F(z)}h-f(z)
-    &=\frac1h\int_{[z,z+h]}(f(s)-f(z))\,ds,\\
-    \left|\frac{F(z+h)-F(z)}h-f(z)\right|
-    &\le\max_{s\in[z,z+h]}|f(s)-f(z)|\longrightarrow0.
+    &=\frac1h\left(\int_{[z,z+h]}f(s)\,ds
+        -\int_{[z,z+h]}f(z)\,ds\right)\\
+    &=\frac1h\int_{[z,z+h]}(f(s)-f(z))\,ds.
 \end{align*}
-Последний предел следует из непрерывности $f$ в $z$.
-Таким образом, $F'(z)=f(z)$.
+Следовательно,
+\begin{align*}
+    \left|\frac{F(z+h)-F(z)}h-f(z)\right|
+    &=\frac1{|h|}\left|\int_{[z,z+h]}(f(s)-f(z))\,ds\right|\\
+    &\leqslant\frac1{|h|}
+        \max_{s\in[z,z+h]}|f(s)-f(z)|\,|h|\\
+    &=\max_{s\in[z,z+h]}|f(s)-f(z)|\to0\qquad(h\to0),
+\end{align*}
+так как $f\in C(U)$.
+% В вырожденном треугольнике равенство следует из аддитивности по отрезкам.
 \end{proof}
 
-\subsection{Переход к неконцентрическому кольцу}
-Для области между двумя окружностями, одна из которых лежит строго
-внутри другой, интегральная теорема Коши верна без дополнительного
-предположения $f\in C^1$. Схема доказательства: покрыть границы
-малыми кругами, в каждом заменить дугу отрезком по локальной
-первообразной, затем разбить полученное многоугольное кольцо
-на треугольники. Подробности приведены в следующей лекции.
+\subsection{Теорема Коши для неконцентрического кольца}
+\begin{proposition}
+Интегральная теорема Коши верна для области, являющейся
+неконцентрическим кольцом, без предположения $f\in C^1(G)$.
+Пусть $U_1,U_2$ --- круги, $\overline U_2\subset U_1$,
+$G\supset\overline{U_1\setminus\overline U_2}$,
+$f$ голоморфна в $G$. Тогда
+\[
+    \int_{\partial^+(U_1\setminus\overline U_2)}f(z)\,dz=0.
+\]
+\end{proposition}
+Схема доказательства:
+\begin{enumerate}
+    \item Рассматриваем область и её граничные окружности.
+    \item Заменяем дуги отрезками внутри малых кругов.
+    \item Получаем многоугольное кольцо.
+    \item Разбиваем его на треугольники.
+\end{enumerate}
+% Четыре шага соответствуют пронумерованным рисункам на с. 21.

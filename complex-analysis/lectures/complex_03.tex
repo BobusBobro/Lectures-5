@@ -1,222 +1,302 @@
 % !TeX root = ../main.tex
+% Рукопись, с. 7–11, до заголовка «Лекция 4».
 \section{Лекция 3. Дробно-линейные отображения}
 
 \subsection{Определение и основные свойства}
 \begin{definition}
-Дробно-линейное отображение имеет вид
+Дробно-линейное отображение --- это функция вида
 \[
-    f(z)=\frac{az+b}{cz+d},\qquad
-    a,b,c,d\in\mathbb C,\qquad ad-bc\ne0.
+    f(z)=\frac{az+b}{cz+d},\qquad a,b,c,d\in\mathbb C.
 \]
 \end{definition}
-Если $c=0$, это линейная функция $f(z)=(a/d)z+b/d$.
-Если $c\ne0$, полагаем
+Предполагается $ad-bc\ne0$.
+% Условие невырожденности в определении рукописи не выписано.
+% Оно сохранено из прежней редакции: без него утверждения ниже неверны.
+Если $c=0$, получим линейную функцию
 \[
-    f(-d/c)=\infty,\qquad f(\infty)=a/c.
+    \frac ad z+\frac bd.
 \]
-Это согласуется с пределами:
+Если $c\ne0$, то положим
 \[
-    \lim_{z\to-d/c}f(z)=\infty,\qquad
-    \lim_{z\to\infty}\frac{az+b}{cz+d}
-    =\lim_{z\to\infty}\frac{a+b/z}{c+d/z}=\frac ac.
+    f\left(-\frac dc\right)=\infty
+    =\lim_{z\to-d/c}f(z),
 \]
-При $c=0$ полагаем $f(\infty)=\infty=\lim_{z\to\infty}f(z)$.
+\[
+    f(\infty)=\frac ac=\lim_{z\to\infty}f(z)
+    =\lim_{z\to\infty}\frac{a+b/z}{c+d/z}.
+\]
+Если $c=0$, то положим $f(\infty)=\infty=\lim_{z\to\infty}f(z)$.
 
 \begin{proposition}
 Дробно-линейное отображение --- гомеоморфизм
 $\overline{\mathbb C}$ на $\overline{\mathbb C}$.
 \end{proposition}
 \begin{proof}
-Из $w=(az+b)/(cz+d)$ следует
 \[
-    czw+dw=az+b,\qquad z=\frac{-dw+b}{cw-a}.
+    w=\frac{az+b}{cz+d}
+    \ \Rightarrow\ czw+dw=az+b
+    \ \Rightarrow\ z=\frac{-dw+b}{cw-a}.
 \]
-Обратное отображение также дробно-линейное.
-Оба отображения непрерывны в конечных обычных точках как рациональные
-функции, а в полюсе и бесконечности --- по указанным выше пределам.
+Следовательно, обратное к дробно-линейному отображению тоже
+дробно-линейное (и непрерывно всюду в $\overline{\mathbb C}$).
 \end{proof}
 
 \begin{proposition}
 Дробно-линейное отображение конформно во всех точках
-$\overline{\mathbb C}$.
+$\overline{\mathbb C}$ (как отображение из
+$\overline{\mathbb C}$ в $\overline{\mathbb C}$).
+% На с. 8 в первой части написано C; далее рассматриваются также полюс и ∞.
 \end{proposition}
 \begin{proof}
-Пусть $c\ne0$. При $z\ne-d/c,\infty$
-\[
-    f'(z)=\frac{a(cz+d)-c(az+b)}{(cz+d)^2}
-    =\frac{ad-bc}{(cz+d)^2}\ne0.
-\]
-В точке $z_0=-d/c$ используем локальную координату $1/f$:
-\[
-    \frac1{f(z)}=\frac{cz+d}{az+b},\qquad
-    \left(\frac1f\right)'(z)=\frac{cb-ad}{(az+b)^2},
-\]
-поэтому
-\[
-    \left(\frac1f\right)'(z_0)
-    =\frac{c^2}{cb-ad}\ne0.
-\]
-В бесконечности
-\[
-    f(1/z)=\frac{a+bz}{c+dz},\qquad
-    \left.\frac{d}{dz}f(1/z)\right|_{z=0}
-    =\frac{bc-ad}{c^2}\ne0.
-\]
-При $c=0$ имеем $f(z)=Az+B$, $A\ne0$, и $f'(z)=A$ в конечных точках.
-В бесконечности
-\[
-    \frac1{f(1/z)}=\frac{z}{A+Bz},\qquad
-    \left.\frac{d}{dz}\frac{z}{A+Bz}\right|_{z=0}=\frac1A\ne0.
-\]
+\begin{enumerate}
+    \item $c\ne0$.
+    При $z\ne-d/c$, $z\ne\infty$ имеем
+    \[
+        f(z)=\frac{az+b}{cz+d}
+        \ \Rightarrow\
+        f'(z)=\frac{a(cz+d)-c(az+b)}{(cz+d)^2}
+        =\frac{ad-bc}{(cz+d)^2}\ne0.
+    \]
+    Если $z_0=-d/c$, то $f(z_0)=\infty$.
+    \[
+        \frac1{f(z)}=\frac{cz+d}{az+b},\qquad
+        \left(\frac1{f(z)}\right)'=\frac{cb-ad}{(az+b)^2}.
+    \]
+    Следовательно,
+    \[
+        \left.\left(\frac1{f(z)}\right)'\right|_{z=z_0}
+        =\frac{cb-ad}{(a(-d/c)+b)^2}
+        =\frac{c^2}{cb-ad}\ne0.
+    \]
+    Если $z_0=\infty$, то
+    \[
+        f\left(\frac1z\right)
+        =\frac{a/z+b}{c/z+d}=\frac{bz+a}{dz+c},
+    \]
+    \[
+        \left.\left(f\left(\frac1z\right)\right)'\right|_{z=0}
+        =\left.\frac{b(dz+c)-d(bz+a)}{(dz+c)^2}\right|_{z=0}
+        =\frac{bc-da}{c^2}\ne0.
+    \]
+    \item $c=0$.
+    Тогда $f(z)=Az+B$, $f'(z)=A\ne0$ при $z\ne\infty$.
+    При $z=\infty$ имеем $f(\infty)=\infty$ и
+    \[
+        \frac1{f(1/z)}=\frac1{A/z+B}=\frac z{Bz+A},
+    \]
+    \[
+        \left.\left(\frac1{f(1/z)}\right)'\right|_{z=0}
+        =\left.\frac{Bz+A-zB}{(Bz+A)^2}\right|_{z=0}
+        =\frac1A\ne0.
+    \]
+\end{enumerate}
 \end{proof}
 
+\begin{corollary}
+Дробно-линейное отображение конформно на $\overline{\mathbb C}$.
+\end{corollary}
+
 \begin{proposition}
-Композиция дробно-линейных отображений дробно-линейна.
+Композиция дробно-линейных отображений --- дробно-линейное отображение.
 \end{proposition}
-\begin{proof}
-Если $f_j(z)=(a_jz+b_j)/(c_jz+d_j)$, то
 \[
-    f_2(f_1(z))=
-    \frac{(a_2a_1+b_2c_1)z+(a_2b_1+b_2d_1)}
-    {(c_2a_1+d_2c_1)z+(c_2b_1+d_2d_1)}.
+    f_1(z)=\frac{a_1z+b_1}{c_1z+d_1},\qquad
+    f_2(z)=\frac{a_2z+b_2}{c_2z+d_2}.
 \]
-Определитель коэффициентов композиции равен
-$(a_2d_2-b_2c_2)(a_1d_1-b_1c_1)\ne0$.
-\end{proof}
-Следовательно, дробно-линейные отображения образуют группу
-относительно композиции.
+Для $f_2(f_1(z))$ утверждение очевидно.
+% В рукописи после f_2(f_1(z)) написано «очев.»; вычисление не приводится.
+
+\begin{corollary}
+Дробно-линейные отображения образуют группу относительно операции композиции.
+\end{corollary}
 
 \subsection{Круговое свойство}
 \begin{definition}
-Обобщённая окружность в $\overline{\mathbb C}$ --- обычная окружность
-в $\mathbb C$ либо прямая, дополненная точкой $\infty$.
+Обобщённая окружность в $\overline{\mathbb C}$ --- это любая окружность
+в $\mathbb C$ (положительного радиуса) и любая прямая в $\mathbb C$
+вместе с точкой $\infty$.
 \end{definition}
-
-\begin{lemma}
-Всякая обобщённая окружность задаётся уравнением
-\[
-    Az\overline z+Bz+\overline B\,\overline z+C=0,
-    \qquad A,C\in\mathbb R,\quad B\in\mathbb C.
-\]
-Коэффициенты определены с точностью до общего ненулевого
-вещественного множителя. Для невырожденной окружности
-$|B|^2-AC>0$; для прямой $A=0$, $B\ne0$.
-\end{lemma}
-\begin{proof}
-Окружность $|z-z_0|=R$ записывается как
-\[
-    (z-z_0)(\overline z-\overline{z_0})=R^2,
-\]
-то есть
-\[
-    z\overline z-\overline{z_0}z-z_0\overline z
-    +|z_0|^2-R^2=0.
-\]
-Прямая $B_1x+B_2y+C=0$ при $z=x+iy$ имеет вид
-\[
-    B_1\frac{z+\overline z}{2}
-    +B_2\frac{z-\overline z}{2i}+C=0,
-\]
-откуда $A=0$, $B=(B_1-iB_2)/2$.
-Обратно, при $A=0$, $B=B_1+iB_2\ne0$ получаем прямую
-\[
-    2\operatorname{Re}(Bz)+C=0
-    \quad\Longleftrightarrow\quad 2B_1x-2B_2y+C=0.
-\]
-Коэффициенты уравнения прямой определяются с точностью до общего
-ненулевого множителя.
-При $A\ne0$ делим уравнение на $A$ и дополняем до квадрата:
-\begin{align*}
-    z\overline z+\frac BA z+\frac{\overline B}{A}\overline z+\frac CA&=0,\\
-    \left(z+\frac{\overline B}{A}\right)
-    \left(\overline z+\frac BA\right)
-    +\frac CA-\frac{|B|^2}{A^2}&=0,\\
-    \left|z+\frac{\overline B}{A}\right|^2
-    &=\frac{|B|^2-AC}{A^2}.
-\end{align*}
-Центр и радиус определяют отношения $B/A$ и $C/A$, что даёт
-указанную единственность коэффициентов.
-\end{proof}
 
 \begin{proposition}[Круговое свойство]
 Дробно-линейное отображение переводит обобщённую окружность
-в обобщённую окружность.
+в $\overline{\mathbb C}$ снова в обобщённую окружность.
 \end{proposition}
-\begin{proof}
-При $c\ne0$
-\[
-    \frac{az+b}{cz+d}=\frac ac+\frac{bc-ad}{c(cz+d)}.
-\]
-Таким образом, достаточно проверить свойство для линейных отображений
-и для $w=1/z$. Линейное отображение --- композиция растяжения,
-поворота и сдвига; для него утверждение очевидно.
-При $z=1/w$ уравнение окружности принимает вид
-\[
-    \frac A{w\overline w}+\frac Bw+
-    \frac{\overline B}{\overline w}+C=0
-    \quad\Longleftrightarrow\quad
-    Cw\overline w+\overline B w+B\overline w+A=0.
-\]
-Это уравнение того же вида. Точки $0$ и $\infty$ учитываются
-по непрерывности на сфере. Образ непуст и не является одной точкой,
-поскольку $1/z$ биективно, поэтому вырождения в точку или пустое
-множество не происходит.
-\end{proof}
-
-\subsection{Симметрия относительно обобщённой окружности}
-\input{images/complex/line_symmetry}
-
-\begin{definition}
-Точки $z_1,z_2$ симметричны относительно окружности с центром $z_0$
-и радиусом $R$, если они лежат на одном луче из $z_0$ и
-\[
-    |z_1-z_0|\,|z_2-z_0|=R^2.
-\]
-Точки окружности симметричны сами себе, а $z_0$ симметрична $\infty$.
-Для прямой используется обычная зеркальная симметрия, причём
-$\infty$ симметрична самой себе.
-\end{definition}
-\begin{center}
-\begin{tikzpicture}[>=Stealth,scale=.9]
-    \draw (0,0) circle (1.2);
-    \draw[->] (0,0)--(2.8,1.4);
-    \fill (0,0) circle (1.3pt) node[below] {$z_0$};
-    \fill (.6,.3) circle (1.3pt) node[below] {$z_1$};
-    \fill (1.92,.96) circle (1.3pt) node[below] {$z_2$};
-    \draw (0,0)--(-.6,.6*1.732) node[midway,left] {$R$};
-\end{tikzpicture}
-\end{center}
+Начало доказательства. Дробно-линейное отображение сводится к композиции
+линейных отображений и $f(z)=1/z$:
+\begin{align*}
+    \frac{az+b}{cz+d}
+    &=\frac ac+\frac{az+b-\frac ac(cz+d)}{cz+d}\\
+    &=\frac ac+\frac{bc-ad}{c(cz+d)}.
+\end{align*}
+Линейное отображение --- композиция растяжения, поворота и сдвига,
+и для них утверждение очевидно.
 
 \begin{lemma}
-Для конечных $z_1,z_2$ симметрия относительно
-$Az\overline z+Bz+\overline B\,\overline z+C=0$ равносильна
+Всякая обобщённая окружность в $\mathbb C$ задаётся уравнением
 \[
-    Az_1\overline{z_2}+Bz_1+\overline B\,\overline{z_2}+C=0.
+    Az\bar z+Bz+\bar B\bar z+C=0,\qquad
+    A,C\in\mathbb R,\quad B\in\mathbb C,
+\]
+где $A,B$ не равны нулю одновременно.
+При этом $A,B,C$ определены однозначно с точностью до одновременного
+умножения на $\lambda\in\mathbb R\setminus\{0\}$.
+\end{lemma}
+\begin{proof}
+Окружность:
+\begin{align*}
+    |z-z_0|=R
+    &\ \Leftrightarrow\ (z-z_0)(\bar z-\bar z_0)=R^2\\
+    &\ \Leftrightarrow\ z\bar z-\bar z_0z-z_0\bar z
+        +z_0\bar z_0-R^2=0.
+\end{align*}
+Прямая:
+\begin{align*}
+    B_1x+B_2y+C=0
+    &\ \Leftrightarrow\
+    B_1\frac{z+\bar z}{2}+B_2\frac{z-\bar z}{2i}+C=0\\
+    &\ \Leftrightarrow\
+    \frac{B_1-iB_2}{2}z+\frac{B_1+iB_2}{2}\bar z+C=0,
+\end{align*}
+где $B:=(B_1-iB_2)/2$, $A=0$.
+
+Если $A=0$, то при $B=B_1+iB_2$
+\[
+    2\operatorname{Re}(Bz)+C=0.
+\]
+Пусть $z=x+iy$. Тогда
+\[
+    \operatorname{Re}(Bz)=B_1x-B_2y
+    \ \Rightarrow\ 2B_1x-2B_2y+C=0.
+\]
+Следовательно:
+\begin{enumerate}
+    \item это прямая;
+    \item по прямой находим $B_1,B_2,C$ с точностью до умножения
+        на $\lambda\in\mathbb R\setminus\{0\}$.
+\end{enumerate}
+Если $A\ne0$, то делим на $A$:
+\begin{align*}
+    z\bar z+\frac BA z+\frac{\bar B}{A}\bar z+\frac CA=0
+    &\ \Leftrightarrow\
+    \left(z+\frac{\bar B}{A}\right)\left(\bar z+\frac BA\right)
+        +\frac CA-\frac{|B|^2}{A^2}=0\\
+    &\ \Leftrightarrow\
+    \left|z+\frac{\bar B}{A}\right|^2
+        =\frac{|B|^2}{A^2}-\frac CA.
+\end{align*}
+% На с. 9 у модуля слева пропущен квадрат.
+По окружности однозначно определяются $B/A$ и $C/A$.
+Следовательно, $A,B,C$ определены с точностью до умножения
+на $\lambda\in\mathbb R\setminus\{0\}$.
+\end{proof}
+
+Продолжим доказательство кругового свойства.
+Пусть обобщённая окружность $\omega$ задана уравнением
+\[
+    Az\bar z+Bz+\bar B\bar z+C=0.
+\]
+Тогда её образ при $f(z)=1/z$ задаётся уравнением, где $w=1/z$:
+\[
+    \frac A{w\bar w}+\frac Bw+\frac{\bar B}{\bar w}+C=0
+    \ \Rightarrow\ A+B\bar w+\bar B w+Cw\bar w=0.
+\]
+Это уравнение такого же вида.
+Поскольку $1/z$ биективно, $f(\omega)$ не пусто и не является точкой.
+Следовательно, это окружность или прямая. \hfill$\square$
+
+\subsection{Сохранение симметрии при дробно-линейном отображении}
+\begin{definition}
+Точки $z_1,z_2\in\mathbb C$ называются симметричными относительно
+окружности с центром $O$ и радиусом $R$, если $z_1$ и $z_2$
+лежат на одном луче, выходящем из $O$, и
+\[
+    |Oz_1|\cdot|Oz_2|=R^2.
+\]
+Точки на окружности симметричны сами себе.
+$O$ симметрична $\infty$.
+\end{definition}
+
+\begin{proposition}
+Если точки $z_1,z_2\in\overline{\mathbb C}$ симметричны относительно
+обобщённой окружности $\omega$, а $f$ --- дробно-линейное отображение,
+то $f(z_1)$ и $f(z_2)$ симметричны относительно $f(\omega)$.
+\end{proposition}
+% В рукописи утверждение формулируется здесь, доказывается в лекции 4.
+
+\begin{lemma}
+Пусть обобщённая окружность $\omega$ задана уравнением
+\[
+    Az\bar z+Bz+\bar B\bar z+C=0,\qquad
+    A,C\in\mathbb R,\quad B\in\mathbb C.
+\]
+Тогда точки $z_1,z_2\in\mathbb C$ симметричны относительно $\omega$
+$\Leftrightarrow$
+\[
+    Az_1\bar z_2+Bz_1+\bar B\bar z_2+C=0.
 \]
 \end{lemma}
 \begin{proof}
-Для окружности $|z-z_0|=R$ условие симметрии равносильно
-\[
-    z_2-z_0=\frac{R^2}{\overline{z_1}-\overline{z_0}}.
-\]
-Действительно, у правой части аргумент равен аргументу $z_1-z_0$
-по модулю $2\pi$, а модуль равен $R^2/|z_1-z_0|$.
-Обратно, это равенство задаёт тот же луч и требуемое произведение
-расстояний. Перемножая и сопрягая, получаем
-\begin{align*}
-    (z_2-z_0)(\overline{z_1}-\overline{z_0})&=R^2,\\
-    (\overline{z_2}-\overline{z_0})(z_1-z_0)&=R^2,\\
-    z_1\overline{z_2}-\overline{z_0}z_1-z_0\overline{z_2}
-    +|z_0|^2-R^2&=0.
-\end{align*}
-
-Для прямой имеем $A=0$, $2\operatorname{Re}(Bz)+C=0$, $B\ne0$.
-После деления всех коэффициентов на $|B|$ можно считать $|B|=1$.
-Отображение $g(z)=Bz+C/2$ есть поворот и сдвиг; оно переводит прямую
-в мнимую ось и сохраняет зеркальную симметрию.
-Точки $w_j=g(z_j)$ симметричны относительно мнимой оси тогда и только
-тогда, когда $w_1+\overline{w_2}=0$. Это равносильно
-\[
-    Bz_1+\overline B\,\overline{z_2}+C=0.
-\]
+\begin{enumerate}
+    \item $\omega$ --- окружность $|z-z_0|=R$.
+    Уравнение окружности:
+    \[
+        (z-z_0)(\bar z-\bar z_0)=R^2
+        \ \Leftrightarrow\
+        z\bar z-\bar z_0z-z_0\bar z+z_0\bar z_0-R^2=0.
+    \]
+    Точки $z_1$ и $z_2$ симметричны относительно этой окружности
+    $\Leftrightarrow$
+    \[
+        z_2-z_0=\frac{R^2}{\bar z_1-\bar z_0}.
+    \]
+    Действительно, если $z_1$ и $z_2$ симметричны, то
+    \[
+        \arg(z_1-z_0)\equiv\arg(z_2-z_0)\pmod{2\pi},
+        \qquad |z_1-z_0|\cdot|z_2-z_0|=R^2.
+    \]
+    \begin{align*}
+        \arg\left(\frac{R^2}{\bar z_1-\bar z_0}\right)
+        &\equiv-\arg(\bar z_1-\bar z_0)
+            \equiv\arg(z_1-z_0)\pmod{2\pi},\\
+        \left|\frac{R^2}{\bar z_1-\bar z_0}\right|
+        &=\frac{R^2}{|z_1-z_0|}=|z_2-z_0|.
+    \end{align*}
+    И наоборот, если $z_2-z_0=R^2/(\bar z_1-\bar z_0)$,
+    то $|z_1-z_0|\cdot|z_2-z_0|=R^2$ и
+    $\arg(z_2-z_0)\equiv\arg(z_1-z_0)\pmod{2\pi}$.
+    Следовательно, $z_1$ и $z_2$ симметричны.
+    \begin{align*}
+        (z_2-z_0)(\bar z_1-\bar z_0)&=R^2,\\
+        (\bar z_2-\bar z_0)(z_1-z_0)&=R^2,\\
+        z_1\bar z_2-\bar z_0z_1-z_0\bar z_2+z_0\bar z_0-R^2&=0.
+    \end{align*}
+    \item $\omega$ --- прямая.
+    \[
+        Bz+\bar B\bar z+C=0
+        \ \Leftrightarrow\ 2\operatorname{Re}(Bz)+C=0.
+    \]
+    Будем считать, что $|B|=1$. Иначе разделим все коэффициенты на $|B|$, в частности заменим $B$ на $B/|B|$.
+    % При нормировке также C заменяется на C/|B|; это пропущено в рукописи.
+    Рассмотрим отображение $g(z)=Bz+C/2$.
+    Это отображение --- композиция поворота и сдвига,
+    поэтому сохраняет симметрию относительно прямых.
+    \[
+        l:\quad 2\operatorname{Re}(Bz)+C=0
+        \ \Leftrightarrow\ \operatorname{Re}\left(Bz+\frac C2\right)=0.
+    \]
+    $g(l)$ --- это прямая $\{\operatorname{Re}w=0\}$.
+    Если $z_1,z_2$ симметричны относительно $l$, то
+    $w_1=g(z_1)$ и $w_2=g(z_2)$ симметричны относительно $g(l)$,
+    и наоборот.
+    Точки $w_1,w_2$ симметричны относительно
+    $\{\operatorname{Re}w=0\}$ (мнимой оси)
+    $\Leftrightarrow$
+    \begin{align*}
+        w_2+\bar w_1=0
+        &\ \Leftrightarrow\ w_1+\bar w_2=0\\
+        &\ \Leftrightarrow\
+        Bz_1+\frac C2+\bar B\bar z_2+\frac C2=0\\
+        &\ \Leftrightarrow\ Bz_1+\bar B\bar z_2+C=0.
+    \end{align*}
+\end{enumerate}
 \end{proof}

@@ -1,3 +1,4 @@
+% Рукопись, с. 24–29.
 % !TeX root = ../main.tex
 \section{Лекция 8. Степенные ряды и их суммы}
 
@@ -9,29 +10,37 @@
         \frac{f(z)}{(z-a)^{n+1}}\,dz,\quad0<r<R.
 \]
 \begin{proposition}[Неравенства Коши]
-При любом $0<r<R$ и $n=0,1,2,\ldots$
+$\forall r\in(0,R)$ и $n=0,1,2,\ldots$
 \[
     |c_n|\le\frac{\max_{|z-a|=r}|f(z)|}{r^n}.
 \]
 \end{proposition}
 \begin{proof}
 Оценка интеграла даёт
-\[
-    |c_n|\le\frac1{2\pi}\max_{|z-a|=r}
-        \left|\frac{f(z)}{(z-a)^{n+1}}\right|\,2\pi r
+\begin{align*}
+    |c_n|
+    &=\frac1{2\pi}\left|\int_{|z-a|=r}^{+}
+        \frac{f(z)}{(z-a)^{n+1}}\,dz\right|\\
+    &\leqslant\frac1{2\pi}\max_{|z-a|=r}
+        \left|\frac{f(z)}{(z-a)^{n+1}}\right|\,2\pi r\\
+    &=\frac{\max_{|z-a|=r}|f(z)|}{r^{n+1}}\,r
     =\frac{\max_{|z-a|=r}|f(z)|}{r^n}.
-\]
+\end{align*}
 \end{proof}
 
 \begin{theorem}[Лиувилля]
-Если $f$ голоморфна во всей $\mathbb C$ и ограничена:
+Пусть $f$ голоморфна во всей $\mathbb C$ (целая функция) и ограничена:
 $|f(z)|\le M$ для всех $z\in\mathbb C$, то $f$ постоянна.
 \end{theorem}
 \begin{proof}
 Разложим $f(z)=\sum_{n=0}^\infty c_nz^n$.
-При любом $R>0$ неравенства Коши дают
-$|c_n|\le M/R^n$. Устремляя $R\to\infty$, получаем
-$c_n=0$ для всех $n>0$, то есть $f(z)=c_0$.
+По неравенствам Коши
+\[
+    |c_n|\leqslant\frac{\max_{|z|=R}|f(z)|}{R^n}
+        \leqslant\frac M{R^n}\qquad\forall R>0.
+\]
+Устремляем $R\to\infty$. Тогда при $n>0$ получаем
+$c_n=0\Rightarrow f(z)\equiv c_0$.
 \end{proof}
 
 \subsection{Радиус сходимости степенного ряда}
@@ -50,9 +59,11 @@ $|z-a|>R$. Радиус определяется формулой Коши--Ад
 \begin{proof}
 Пусть сначала $0<R<\infty$ и
 $\limsup\sqrt[n]{|b_n|}R=1$.
-Для каждого $\varepsilon>0$ при всех достаточно больших $n$
+$\forall\varepsilon>0\ \exists N(\varepsilon)$: $\forall n>N(\varepsilon)$
 \[
-    \sqrt[n]{|b_n|}R<1+\varepsilon,
+    \sqrt[n]{|b_n|R^n}<1+\varepsilon
+    \ \Leftrightarrow\
+    |b_n|R^n<(1+\varepsilon)^n,
     \qquad |b_n|<\frac{(1+\varepsilon)^n}{R^n}.
 \]
 Для компакта $K\subset\{|z-a|<R\}$ существует $r<R$ такое,
@@ -60,7 +71,8 @@ $\limsup\sqrt[n]{|b_n|}R=1$.
 Выберем $\varepsilon>0$ так, чтобы $q=r(1+\varepsilon)/R<1$.
 Тогда при $z\in K$ и достаточно больших $n$
 \[
-    |b_n(z-a)^n|\le\frac{(1+\varepsilon)^nr^n}{R^n}=q^n.
+    |b_n(z-a)^n|\leqslant|b_n|r^n
+        <\frac{(1+\varepsilon)^nr^n}{R^n}=q^n.
 \]
 Ряд равномерно сходится на $K$ по признаку Вейерштрасса.
 
@@ -72,13 +84,17 @@ $\limsup\sqrt[n]{|b_n|}R=1$.
 Выберем $\varepsilon$ так, чтобы
 $(1-\varepsilon)|z-a|/R>1$. Тогда
 \[
-    |b_{n_k}(z-a)^{n_k}|>
-    \left(\frac{(1-\varepsilon)|z-a|}{R}\right)^{n_k}>1.
+\begin{aligned}
+    |b_{n_k}(z-a)^{n_k}|
+    &=|b_{n_k}|\,|z-a|^{n_k}\\
+    &>\frac{(1-\varepsilon)^{n_k}}{R^{n_k}}|z-a|^{n_k}
+    =\left(\frac{(1-\varepsilon)|z-a|}{R}\right)^{n_k}>1.
+\end{aligned}
 \]
 Общий член не стремится к нулю, следовательно, ряд расходится.
 
 Если $R=\infty$, то $\limsup\sqrt[n]{|b_n|}=0$.
-При любом $\varepsilon>0$ для достаточно больших $n$
+$\forall\varepsilon>0\ \exists N(\varepsilon)$: $\forall n>N(\varepsilon)$
 $|b_n|<\varepsilon^n$. На произвольном компакте $K$, где
 $M=\max_K|z-a|$, имеем $|b_n(z-a)^n|\le(\varepsilon M)^n$.
 Берём $\varepsilon M<1$; при $M=0$ сходимость очевидна.
@@ -94,7 +110,7 @@ $|b_{n_k}(z-a)^{n_k}|>1$ и ряд расходится.
 $U_R(a)=\{z:|z-a|<R\}$ --- кругом сходимости ряда.
 \end{definition}
 
-\input{images/complex/compact_circle}
+% Рисунок исключён; компакт K и охватывающий круг описаны в доказательстве.
 
 \subsection{Первообразная суммы ряда}
 
@@ -110,8 +126,13 @@ $U_R(a)=\{z:|z-a|<R\}$ --- кругом сходимости ряда.
 Если $\overline\Delta\subset U_R(a)$ --- треугольник, то ряд
 равномерно сходится на его границе. Почленное интегрирование даёт
 \[
+\begin{aligned}
     \int_{\partial^+\Delta}S(z)\,dz
-    =\sum_{n=0}^\infty\int_{\partial^+\Delta}b_n(z-a)^n\,dz=0.
+    &=\int_{\partial^+\Delta}
+        \left(\sum_{n=0}^{\infty}b_n(z-a)^n\right)\,dz\\
+    &=\sum_{n=0}^{\infty}
+        \underbrace{\int_{\partial^+\Delta}b_n(z-a)^n\,dz}_{0}=0.
+\end{aligned}
 \]
 Следовательно, $S$ удовлетворяет треугольному условию и имеет
 первообразную $\widetilde S(z)=\int_{[a,z]}S(s)\,ds$.
@@ -130,7 +151,7 @@ $U_R(a)=\{z:|z-a|<R\}$ --- кругом сходимости ряда.
 \]
 \end{corollary}
 \begin{proof}
-Производный ряд
+Рассмотрим производный ряд
 \[
     \sum_{n=1}^\infty nb_n(z-a)^{n-1}
     =\sum_{m=0}^\infty(m+1)b_{m+1}(z-a)^m
@@ -139,11 +160,21 @@ $U_R(a)=\{z:|z-a|<R\}$ --- кругом сходимости ряда.
 на $n$ не меняет верхний предел его $n$-го корня, поскольку
 $n^{1/n}\to1$, а сдвиг индекса даёт тот же радиус в формуле
 Коши--Адамара. Это рассуждение сохраняется и при радиусах $0,\infty$.
+В частности, для $0<R<\infty$
+\[
+    \limsup_{m\to\infty}\sqrt[m]{|(m+1)b_{m+1}|}
+    =\limsup_{m\to\infty}
+        (m+1)^{1/m}
+        \left(\sqrt[m+1]{|b_{m+1}|}\right)^{(m+1)/m}
+    =\frac1R.
+\]
+% На с. 27 справа написано R вместо 1/R и пропущен множитель (m+1)^{1/m}.
 Пусть $g$ --- сумма производного ряда. По предыдущему утверждению
 у неё есть первообразная
 \[
     G(z)=\sum_{m=0}^\infty
-    \frac{(m+1)b_{m+1}}{m+1}(z-a)^{m+1}=S(z)-b_0.
+    \frac{(m+1)b_{m+1}}{m+1}(z-a)^{m+1}
+    =\sum_{n=1}^{\infty}b_n(z-a)^n=S(z)-b_0.
 \]
 Следовательно, $(S-b_0)'=g$.
 \end{proof}
@@ -162,7 +193,9 @@ $n^{1/n}\to1$, а сдвиг индекса даёт тот же радиус в
     c_n&=\frac1{2\pi i}\int_{|z-a|=r}^{+}
         \frac{S(z)}{(z-a)^{n+1}}\,dz\\
     &=\frac1{2\pi i}\sum_{m=0}^\infty b_m
-        \int_{|z-a|=r}^{+}(z-a)^{m-n-1}\,dz=b_n.
+        \int_{|z-a|=r}^{+}(z-a)^{m-n-1}\,dz\\
+    &=\frac1{2\pi i}\sum_{m=0}^{\infty}b_m\,2\pi i\,\delta_{mn}
+    =b_n.
 \end{align*}
 В последнем равенстве использовано
 \[
@@ -194,7 +227,14 @@ $n^{1/n}\to1$, а сдвиг индекса даёт тот же радиус в
 Почленно дифференцируем разложение $n$ раз и подставляем $z=a$.
 Члены степени меньше $n$ исчезают при дифференцировании,
 а члены степени больше $n$ --- после подстановки центра.
-Остаётся $f^{(n)}(a)=n!c_n$.
+Остаётся
+\[
+    f^{(n)}(a)
+    =\left.\sum_{m=0}^{\infty}c_m\bigl((z-a)^m\bigr)^{(n)}
+        \right|_{z=a}
+    =c_n\bigl((z-a)^n\bigr)^{(n)}=n!c_n.
+\]
+% На с. 28 у f в первом равенстве вместо n-й производной стоит один штрих.
 \end{proof}
 В частности, дополнительное предположение вещественной гладкости
 $f\in C^1(G)$ в доказательстве теоремы Коши через формулу Грина

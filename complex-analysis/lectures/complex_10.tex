@@ -1,85 +1,133 @@
 % !TeX root = ../main.tex
+% Рукопись, с. 32–34. Заголовок «Лекция 10» в рукописи отсутствует.
 \section{Разложение в ряд Лорана}
-\input{images/complex/laurent_circles}
 
-
-\begin{theorem}[Лорана]
-Пусть $0\le r<R\le\infty$,
-$U_{r,R}=\{z:r<|z-a|<R\}$ и $f\in\mathcal O(U_{r,R})$.
-Тогда
+\begin{theorem}[О разложении в ряд Лорана]
+Пусть $0\leqslant r<R\leqslant\infty$,
+$U_{r,R}=\{z:r<|z-a|<R\}$ --- кольцо,
+$f\in\mathcal O(U_{r,R})$.
+Тогда $\forall z\in U_{r,R}$
 \[
     f(z)=\sum_{n\in\mathbb Z}c_n(z-a)^n,
     \qquad
     c_n=\frac1{2\pi i}\int_{|s-a|=\rho}^{+}
-        \frac{f(s)}{(s-a)^{n+1}}\,ds,
-    \quad r<\rho<R.
+        \frac{f(s)}{(s-a)^{n+1}}\,ds,\quad n\in\mathbb Z,
 \]
-Коэффициенты не зависят от $\rho$. Сумма по целым индексам
-понимается как сумма двух рядов
+где $r<\rho<R$, а $c_n$ не зависит от $\rho$.
+Сумма в правой части понимается как
 \[
-    \sum_{n=0}^\infty c_n(z-a)^n
-    +\sum_{n=-\infty}^{-1}c_n(z-a)^n.
+    \sum_{n=0}^{\infty}c_n(z-a)^n+
+        \sum_{n=-\infty}^{-1}c_n(z-a)^n.
 \]
 \end{theorem}
 \begin{proof}
-Фиксируем $z\in U_{r,R}$ и выбираем радиусы
-\[
-    r<\widetilde r<|z-a|<\widetilde R<R.
-\]
-По формуле Коши в кольце
+Пусть $z\in U_{r,R}$.
+Выберем $\tilde r,\widetilde R$:
+$r<\tilde r<|z-a|<\widetilde R<R$.
+Обозначим $U_{\tilde r,\widetilde R}
+=\{\tilde r<|z-a|<\widetilde R\}$.
+По интегральной формуле Коши для $f$ в кольце
 \begin{align*}
-    f(z)&=\frac1{2\pi i}\int_{|s-a|=\widetilde R}^{+}
-        \frac{f(s)}{s-z}\,ds
-    -\frac1{2\pi i}\int_{|s-a|=\widetilde r}^{+}
+    f(z)
+    &=\frac1{2\pi i}\int_{\partial^+U_{\tilde r,\widetilde R}}
         \frac{f(s)}{s-z}\,ds\\
-    &=I_1+I_2.
+    &=\underbrace{\frac1{2\pi i}\int_{|s-a|=\widetilde R}^{+}
+        \frac{f(s)}{s-z}\,ds}_{I_1}
+      \underbrace{-\frac1{2\pi i}\int_{|s-a|=\tilde r}^{+}
+        \frac{f(s)}{s-z}\,ds}_{I_2}.
 \end{align*}
-На внешней окружности
+Рассмотрим $I_1$. При $|s-a|=\widetilde R$
+\begin{align*}
+    \frac1{s-z}
+    &=\frac1{(s-a)-(z-a)}
+    =\frac1{s-a}\frac1{1-\frac{z-a}{s-a}}\\
+    &=\sum_{n=0}^{\infty}\frac{(z-a)^n}{(s-a)^{n+1}}.
+\end{align*}
+Значит,
 \[
-    \frac1{s-z}=\sum_{n=0}^\infty
-        \frac{(z-a)^n}{(s-a)^{n+1}}.
+    \frac{f(s)}{s-z}
+    =\sum_{n=0}^{\infty}\frac{f(s)(z-a)^n}{(s-a)^{n+1}}.
 \]
-Для членов произведения на $f(s)$ имеется оценка
+При этом
 \[
     \left|\frac{f(s)(z-a)^n}{(s-a)^{n+1}}\right|
-    \le\max_{|s-a|=\widetilde R}|f(s)|
-        \frac{|z-a|^n}{\widetilde R^{n+1}}.
+    \leqslant\max_{|s-a|=\widetilde R}|f(s)|
+        \frac{|z-a|^n}{\widetilde R^{n+1}},
 \]
-Справа сходящаяся геометрическая прогрессия, значит, сходимость
-по $s$ равномерна и
+а сумма чисел справа конечна
+(геометрическая прогрессия со знаменателем $|z-a|/\widetilde R$).
+По признаку Вейерштрасса ряд сходится равномерно
+и его можно интегрировать почленно:
+\begin{align*}
+    I_1
+    &=\frac1{2\pi i}\int_{|s-a|=\widetilde R}^{+}
+        \frac{f(s)}{s-z}\,ds\\
+    &=\sum_{n=0}^{\infty}\frac1{2\pi i}
+        \int_{|s-a|=\widetilde R}^{+}
+        \frac{f(s)(z-a)^n}{(s-a)^{n+1}}\,ds\\
+    &=\sum_{n=0}^{\infty}c_n(\widetilde R)(z-a)^n,
+\end{align*}
+где
 \[
-    I_1=\sum_{n=0}^\infty
-    \left(\frac1{2\pi i}\int_{|s-a|=\widetilde R}^{+}
-        \frac{f(s)}{(s-a)^{n+1}}\,ds\right)(z-a)^n.
+    c_n(\widetilde R)=\frac1{2\pi i}
+        \int_{|s-a|=\widetilde R}^{+}
+        \frac{f(s)}{(s-a)^{n+1}}\,ds.
 \]
-На внутренней окружности
+
+Рассмотрим $I_2$. При $|s-a|=\tilde r$
 \[
-    \frac1{s-z}=-\frac1{z-a}\frac1{1-(s-a)/(z-a)}
-    =-\sum_{n=0}^\infty\frac{(s-a)^n}{(z-a)^{n+1}}.
+    \frac1{s-z}
+    =-\frac1{z-a}\frac1{1-\frac{s-a}{z-a}}
+    =-\sum_{n=0}^{\infty}\frac{(s-a)^n}{(z-a)^{n+1}}.
 \]
-Здесь также имеется геометрическая мажоранта:
+Следовательно,
+\[
+    \frac{f(s)}{s-z}
+    =-\sum_{n=0}^{\infty}\frac{f(s)(s-a)^n}{(z-a)^{n+1}}.
+\]
+При этом
 \[
     \left|\frac{f(s)(s-a)^n}{(z-a)^{n+1}}\right|
-    \le\max_{|s-a|=\widetilde r}|f(s)|
-        \frac{\widetilde r^n}{|z-a|^{n+1}}.
+    \leqslant\max_{|s-a|=\tilde r}|f(s)|
+        \frac{\tilde r^n}{|z-a|^{n+1}}.
 \]
-Поэтому, интегрируя почленно и полагая $m=-n-1$, получаем
+Опять ряд из величин в правых частях сходится как геометрическая
+прогрессия со знаменателем $\tilde r/|z-a|$.
+Значит, ряд сходится равномерно на окружности $|s-a|=\tilde r$
+по признаку Вейерштрасса.
+
+Интегрируя почленно, получим
 \begin{align*}
-    I_2&=\sum_{n=0}^\infty\frac1{2\pi i}
-        \int_{|s-a|=\widetilde r}^{+}
+    I_2
+    &=-\frac1{2\pi i}\int_{|s-a|=\tilde r}^{+}\frac{f(s)}{s-z}\,ds\\
+    &=\sum_{n=0}^{\infty}\frac1{2\pi i}
+        \int_{|s-a|=\tilde r}^{+}
         \frac{f(s)(s-a)^n}{(z-a)^{n+1}}\,ds\\
-    &=\sum_{m=-\infty}^{-1}
-        \left(\frac1{2\pi i}\int_{|s-a|=\widetilde r}^{+}
-        \frac{f(s)}{(s-a)^{m+1}}\,ds\right)(z-a)^m.
+    &\overset{m=-n-1}{=}
+        \sum_{m=-\infty}^{-1}\left(\frac1{2\pi i}
+        \int_{|s-a|=\tilde r}^{+}
+        \frac{f(s)}{(s-a)^{m+1}}\,ds\right)(z-a)^m\\
+    &=\sum_{m=-\infty}^{-1}c_m(\tilde r)(z-a)^m.
 \end{align*}
-Наконец, при $r<\rho_1<\rho_2<R$ функция
-$f(s)/(s-a)^{n+1}$ голоморфна в окрестности соответствующего
-замкнутого кольца при каждом $n\in\mathbb Z$.
-По теореме Коши
+% На с. 33 перед промежуточной суммой I_2 ошибочно оставлен минус;
+% он сокращается с минусом в разложении 1/(s-z).
+Следовательно,
 \[
-    \int_{|s-a|=\rho_2}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds
-    -\int_{|s-a|=\rho_1}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds=0.
+    f(z)=I_1+I_2
+    =\sum_{n=0}^{\infty}c_n(\widetilde R)(z-a)^n
+        +\sum_{m=-\infty}^{-1}c_m(\tilde r)(z-a)^m.
 \]
-Коэффициенты не зависят от радиуса, и сумма $I_1+I_2$ даёт
-заявленное разложение.
+Но интеграл
+\[
+    \int_{|s-a|=\rho}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds
+\]
+не зависит от выбора $\rho\in(r,R)$ в силу интегральной теоремы Коши.
+Если $r<\rho_1<\rho_2<R$, то
+\begin{align*}
+    \int_{|s-a|=\rho_2}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds
+    -\int_{|s-a|=\rho_1}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds
+    &=\int_{\partial^+\{\rho_1<|s-a|<\rho_2\}}
+        \frac{f(s)}{(s-a)^{n+1}}\,ds=0,
+\end{align*}
+так как $f(s)/(s-a)^{n+1}$ голоморфна в $\{r<|s-a|<R\}$.
 \end{proof}

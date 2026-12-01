@@ -1,167 +1,308 @@
 % !TeX root = ../main.tex
+% Рукопись, с. 11–14, до заголовка «Лекция 5».
 \section{Лекция 4. Свойства дробно-линейных отображений}
 
 \subsection{Сохранение симметрии}
-Напомним: обобщённая окружность задаётся уравнением
-\[
-    Az\overline z+Bz+\overline B\,\overline z+C=0,
-    \qquad A,C\in\mathbb R,
-\]
-а симметрия конечных точек $z_1,z_2$ относительно неё равносильна
-\[
-    Az_1\overline{z_2}+Bz_1+\overline B\,\overline{z_2}+C=0.
-\]
+Свойства дробно-линейных отображений (продолжение).
+Было:
+\begin{enumerate}
+    \item Обобщённая окружность задаётся уравнением вида
+    \[
+        Az\bar z+Bz+\bar B\bar z+C=0,\qquad
+        C,A\in\mathbb R,\quad B\in\mathbb C.
+    \]
+    Коэффициенты $A,B,C$ определяются однозначно с точностью
+    до общего ненулевого вещественного множителя.
+    \item Если обобщённая окружность задаётся таким уравнением,
+    то $z_1,z_2\in\mathbb C$ симметричны относительно неё $\Leftrightarrow$
+    \[
+        Az_1\bar z_2+Bz_1+\bar B\bar z_2+C=0.
+    \]
+\end{enumerate}
 
 \begin{proposition}
-Если $z_1,z_2$ симметричны относительно обобщённой окружности
-$\omega$, а $\Lambda$ дробно-линейно, то $\Lambda(z_1),\Lambda(z_2)$
-симметричны относительно $\Lambda(\omega)$.
+Если $z_1,z_2$ симметричны относительно обобщённой окружности $\omega$,
+$\Lambda(z)$ --- дробно-линейное отображение,
+то $\Lambda(z_1)$ и $\Lambda(z_2)$ симметричны относительно $\Lambda(\omega)$.
 \end{proposition}
 \begin{proof}
-Линейные отображения сохраняют симметрию как композиции поворотов,
-растяжений и сдвигов. Поэтому достаточно рассмотреть $\Lambda(z)=1/z$.
-Образ $\omega$ имеет уравнение
-\[
-    Cw\overline w+\overline B w+B\overline w+A=0.
-\]
-Если $z_1,z_2\in\mathbb C\setminus\{0\}$, положим $w_j=1/z_j$.
-Тогда
-\[
-    \frac A{w_1\overline{w_2}}+\frac B{w_1}
-    +\frac{\overline B}{\overline{w_2}}+C=0,
-\]
-или, после умножения на $w_1\overline{w_2}$,
-\[
-    Cw_1\overline{w_2}+\overline B w_1+B\overline{w_2}+A=0.
-\]
-Рассмотрим особые случаи.
+Дробно-линейное отображение --- композиция линейных отображений вида
+$Az+B$ и $1/z$.
+Линейное отображение --- композиция поворота, растяжения и сдвига.
+Значит, достаточно доказать для $\Lambda(z)=1/z$.
 \begin{enumerate}
+    \item Пусть $z_1,z_2\in\mathbb C\setminus\{0\}$ и
+    $z_1,z_2$ симметричны относительно
+    \[
+        \omega=\{Az\bar z+Bz+\bar B\bar z+C=0\}.
+    \]
+    Тогда $\Lambda(\omega)$ задаётся уравнением
+    \[
+        \frac A{w\bar w}+\frac Bw+\frac{\bar B}{\bar w}+C=0
+        \ \Leftrightarrow\ Cw\bar w+\bar B w+B\bar w+A=0.
+    \]
+    \[
+        \Lambda(z_1)=w_1=\frac1{z_1},\qquad
+        \Lambda(z_2)=w_2=\frac1{z_2}.
+    \]
+    Знаем:
+    \begin{align*}
+        Az_1\bar z_2+Bz_1+\bar B\bar z_2+C=0
+        &\ \Rightarrow\
+        \frac A{w_1\bar w_2}+\frac B{w_1}
+            +\frac{\bar B}{\bar w_2}+C=0\\
+        &\ \Rightarrow\
+        Cw_1\bar w_2+\bar B w_1+B\bar w_2+A=0.
+    \end{align*}
+    Следовательно, $w_1,w_2$ симметричны относительно $\Lambda(\omega)$.
     \item $z_1=0$, $z_2\in\mathbb C\setminus\{0\}$.
-    Условие симметрии даёт $\overline B\,\overline{z_2}+C=0$,
-    откуда $z_2=-C/B$. Здесь $C\ne0$, иначе прямая проходила бы через
-    $0$ и симметричной ей точкой была бы сама $0$.
-    Центр образа окружности равен $-B/C$, то есть $w_2$;
-    $w_1=\infty$ симметрична этому центру.
-    \item $z_1=0$, $z_2=\infty$. Тогда $0$ --- центр исходной
-    окружности, $B=0$, $A\ne0$, $C\ne0$.
-    У образа центр также $0$; точки $w_1=\infty$, $w_2=0$ симметричны.
-    \item $z_1=z_2=0$. Это означает $0\in\omega$, следовательно,
-    $\infty\in\Lambda(\omega)$ и образ есть прямая.
-    Поэтому $w_1=w_2=\infty$ симметричны относительно неё.
+    Если $z_1,z_2$ симметричны относительно $\omega$, то
+    \[
+        \bar B\bar z_2+C=0.
+    \]
+    Тогда $w_1=\infty$, $w_2=1/z_2$.
+    Образ задаётся уравнением
+    \[
+        Cw\bar w+\bar B w+B\bar w+A=0.
+    \]
+    Тогда $C\ne0$ (иначе это не окружность, а для прямой
+    такой случай невозможен).
+    Центр $\Lambda(\omega)$ есть $-B/C$:
+    \[
+        \left(w+\frac BC\right)
+        \left(\bar w+\frac{\bar B}{C}\right)
+        =\frac{|B|^2}{C^2}-\frac AC.
+    \]
+    Но
+    \[
+        \bar z_2=-\frac C{\bar B}
+        \ \Rightarrow\ z_2=-\frac CB,\qquad
+        w_2=-\frac BC.
+    \]
+    \item $z_1=0$, $z_2=\infty$.
+    Тогда $w_1=\infty$, $w_2=0$.
+    Если $z_1$ симметрична $z_2$, то центр $\omega$
+    должен быть в $z_1=0$.
+    Тогда $B=0$, $A\ne0$, $C\ne0$, и центр $\Lambda(\omega)$ тоже $0$.
+    Следовательно, $w_1$ симметрична $w_2$ относительно $\Lambda(\omega)$.
+    % На с. 12 в этой строке написано C=0; исправлено на C≠0:
+    % невырожденная окружность с центром 0 не проходит через 0.
+    \item $z_1=z_2=0$.
+    Тогда
+    \[
+        0\in\omega\ \Rightarrow\ \infty\in\Lambda(\omega)
+        \ \Rightarrow\ \Lambda(\omega)\text{ --- прямая}.
+    \]
+    Следовательно, $w_1=\infty$ и $w_2=\infty$
+    симметричны относительно $\Lambda(\omega)$.
     \item $z_1=\infty$, $z_2\in\mathbb C\setminus\{0\}$.
-    Тогда $z_2=-\overline B/A$ --- центр исходной окружности.
-    Для $w_1=0$, $w_2=1/z_2$ нужное условие имеет вид
-    $B\overline{w_2}+A=0$, что следует из формулы центра.
-    \item $z_1=z_2=\infty$. Исходная обобщённая окружность --- прямая,
-    её образ содержит $0$, поэтому $w_1=w_2=0$ симметричны сами себе.
+    Тогда $z_2$ --- центр окружности
+    \[
+        \omega=\{Az\bar z+Bz+\bar B\bar z+C=0\},
+        \qquad z_2=-\frac{\bar B}{A}.
+    \]
+    Далее $w_1=0$, $w_2=1/z_2$.
+    Нужно получить
+    \begin{align*}
+        Cw_1\bar w_2+\bar B w_1+B\bar w_2+A=0
+        &\ \Leftrightarrow\ B\bar w_2+A=0\\
+        &\ \Leftrightarrow\ \frac B{\bar z_2}=-A.
+    \end{align*}
+    Так как $\bar z_2=-B/A$, это верно.
+    % На с. 12 в промежуточном равенстве пропущен минус перед A.
+    \item $z_1=z_2=\infty$.
+    Тогда $\omega$ --- прямая, $\omega\ni\infty$,
+    $\Lambda(\omega)\ni0$.
+    Следовательно, $w_1=w_2=0$.
 \end{enumerate}
-Случаи с переставленными $z_1,z_2$ следуют из симметричности отношения.
 \end{proof}
 
 \subsection{Свойство трёх точек}
-\begin{proposition}
-Для различных точек $z_1,z_2,z_3\in\overline{\mathbb C}$ и различных
-$w_1,w_2,w_3\in\overline{\mathbb C}$ существует единственное
-дробно-линейное отображение $f$, удовлетворяющее $f(z_j)=w_j$,
-$j=1,2,3$.
+\begin{proposition}[Свойство трёх точек]
+Пусть $z_1,z_2,z_3$ --- различные точки в $\overline{\mathbb C}$
+и $w_1,w_2,w_3$ --- различные точки в $\overline{\mathbb C}$.
+Тогда $\exists!$ дробно-линейное отображение $f$:
+\[
+    f(z_i)=w_i,\qquad i=1,2,3.
+\]
 \end{proposition}
 \begin{proof}
-Сначала построим отображение в точки $0,1,\infty$:
+Сначала $w_1=0$, $w_2=1$, $w_3=\infty$.
 \[
     \psi_{z_1,z_2,z_3}(z)
-    =\frac{z_2-z_3}{z_2-z_1}\frac{z-z_1}{z-z_3}.
+    :=\frac{z_2-z_3}{z_2-z_1}\frac{z-z_1}{z-z_3},
+    \qquad
+    \begin{array}{c|ccc}
+        z&z_1&z_2&z_3\\ \hline
+        \psi(z)&0&1&\infty
+    \end{array}
 \]
-Если одна из $z_j$ бесконечна, сокращаются два множителя, содержащие
-эту точку, или берётся соответствующий предел. Получаем
-\[
-\begin{array}{ll}
-z_1=\infty:&\displaystyle\psi(z)=\frac{z_2-z_3}{z-z_3},\\[.8em]
-z_2=\infty:&\displaystyle\psi(z)=\frac{z-z_1}{z-z_3},\\[.8em]
-z_3=\infty:&\displaystyle\psi(z)=\frac{z-z_1}{z_2-z_1}.
-\end{array}
-\]
-В общем случае подходит
+Эта же формула даёт ответ при $z_i=\infty$, если сократить
+два множителя, содержащих $\infty$:
+\begin{itemize}
+    \item $z_1=\infty$. После сокращения получаем
+        \[
+            \frac{z_2-z_3}{z-z_3},\qquad z_1=\infty\mapsto0.
+        \]
+    \item $z_2=\infty$. Тогда
+        \[
+            \frac{z-z_1}{z-z_3},\qquad z_2=\infty\mapsto1.
+        \]
+    \item $z_3=\infty$. Тогда
+        \[
+            \frac{z-z_1}{z_2-z_1},\qquad z_3=\infty\mapsto\infty.
+        \]
+\end{itemize}
+Общий случай:
 \[
     f=\psi_{w_1,w_2,w_3}^{-1}\circ\psi_{z_1,z_2,z_3}.
 \]
-Для единственности пусть $F$ обладает теми же значениями.
-Тогда $\psi_{w_1,w_2,w_3}\circ F\circ\psi_{z_1,z_2,z_3}^{-1}$
-фиксирует $0,1,\infty$. Всякое дробно-линейное отображение,
-фиксирующее $\infty$, имеет вид $Az+B$. Условия в $0$ и $1$ дают
-$B=0$, $A=1$. Значит, это тождественное отображение и $F=f$.
+
+Докажем единственность.
+Пусть $F(z)$ подходит. Тогда
+\[
+    \psi_{w_1,w_2,w_3}\circ F\circ\psi_{z_1,z_2,z_3}^{-1}
+    \colon
+    \begin{cases}
+        0\mapsto0,\\
+        1\mapsto1,\\
+        \infty\mapsto\infty.
+    \end{cases}
+\]
+В частности,
+$0\mapsto z_1\overset{F}{\mapsto}w_1\mapsto0$.
+Для такого дробно-линейного отображения:
+\begin{align*}
+    \infty\mapsto\infty&\ \Rightarrow\ Az+B,\\
+    0\mapsto0&\ \Rightarrow\ B=0,\\
+    1\mapsto1&\ \Rightarrow\ A=1.
+\end{align*}
+Следовательно, это тождественное отображение $z\mapsto z$.
+\[
+    \psi_{w_1,w_2,w_3}\circ F\circ\psi_{z_1,z_2,z_3}^{-1}
+    =\operatorname{id}
+    \ \Rightarrow\
+    F=\psi_{w_1,w_2,w_3}^{-1}\circ\psi_{z_1,z_2,z_3}.
+\]
 \end{proof}
 
-\subsection{Автоморфизмы единичного круга}
-\input{images/complex/disk_mapping}
-
+\subsection{Отображения единичного круга на себя}
 \begin{proposition}
-Все дробно-линейные отображения круга $B_1=\{z:|z|<1\}$ на себя
-имеют вид
+Все дробно-линейные отображения, переводящие единичный круг
+$B_1=\{|z|<1\}$ на себя, --- дробно-линейные отображения вида
 \[
-    \Lambda(z)=e^{i\theta}\frac{z-a}{1-\overline a z},
+    e^{i\theta}\frac{z-a}{1-\bar a z},
     \qquad a\in B_1,\quad\theta\in\mathbb R,
 \]
-и только такие отображения переводят $B_1$ на себя.
+и только они.
 \end{proposition}
 \begin{proof}
-Пусть $\Lambda(B_1)=B_1$. По биективности существует единственная
-$a\in B_1$ такая, что $\Lambda(a)=0$.
-Симметричная ей относительно единичной окружности точка
-$a^*=1/\overline a$ переходит в $\infty$, симметричную $0$.
-Действительно, $\arg(1/\overline a)\equiv\arg a\pmod{2\pi}$ и
-$|a|\,|1/\overline a|=1$.
-При $a\ne0$
+Пусть $\Lambda$ --- дробно-линейное отображение,
+переводящее $B_1$ на $B_1$.
+Тогда $\exists!a\in B_1$ такая, что $\Lambda(a)=0$.
+Из симметрии $\Lambda(a^*)=\infty$, если $a^*$ симметрична $a$
+относительно $\{|z|=1\}$.
+Но $a^*=1/\bar a$. Действительно,
+\[
+    \arg\left(\frac1{\bar a}\right)
+    \equiv-\arg(\bar a)\equiv\arg a\pmod{2\pi},\qquad
+    \left|\frac1{\bar a}\right|\cdot|a|=1=R^2.
+\]
+Тогда $\Lambda$ имеет вид
 \[
     \Lambda(z)=C\frac{z-a}{z-a^*}
-    =-\overline a C\frac{z-a}{1-\overline a z}
-    =\widetilde C\frac{z-a}{1-\overline a z}.
+    =C\frac{z-a}{z-1/\bar a}
+    =(-\bar a)C\frac{z-a}{1-\bar a z}.
 \]
-На $|z|=1$ имеем $|z-a|=|1-\overline a z|$, поэтому
-$|\widetilde C|=1$, то есть $\widetilde C=e^{i\theta}$.
-При $a=0$ точка $\infty$ фиксируется, и $\Lambda(z)=Cz$;
-из сохранения единичной окружности вновь следует $|C|=1$.
-
-Обратно, для $f(z)=e^{i\theta}(z-a)/(1-\overline a z)$ при $|z|=1$
+Если $\widetilde C:=-\bar a C$, то
 \[
-    1-\overline a z=z(\overline z-\overline a),\qquad
-    |f(z)|=\frac{|z-a|}{|z|\,|\overline z-\overline a|}=1.
+    \Lambda(z)=\widetilde C\frac{z-a}{1-\bar a z}.
 \]
-Это дробно-линейное отображение сохраняет единичную окружность.
-Оно переводит каждую из двух компонент её дополнения в одну из
-двух компонент. Поскольку $f(a)=0$, внутренний круг переходит
-во внутренний круг.
+\[
+    |\Lambda(1)|=1
+    \ \Rightarrow\
+    \left|\widetilde C\frac{1-a}{1-\bar a}\right|=1
+    \ \Rightarrow\ |\widetilde C|=1.
+\]
+Значит, $\widetilde C=e^{i\theta}$, $\theta\in\mathbb R$.
+% На с. 14 в последней формуле написано C вместо C̃.
+При $a=0$ имеем $a^*=\infty$, $\Lambda(z)=Cz$ и $|C|=1$.
+% Частный случай a=0 сохранён из прежней редакции; в рукописи не выделен.
+
+Пусть теперь
+\[
+    f(z)=e^{i\varphi}\frac{z-b}{1-\bar b z},
+    \qquad \varphi\in\mathbb R,\quad b\in B_1.
+\]
+Пусть $|z|=1$. Тогда $z\bar z=1$ и
+\begin{align*}
+    |f(z)|
+    &=\left|e^{i\varphi}\frac{z-b}{z\bar z-\bar b z}\right|\\
+    &=|e^{i\varphi}|
+        \left|\frac{z-b}{\bar z-\bar b}\right|\frac1{|z|}
+    =1.
+\end{align*}
+Следовательно, $f$ переводит единичную окружность $|z|=1$ на себя.
+При этом $f(b)=0\Rightarrow f(B_1)=B_1$.
 \end{proof}
 
-\subsection{Автоморфизмы верхней полуплоскости}
+\subsection{Отображения верхней полуплоскости на себя}
 \begin{proposition}
-Все дробно-линейные отображения $\Pi_+=\{z:\operatorname{Im}z>0\}$
-на себя имеют представление
+Все дробно-линейные отображения, переводящие верхнюю полуплоскость
+$\Pi_+=\{\operatorname{Im}z>0\}$ на $\Pi_+$,
+--- это отображения вида
 \[
-    \Lambda(z)=\frac{az+b}{cz+d},\qquad
-    a,b,c,d\in\mathbb R,\qquad ad-bc>0.
+    \Lambda(z)=\frac{az+b}{cz+d},
+    \qquad a,b,c,d\in\mathbb R,\quad ad-bc>0,
 \]
+и только они.
 \end{proposition}
 \begin{proof}
-Пусть $\Lambda(\Pi_+)=\Pi_+$. Граница $\overline{\mathbb R}$
-переходит в себя. Положим
-$\alpha=\Lambda^{-1}(0)$, $\beta=\Lambda^{-1}(1)$,
-$\gamma=\Lambda^{-1}(\infty)$. Эти точки принадлежат
-$\overline{\mathbb R}$, поэтому по свойству трёх точек
+Пусть $\Lambda\colon\Pi_+\overset{\text{на}}{\longrightarrow}\Pi_+$.
+Положим
+\[
+    \alpha=\Lambda^{-1}(0),\qquad
+    \beta=\Lambda^{-1}(1),\qquad
+    \gamma=\Lambda^{-1}(\infty).
+\]
+Тогда
 \[
     \Lambda(z)=\frac{\beta-\gamma}{\beta-\alpha}
-    \frac{z-\alpha}{z-\gamma},
+        \frac{z-\alpha}{z-\gamma}.
 \]
-с предельными интерпретациями при бесконечном аргументе.
-Отсюда получаем представление с вещественными коэффициентами.
-Для него
+Следовательно, коэффициенты $\Lambda(z)$ вещественны:
+\[
+    \Lambda(z)=\frac{az+b}{cz+d}.
+\]
+% При бесконечном α, β или γ используется сокращение, описанное выше.
 \[
     \Lambda(i)=\frac{b+ai}{d+ci}
     =\frac{bd+ac}{d^2+c^2}+i\frac{ad-bc}{d^2+c^2}.
 \]
-Так как $\Lambda(i)\in\Pi_+$, определитель положителен.
+% На с. 14 вещественная часть не выписана.
+Если $\Lambda\colon\Pi_+\overset{\text{на}}{\longrightarrow}\Pi_+$,
+то $ad-bc>0$.
 
-Обратно, при вещественных коэффициентах граница
-$\overline{\mathbb R}$ сохраняется, а верхняя полуплоскость переходит
-либо в верхнюю, либо в нижнюю. Положительность
-$\operatorname{Im}\Lambda(i)=(ad-bc)/(d^2+c^2)$ выбирает первую.
+Пусть
+\[
+    \widetilde\Lambda(z)
+    =\frac{\tilde a z+\tilde b}{\tilde c z+\tilde d},
+    \qquad\tilde a,\tilde b,\tilde c,\tilde d\in\mathbb R,\qquad
+    \tilde a\tilde d-\tilde b\tilde c>0.
+\]
+Тогда $\widetilde\Lambda(\overline{\mathbb R})=\overline{\mathbb R}$,
+следовательно,
+\[
+    \widetilde\Lambda(\Pi_+)=\Pi_+
+    \quad\text{или}\quad
+    \widetilde\Lambda(\Pi_+)=\Pi_-,
+    \qquad\Pi_-=\{\operatorname{Im}z<0\}.
+\]
+Но
+\[
+    \operatorname{Im}\widetilde\Lambda(i)
+    =\frac{\tilde a\tilde d-\tilde b\tilde c}
+        {\tilde d^2+\tilde c^2}>0
+    \ \Rightarrow\ \widetilde\Lambda(\Pi_+)=\Pi_+.
+\]
 \end{proof}

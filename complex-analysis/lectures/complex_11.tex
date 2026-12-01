@@ -1,3 +1,4 @@
+% Рукопись, с. 34–37.
 % !TeX root = ../main.tex
 \section{Лекция 11. Вычеты и вычисление интегралов}
 
@@ -13,6 +14,7 @@ $0<|z-a|<\varepsilon$.
     \qquad0<\rho<\varepsilon.
 \]
 \end{definition}
+% На с. 34 в определении вычета пропущен множитель 1/(2πi).
 \begin{proposition}
 Если $f(z)=\sum_{n\in\mathbb Z}c_n(z-a)^n$ в проколотой
 окрестности $a$, то $\operatorname{res}_a f=c_{-1}$.
@@ -26,7 +28,6 @@ $0<|z-a|<\varepsilon$.
 \end{proof}
 
 \subsection{Теорема Коши о вычетах}
-\input{images/complex/residue_holes}
 
 \begin{theorem}
 Пусть $D$ --- ограниченная область с простой кусочно-гладкой
@@ -44,15 +45,19 @@ $G\setminus\{a_1,\ldots,a_N\}$, где $a_j\in D$ --- различные точ�
 В области $\widetilde D=D\setminus\bigcup_{j=1}^N\overline{U_j}$
 функция голоморфна вплоть до границы. По интегральной теореме Коши
 \[
+\begin{aligned}
     0=\int_{\partial^+\widetilde D}f\,dz
-    =\int_{\partial^+D}f\,dz
-    -\sum_{j=1}^N\int_{\partial^+U_j}f\,dz.
+    &=\int_{\partial^+D}f\,dz
+        -\sum_{j=1}^N\int_{\partial^+U_j}f\,dz,\\
+    \int_{\partial^+D}f(z)\,dz
+    &=\sum_{j=1}^N\int_{\partial^+U_j}f(z)\,dz
+    =2\pi i\sum_{j=1}^N\operatorname{res}_{a_j}f.
+\end{aligned}
 \]
 Каждый внутренний интеграл равен $2\pi i\operatorname{res}_{a_j}f$.
 \end{proof}
 
 \subsection{Вычет в бесконечности}
-\input{images/complex/exterior_residue}
 
 \begin{definition}
 Если $f$ голоморфна при $|z|>R$, то
@@ -62,11 +67,20 @@ $G\setminus\{a_1,\ldots,a_N\}$, где $a_j\in D$ --- различные точ�
     \qquad\rho>R.
 \]
 \end{definition}
+\begin{proposition}
 Если $f(z)=\sum_{n\in\mathbb Z}c_nz^n$ в этой области, то
 \[
     \operatorname{res}_\infty f=-c_{-1}.
+% На с. 35 в формулировке утверждения пропущен минус перед c_{-1}.
 \]
-Это непосредственно следует из формулы для коэффициента $c_{-1}$.
+\end{proposition}
+\begin{proof}
+Из формулы для коэффициентов ряда Лорана
+\[
+    c_n=\frac1{2\pi i}\int_{|z|=\rho}^{+}\frac{f(z)}{z^{n+1}}\,dz
+\]
+при $n=-1$ получаем утверждение.
+\end{proof}
 
 \begin{theorem}[Полная сумма вычетов]
 Если $f$ голоморфна в $\mathbb C\setminus\{a_1,\ldots,a_N\}$,
@@ -85,13 +99,14 @@ $G\setminus\{a_1,\ldots,a_N\}$, где $a_j\in D$ --- различные точ�
     =-2\pi i\operatorname{res}_\infty f.
 \]
 \end{proof}
+\begin{remark}
 В конечной точке голоморфности или устранимой особенности вычет
 равен нулю. Для устранимой особенности в бесконечности это
 необязательно: у $f(z)=1/z$ предел при $z\to\infty$ равен нулю,
 но $\operatorname{res}_\infty f=-1$.
+\end{remark}
 
 \subsection{Лемма Жордана}
-\input{images/complex/sum_residue_circle}
 
 \begin{lemma}[Жордана]
 Пусть $f$ непрерывна на множестве
@@ -100,7 +115,7 @@ $\{z:\operatorname{Im}z\ge0,\ |z|>R_0\}$ и
     M(R)=\max_{\substack{|z|=R\\\operatorname{Im}z\ge0}}|f(z)|
         \longrightarrow0\quad(R\to\infty).
 \]
-Тогда при каждом $t>0$
+Тогда $\forall t>0$
 \[
     \lim_{R\to\infty}\int_{\gamma_R}f(z)e^{itz}\,dz=0,
 \]
@@ -113,6 +128,7 @@ $\{z:\operatorname{Im}z\ge0,\ |z|>R_0\}$ и
     \int_{\gamma_R}f(z)e^{itz}\,dz
     =\int_0^\pi f(Re^{i\theta})e^{itRe^{i\theta}}
         iRe^{i\theta}\,d\theta.
+% На с. 36 при параметризации пропущен множитель i.
 \]
 Для непрерывной комплексной функции $g$ на вещественном отрезке
 \[
@@ -122,7 +138,8 @@ $\{z:\operatorname{Im}z\ge0,\ |z|>R_0\}$ и
 Это следует из неравенства треугольника для интегральных сумм
 \[
     \left|\sum_{j=1}^Ng(\xi_j)(s_j-s_{j-1})\right|
-    \le\sum_{j=1}^N|g(\xi_j)|(s_j-s_{j-1})
+    \leqslant\sum_{j=1}^N|g(\xi_j)(s_j-s_{j-1})|
+    =\sum_{j=1}^N|g(\xi_j)|(s_j-s_{j-1})
 \]
 после предельного перехода.
 Так как
@@ -133,6 +150,12 @@ $\{z:\operatorname{Im}z\ge0,\ |z|>R_0\}$ и
 \]
 получаем
 \begin{align*}
+    |f(Re^{i\theta})e^{itRe^{i\theta}}iRe^{i\theta}|
+    &=|f(Re^{i\theta})|e^{-tR\sin\theta}R\\
+    &\leqslant M(R)e^{-tR\sin\theta}R.
+\end{align*}
+Поэтому
+\begin{align*}
     \left|\int_{\gamma_R}f(z)e^{itz}\,dz\right|
     &\le RM(R)\int_0^\pi e^{-tR\sin\theta}\,d\theta\\
     &=2RM(R)\int_0^{\pi/2}e^{-tR\sin\theta}\,d\theta.
@@ -142,24 +165,17 @@ $\sin\theta\ge2\theta/\pi$. Поэтому
 \begin{align*}
     \left|\int_{\gamma_R}f(z)e^{itz}\,dz\right|
     &\le2RM(R)\int_0^{\pi/2}e^{-2tR\theta/\pi}\,d\theta\\
-    &=\frac{\pi M(R)}t(1-e^{-tR})
-    \le\frac\pi tM(R)\longrightarrow0.
+    &=-\left.\frac{2RM(R)\pi}{2tR}
+        e^{-2tR\theta/\pi}\right|_0^{\pi/2}\\
+    &=-\frac{\pi M(R)}t(e^{-tR}-1)
+    =\frac{\pi M(R)}t(1-e^{-tR})\\
+    &\leqslant\frac\pi tM(R)\longrightarrow0.
+% На с. 36 в последнем множителе ошибочно написано e^{-tR} вместо e^{-tRθ/π};
+% оценка и её интегрирование приведены в согласованном виде выше.
 \end{align*}
 \end{proof}
-\begin{center}
-\begin{tikzpicture}[>=Stealth,xscale=1.6,yscale=1.2]
-    \draw[->] (0,0)--(2,0) node[right] {$\theta$};
-    \draw[->] (0,0)--(0,1.3) node[above] {$y$};
-    \draw[domain=0:1.8,smooth] plot (\x,{sin(\x r)});
-    \draw (0,0)--(1.5708,1);
-    \draw[dashed] (1.5708,0) node[below] {$\pi/2$}--(1.5708,1)
-        --(0,1) node[left] {$1$};
-    \node[above] at (1.2,1) {$y=\sin\theta$};
-\end{tikzpicture}
-\end{center}
 
 \subsection{Пример вычисления несобственного интеграла}
-\input{images/complex/jordan_contour}
 
 Вычислим при $t>0$, $a>0$
 \[
@@ -174,14 +190,19 @@ $x/(x^2+a^2)$ убывает к нулю при $x>a$, а
 По чётности подынтегральной функции интеграл на всей прямой
 сходится как сумма двух односторонних несобственных интегралов.
 Пусть $D_R=\{z:|z|<R,\ \operatorname{Im}z>0\}$, $R>a$.
-Для $F(z)=ze^{itz}/(z^2+a^2)$ теорема о вычетах даёт
+Положим $F(z)=ze^{itz}/(z^2+a^2)$. Сначала
+\[
+    I=\lim_{R\to\infty}\int_{-R}^{R}\frac{x\sin(tx)}{x^2+a^2}\,dx
+    =\lim_{R\to\infty}\operatorname{Im}
+        \int_{-R}^{R}\frac{xe^{itx}}{x^2+a^2}\,dx.
+\]
+Теорема о вычетах даёт
 \[
     \int_{-R}^{R}\frac{xe^{itx}}{x^2+a^2}\,dx
     +\int_{\gamma_R}\frac{ze^{itz}}{z^2+a^2}\,dz
     =2\pi i\operatorname{res}_{ia}F.
 \]
 Второй интеграл стремится к нулю по лемме Жордана:
-\input{images/complex/example_contour}
 
 \[
     \max_{|z|=R}\left|\frac z{z^2+a^2}\right|
@@ -191,22 +212,30 @@ $x/(x^2+a^2)$ убывает к нулю при $x>a$, а
 \[
     F(z)=\frac{ze^{itz}}{z+ia}\frac1{z-ia}.
 \]
-Разложение голоморфного множителя в ряд Тейлора показывает, что
-вычет равен его значению в $ia$:
+Разложим голоморфный множитель в ряд Тейлора:
 \[
-    \operatorname{res}_{ia}F
-    =\left.\frac{ze^{itz}}{z+ia}\right|_{z=ia}
-    =\frac{ia\,e^{-at}}{2ia}=\frac{e^{-at}}2.
+    \frac{ze^{itz}}{z+ia}=c_0+c_1(z-ia)+\dots,
+    \qquad
+    F(z)=\frac{c_0}{z-ia}+c_1+\dots.
+\]
+Вычет равен его значению в $ia$:
+\[
+\begin{aligned}
+    \operatorname{res}_{ia}F=c_0
+    &=\left.\frac{ze^{itz}}{z+ia}\right|_{z=ia}
+    =\frac{ia\,e^{it(ia)}}{ia+ia}\\
+    &=\frac{ia\,e^{-at}}{2ia}=\frac{e^{-at}}2.
+\end{aligned}
 \]
 Следовательно,
 \[
     \lim_{R\to\infty}\int_{-R}^{R}\frac{xe^{itx}}{x^2+a^2}\,dx
-    =\pi i e^{-at}.
+    =2\pi i\frac{e^{-at}}2=\pi i e^{-at}.
 \]
 Выделяя мнимую часть и пользуясь уже доказанной обычной сходимостью
 исходного несобственного интеграла, получаем
 \[
     \boxed{\displaystyle
     \int_{-\infty}^{\infty}\frac{x\sin(tx)}{x^2+a^2}\,dx
-        =\pi e^{-at}.}
+        =\operatorname{Im}(\pi i e^{-at})=\pi e^{-at}.}
 \]
