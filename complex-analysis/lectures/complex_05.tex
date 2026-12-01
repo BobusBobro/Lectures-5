@@ -57,6 +57,9 @@ $\tau\colon[\alpha,\beta]\to[\alpha_1,\beta_1]$ такая, что
 \end{align*}
 % На с. 15 показатель γ_4 прочитан как i sin(t) 2π.
 % Неоднозначность расположения множителя 2π отмечена в журнале замечаний.
+\begin{center}
+\includegraphics[width=0.75\linewidth]{complex/gamma4_original.png}
+\end{center}
 Какие из этих путей эквивалентны друг другу?
 
 \begin{definition}
@@ -117,6 +120,7 @@ $\forall k=\overline{1,N}$
 Класс эквивалентности кусочно-гладких путей --- кусочно-гладкая кривая.
 \end{definition}
 
+\input{images/complex/piecewise_curve}
 \subsection{Интеграл по пути}
 \begin{definition}
 Пусть $\gamma\colon[\alpha,\beta]\to\mathbb C$
@@ -148,6 +152,7 @@ $\tau_j\in[t_{j-1},t_j]$, $j=\overline{1,N}$. Тогда
         \bigl(\gamma(t_j)-\gamma(t_{j-1})\bigr).
 \]
 \end{remark}
+\input{images/complex/integral_sums}
 Идея. Пусть $\gamma$ гладкий, $\gamma(t)=x(t)+iy(t)$.
 \begin{align*}
     \gamma(t_j)-\gamma(t_{j-1})
@@ -163,6 +168,7 @@ $\tau_j\in[t_{j-1},t_j]$, $j=\overline{1,N}$. Тогда
 \]
 % В рукописи приведена идея сравнения сумм без полной оценки погрешности.
 
+\input{images/complex/coordinate_polygon}
 \begin{remark}[Вещественная и мнимая части интеграла]
 Пусть $\gamma\colon[\alpha,\beta]\to\mathbb C$
 --- кусочно-гладкий путь,
@@ -196,6 +202,8 @@ $f(z)=u(x,y)+iv(x,y)$. Тогда
 \end{proof}
 
 \subsection{Свойства интеграла по пути}
+\input{images/complex/concatenation}
+
 \begin{enumerate}
     \item \textbf{Линейность по функции.}
     \[

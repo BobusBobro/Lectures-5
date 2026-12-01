@@ -11,6 +11,9 @@
     % Название в рукописи сокращено до «Методы теории».
 \end{enumerate}
 
+\begin{center}
+\includegraphics[width=0.48\linewidth]{complex/bibliography_names.png}
+\end{center}
 \subsection{Арифметика поля комплексных чисел}
 Рассмотрим пары $(a,b)$, $a,b\in\mathbb R$.
 \begin{align*}
@@ -71,6 +74,20 @@
 \]
 Аргумент числа $z$ (если $z\ne0$) --- это угол $\varphi$
 от положительного направления вещественной оси.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+    \draw[->] (-.6,0)--(4,0) node[right] {$\operatorname{Re}z$};
+    \draw[->] (0,-2.4)--(0,2.5) node[above] {$\operatorname{Im}z$};
+    \draw[->,thick] (0,0)--(3,1.8) node[above right] {$z$};
+    \draw[->,thick] (0,0)--(3,-1.8) node[below right] {$\overline z$};
+    \draw[dashed] (0,1.8) node[left] {$b$}--(3,1.8)--(3,-1.8)
+        --(0,-1.8) node[left] {$-b$};
+    \node[below right] at (3,0) {$a$};
+    \node[below left] at (0,0) {$0$};
+    \draw (0.8,0) arc (0:31:0.8) node[right] {$\varphi$};
+    \node[above,rotate=31] at (1.7,1.02) {$|z|$};
+\end{tikzpicture}
+\end{center}
 \[
     \operatorname{Arg}z=\{\varphi+2\pi k,\ k\in\mathbb Z\},
     \qquad \arg z\in(-\pi,\pi].
@@ -179,6 +196,21 @@ $\gamma\colon[\alpha,\beta]\to\mathbb C$ такой, что
 Область --- это открытое и линейно связное множество.
 \end{definition}
 
+\begin{center}
+\begin{tikzpicture}[scale=.65]
+    \fill[blue!10] (0,-1.4) rectangle (2,1.4);
+    \draw[dashed] (0,-1.5)--(0,1.5);
+    \draw[->] (-.8,0)--(2.4,0); \draw[->] (0,-1.7)--(0,1.8);
+    \node at (1,-2) {Область};
+    \begin{scope}[xshift=6cm]
+        \fill[blue!10] (-1.8,-1)--(0,0)--(-1.8,1)--cycle;
+        \fill[blue!10] (1.8,-1)--(0,0)--(1.8,1)--cycle;
+        \draw[dashed] (-1.8,-1)--(0,0)--(-1.8,1)--cycle;
+        \draw[dashed] (1.8,-1)--(0,0)--(1.8,1)--cycle;
+        \node at (0,-2) {Не область};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
 \subsection{Вещественная и комплексная дифференцируемость}
 Пусть $f\colon U_\varepsilon(z_0)\to\mathbb C$,
 \[
