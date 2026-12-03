@@ -1,0 +1,19 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \begin{scope}[xshift=-3cm]
+        \draw (0,0) circle (1.5);
+        \draw[thick] (-.8,-.65)--(.9,-.65)--(0,1)--cycle;
+        \node at (0,-.2) {$T$};
+        \node at (.9,.7) {$G$};
+        \node at (0,-1.9) {$\overline T\subset G$};
+    \end{scope}
+    \begin{scope}[xshift=3cm]
+        \draw (0,0) circle (1.5);
+        \draw[fill=gray!15] (0,0) circle (.3);
+        \draw[thick] (-1,-.65)--(1,-.65)--(0,1.15)--cycle;
+        \node at (.95,.65) {$G$};
+        \node[align=center] at (0,-1.9)
+            {$\partial T\subset G$, но $\overline T\not\subset G$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,12 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \draw (0,0) circle (1.7);
+    \fill (-.5,-.3) circle (1.5pt) node[below left] {$a$};
+    \fill (.65,.6) circle (1.5pt) node[above left] {$z$};
+    \fill (1.15,.35) circle (1.5pt) node[right] {$z+h$};
+    \draw[->] (-.5,-.3)--(.65,.6);
+    \draw[->] (.65,.6)--(1.15,.35);
+    \draw[->] (1.15,.35)--(-.5,-.3);
+    \node at (-1.2,1) {$U$};
+\end{tikzpicture}
+\end{center}

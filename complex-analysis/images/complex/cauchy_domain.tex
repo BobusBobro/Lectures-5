@@ -1,0 +1,20 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \draw[dashed] plot[smooth cycle,tension=.8] coordinates
+        {(-3,-.6) (-2.5,1.7) (-.8,2) (1.4,1.8)
+         (3,1) (2.8,-1.4) (.8,-2) (-1.5,-1.8)};
+    \node at (2.6,1.5) {$G$};
+    \draw[thick] (0,0) ellipse (2.1 and 1.4);
+    \draw[->,thick] (2.1,0) arc (0:45:2.1 and 1.4);
+    \node[right] at (1.6,.95) {$\gamma_0^+$};
+    \draw (-.8,.3) circle (.45);
+    \draw[->] (-.35,.3) arc (0:-110:.45);
+    \draw (.7,-.4) circle (.4);
+    \draw[->] (1.1,-.4) arc (0:-110:.4);
+    \draw[dashed] (-.8,.3) circle (.2);
+    \draw[dashed] (.7,-.4) circle (.17);
+    \node[left] at (-1.25,.3) {$\gamma_1^-$};
+    \node[right] at (1.1,-.4) {$\gamma_2^-$};
+    \node at (.5,.7) {$D$};
+\end{tikzpicture}
+\end{center}

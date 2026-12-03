@@ -1,6 +1,66 @@
 % !TeX root = ../main.tex
 % Рукопись, с. 18–21.
+% Дополнено по фотографиям 5228914867052425289.jpg–5228914867052425293.jpg.
 \section{Лекция 6. Интегральная теорема Коши}
+\noindent 10.10.26.
+
+\subsection{Жордановы пути и области с простой границей}
+\begin{definition}
+Путь $\gamma\colon[\alpha,\beta)\to\mathbb C$ называется
+\emph{жордановым}, если
+\[
+    \gamma(t_1)\ne\gamma(t_2)\qquad\text{при }t_1\ne t_2.
+\]
+Путь $\gamma\colon[\alpha,\beta]\to\mathbb C$ называется
+\emph{замкнутым жордановым}, если
+\[
+    \gamma(\beta)=\gamma(\alpha),\qquad
+    \gamma(t_1)\ne\gamma(t_2)
+    \quad\text{при }\alpha\leqslant t_1<t_2<\beta.
+\]
+\end{definition}
+
+\begin{theorem}[Жордана]
+Если $\gamma$ --- замкнутый жорданов путь, то
+\[
+    \mathbb C\setminus[\gamma]=D_1\sqcup D_2,
+\]
+где $D_1,D_2$ --- области, $D_1$ ограничена и
+\[
+    \partial D_1=\partial D_2=[\gamma].
+\]
+\end{theorem}
+Обозначение: $D_1=\operatorname{Int}\gamma$.
+\input{images/complex/jordan_domains}
+
+\begin{definition}
+Область $D$ называется \emph{областью с простой границей},
+если $D$ ограничена и её граница $\partial D$ --- объединение образов
+конечного числа попарно не пересекающихся замкнутых
+кусочно-гладких жордановых путей (кривых):
+\[
+    \partial D=\bigsqcup_{j=0}^k[\gamma_j].
+\]
+\end{definition}
+Внешняя кривая $\gamma_0$ ограничивает область,
+из которой вырезаны меньшие жордановы области.
+\input{images/complex/simple_boundary}
+
+\begin{example}[Области, не являющиеся областями с простой границей]
+Круг с выколотым кругом, касающимся внешней границы,
+и круг с выколотым радиусом.
+\input{images/complex/nonsimple_boundary}
+\end{example}
+
+\subsection{Положительная ориентация границы}
+При положительном обходе границы область должна оставаться слева.
+Положительно ориентированную границу обозначаем
+\[
+    \partial^+D=\gamma_0^+\sqcup\gamma_1^-
+        \sqcup\dots\sqcup\gamma_k^-.
+\]
+Обозначения ориентации: внешняя граница $\gamma_0^+$ обходится
+против часовой стрелки, внутренние $\gamma_j^-$ --- по часовой стрелке.
 
 \subsection{Интегральная теорема Коши с простой границей}
 \begin{theorem}
@@ -9,32 +69,38 @@ $\overline D\subset G$, а также $f\colon G\to\mathbb C$
 голоморфна в $G$. Тогда
 \[
     \int_{\partial^+D}f(z)\,dz
-    =\int_{\gamma^+}f(z)\,dz
+    =\int_{\gamma_0^+}f(z)\,dz
         +\sum_{j=1}^k\int_{\gamma_j^-}f(z)\,dz=0.
 \]
 \end{theorem}
-% Как в прежней редакции, здесь и далее предполагается ограниченность D
-% и конечное число кусочно-гладких компонент границы.
-% В рукописи эти условия отдельно не выписаны.
-Обозначения ориентации: внешняя граница $\gamma^+$ обходится
-против часовой стрелки, внутренние $\gamma_j^-$ --- по часовой стрелке.
-% Описание ориентации перенесено с удалённого рисунка.
+% Ограниченность D и конечное число кусочно-гладких компонент теперь
+% выписаны в определении выше, как на дополнительной фотографии 5289.
+\input{images/complex/cauchy_domain}
 
 Схема доказательства при дополнительном условии
 $f\in C^1(G)$ ($\Leftrightarrow f'\in C(G)$).
-Пусть $f(z)=u(x,y)+iv(x,y)$. По формуле Грина
+\begin{enumerate}
+\item Пусть $f(z)=u(x,y)+iv(x,y)$. Тогда
 \begin{align*}
     \int_{\partial^+D}f(z)\,dz
     &=\int_{\partial^+D}\bigl(u(x,y)\,dx-v(x,y)\,dy\bigr)\\
-    &\qquad+i\int_{\partial^+D}\bigl(u(x,y)\,dy+v(x,y)\,dx\bigr)\\
-    &=\iint_D\bigl(-u'_y(x,y)-v'_x(x,y)\bigr)\,dx\,dy\\
-    &\qquad+i\iint_D\bigl(u'_x(x,y)-v'_y(x,y)\bigr)\,dx\,dy=0.
+    &\qquad+i\int_{\partial^+D}\bigl(u(x,y)\,dy+v(x,y)\,dx\bigr).
 \end{align*}
+\item Воспользуемся формулой Грина:
+\begin{align*}
+    \int_{\partial^+D}f(z)\,dz
+    &=\iint_D\underbrace{\bigl(-u'_y(x,y)-v'_x(x,y)\bigr)}_{0}
+        \,dx\,dy\\
+    &\qquad+i\iint_D
+        \underbrace{\bigl(u'_x(x,y)-v'_y(x,y)\bigr)}_{0}\,dx\,dy=0.
+\end{align*}
+\end{enumerate}
 Оба выражения под двойными интегралами равны нулю
 в силу условий Коши--Римана.
+Формула Грина справедлива и для многосвязной области
+с указанной ориентацией границы.
 
 \subsection{Лемма Гурса}
-\input{images/complex/orientation_and_triangles}
 
 \begin{lemma}[Гурса]
 Пусть $G$ --- область в $\mathbb C$, $f$ голоморфна в $G$,
@@ -43,8 +109,11 @@ $T$ --- треугольник такой, что $\overline T\subset G$.
 \[
     \int_{\partial^+T}f(z)\,dz=0.
 \]
-% В формулировке на с. 19 после интеграла отсутствует =0.
+% На дополнительной фотографии 5291 равенство интеграла нулю указано явно.
 \end{lemma}
+Важно, что область $G$ должна содержать треугольник целиком,
+а не только его границу.
+\input{images/complex/goursat_domains}
 \begin{proof}
 Доказательство от противного. Пусть
 \[
@@ -53,6 +122,7 @@ $T$ --- треугольник такой, что $\overline T\subset G$.
 Разделим $\overline T$ на четыре треугольника
 $\overline T_{01},\overline T_{02},\overline T_{03},\overline T_{04}$
 средними линиями. Тогда
+\input{images/complex/orientation_and_triangles}
 \[
     \int_{\partial^+T}f(z)\,dz
     =\sum_{j=1}^4\int_{\partial^+T_{0j}}f(z)\,dz.
@@ -77,12 +147,17 @@ $\overline T_{11},\overline T_{12},\overline T_{13},\overline T_{14}$
 Разделим $T_2$ на четыре части средними линиями и так далее.
 
 Получим последовательность замкнутых вложенных треугольников
-$\overline T_1\supset\overline T_2\supset\dots$ и
+$\overline T_0\supset\overline T_1\supset\overline T_2\supset\dots$,
+где $T_0=T$, и
 \[
     \left|\int_{\partial^+T_n}f(z)\,dz\right|
     \geqslant\frac M{4^n}>0\qquad\forall n\in\mathbb N.
 \]
 Эта последовательность треугольников имеет единственную общую точку $z_0$.
+% Восстановленный шаг: при каждом делении диаметры уменьшаются вдвое;
+% существование общей точки следует из вложенности компактных треугольников.
+Действительно, $\operatorname{diam}\overline T_n
+=2^{-n}\operatorname{diam}\overline T\to0$.
 
 Функция $f$ $\mathbb C$-дифференцируема в $z_0$, следовательно,
 \[
@@ -109,6 +184,13 @@ $\overline T_1\supset\overline T_2\supset\dots$ и
 для всякой замкнутой кусочно-гладкой $\Gamma$,
 так как $z^m$ имеет первообразную $z^{m+1}/(m+1)$ в $\mathbb C$
 ($m=0,1,\dots$).
+Поскольку $z,z_0\in\overline T_n$, имеем
+\[
+    |z-z_0|\leqslant\operatorname{diam}\overline T_n
+        \leqslant L(\partial T_n),
+\]
+где $L(\partial T_n)$ --- периметр треугольника.
+\input{images/complex/goursat_point}
 \begin{align*}
     \left|\int_{\partial^+T_n}f(z)\,dz\right|
     &=\left|\int_{\partial^+T_n}\alpha(z)\,dz\right|\\
@@ -140,34 +222,36 @@ $\overline T_1\supset\overline T_2\supset\dots$ и
 $f\in C(U)$ и удовлетворяет условию треугольника в $U$.
 Тогда $f$ имеет в $U$ первообразную вида
 \[
-    F(z)=\int_{[a,z]}f(s)\,ds.
+    F(z)=\int_{[a,z]}f(p)\,dp.
 \]
 \end{proposition}
+\input{images/complex/primitive_triangle}
 \begin{proof}
-Пусть $z\in U$, $h\in\mathbb C$, $z+h\in U$.
+Пусть $z\in U$ фиксировано. Пусть $h\in\mathbb C$ таково,
+что $z+h\in U$; в разностном отношении считаем $h\ne0$.
 Тогда
 \[
-    F(z+h)-F(z)=\int_{[z,z+h]}f(s)\,ds
+    F(z+h)-F(z)=\int_{[z,z+h]}f(p)\,dp
 \]
 в силу условия треугольника:
 \[
-    \int_{[a,z]}f(s)\,ds+\int_{[z,z+h]}f(s)\,ds
-        +\int_{[z+h,a]}f(s)\,ds=0.
+    \int_{[a,z]}f(p)\,dp+\int_{[z,z+h]}f(p)\,dp
+        +\int_{[z+h,a]}f(p)\,dp=0.
 \]
-% На с. 20 в первой разности написано F(h), исправлено на F(z).
+% Дополнительная фотография 5293 подтверждает F(z+h)-F(z), а не F(z+h)-F(h).
 \begin{align*}
     \frac{F(z+h)-F(z)}h-f(z)
-    &=\frac1h\left(\int_{[z,z+h]}f(s)\,ds
-        -\int_{[z,z+h]}f(z)\,ds\right)\\
-    &=\frac1h\int_{[z,z+h]}(f(s)-f(z))\,ds.
+    &=\frac1h\left(\int_{[z,z+h]}f(p)\,dp
+        -\int_{[z,z+h]}f(z)\,dp\right)\\
+    &=\frac1h\int_{[z,z+h]}(f(p)-f(z))\,dp.
 \end{align*}
 Следовательно,
 \begin{align*}
     \left|\frac{F(z+h)-F(z)}h-f(z)\right|
-    &=\frac1{|h|}\left|\int_{[z,z+h]}(f(s)-f(z))\,ds\right|\\
+    &=\frac1{|h|}\left|\int_{[z,z+h]}(f(p)-f(z))\,dp\right|\\
     &\leqslant\frac1{|h|}
-        \max_{s\in[z,z+h]}|f(s)-f(z)|\,|h|\\
-    &=\max_{s\in[z,z+h]}|f(s)-f(z)|\to0\qquad(h\to0),
+        \max_{p\in[z,z+h]}|f(p)-f(z)|\,|h|\\
+    &=\max_{p\in[z,z+h]}|f(p)-f(z)|\to0\qquad(h\to0),
 \end{align*}
 так как $f\in C(U)$.
 % В вырожденном треугольнике равенство следует из аддитивности по отрезкам.
@@ -184,10 +268,16 @@ $f$ голоморфна в $G$. Тогда
     \int_{\partial^+(U_1\setminus\overline U_2)}f(z)\,dz=0.
 \]
 \end{proposition}
+\input{images/complex/ring_local_chord}
 Схема доказательства:
 \begin{enumerate}
     \item Рассматриваем область и её граничные окружности.
-    \item Заменяем дуги отрезками внутри малых кругов.
+    \item Вписываем многоугольники с достаточно большим числом сторон.
+    Интеграл по каждой дуге можно заменить интегралом по соответствующей
+    стороне многоугольника: в малом круге, содержащем дугу и сторону,
+    у функции $f$ есть первообразная.
+    % Обоснование замены следует из предыдущего утверждения и леммы Гурса;
+    % в новой фотографии 5293 записана сама замена дуг сторонами многоугольника.
     \item Получаем многоугольное кольцо.
     \item Разбиваем его на треугольники.
 \end{enumerate}

@@ -1,0 +1,17 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \begin{scope}[xshift=-3cm]
+        \draw (0,0) circle (1.4);
+        \draw (.7,0) circle (.7);
+        \fill (1.4,0) circle (1.5pt);
+        \node[align=center] at (0,-1.9)
+            {Выколотый круг,\\касающийся внешней границы};
+    \end{scope}
+    \begin{scope}[xshift=3cm]
+        \draw (0,0) circle (1.4);
+        \draw[very thick] (0,0)--(1.4,0);
+        \node[align=center] at (0,-1.9)
+            {Круг с выколотым\\радиусом};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
