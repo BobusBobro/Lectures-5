@@ -1,4 +1,4 @@
-% Рукопись, с. 29–32, до теоремы Лорана.
+% Рукопись, с. 29–34. Разложение в ряд Лорана относится к лекции 9.
 % !TeX root = ../main.tex
 \section{Лекция 9. Формулы Коши, нули и теорема единственности}
 
@@ -163,3 +163,136 @@ $\gamma(t)\in U_r(\gamma(t_0))$.
 области голоморфности, поэтому теорема единственности здесь
 не даёт $f\equiv0$.
 \end{example}
+
+\subsection{Разложение в ряд Лорана}
+\input{images/complex/laurent_circles}
+
+\begin{theorem}[О разложении в ряд Лорана]
+Пусть $0\leqslant r<R\leqslant\infty$,
+$U_{r,R}=\{z:r<|z-a|<R\}$ --- кольцо,
+$f\in\mathcal O(U_{r,R})$.
+Тогда $\forall z\in U_{r,R}$
+\[
+    f(z)=\sum_{n\in\mathbb Z}c_n(z-a)^n,
+    \qquad
+    c_n=\frac1{2\pi i}\int_{|s-a|=\rho}^{+}
+        \frac{f(s)}{(s-a)^{n+1}}\,ds,\quad n\in\mathbb Z,
+\]
+где $r<\rho<R$, а $c_n$ не зависит от $\rho$.
+Сумма в правой части понимается как
+\[
+    \sum_{n=0}^{\infty}c_n(z-a)^n+
+        \sum_{n=-\infty}^{-1}c_n(z-a)^n.
+\]
+\end{theorem}
+\begin{proof}
+Пусть $z\in U_{r,R}$.
+Выберем $\tilde r,\widetilde R$:
+$r<\tilde r<|z-a|<\widetilde R<R$.
+Обозначим $U_{\tilde r,\widetilde R}
+=\{\tilde r<|z-a|<\widetilde R\}$.
+По интегральной формуле Коши для $f$ в кольце
+\begin{align*}
+    f(z)
+    &=\frac1{2\pi i}\int_{\partial^+U_{\tilde r,\widetilde R}}
+        \frac{f(s)}{s-z}\,ds\\
+    &=\underbrace{\frac1{2\pi i}\int_{|s-a|=\widetilde R}^{+}
+        \frac{f(s)}{s-z}\,ds}_{I_1}
+      \underbrace{-\frac1{2\pi i}\int_{|s-a|=\tilde r}^{+}
+        \frac{f(s)}{s-z}\,ds}_{I_2}.
+\end{align*}
+Рассмотрим $I_1$. При $|s-a|=\widetilde R$
+\begin{align*}
+    \frac1{s-z}
+    &=\frac1{(s-a)-(z-a)}
+    =\frac1{s-a}\frac1{1-\frac{z-a}{s-a}}\\
+    &=\sum_{n=0}^{\infty}\frac{(z-a)^n}{(s-a)^{n+1}}.
+\end{align*}
+Значит,
+\[
+    \frac{f(s)}{s-z}
+    =\sum_{n=0}^{\infty}\frac{f(s)(z-a)^n}{(s-a)^{n+1}}.
+\]
+При этом
+\[
+    \left|\frac{f(s)(z-a)^n}{(s-a)^{n+1}}\right|
+    \leqslant\max_{|s-a|=\widetilde R}|f(s)|
+        \frac{|z-a|^n}{\widetilde R^{n+1}},
+\]
+а сумма чисел справа конечна
+(геометрическая прогрессия со знаменателем $|z-a|/\widetilde R$).
+По признаку Вейерштрасса ряд сходится равномерно
+и его можно интегрировать почленно:
+\begin{align*}
+    I_1
+    &=\frac1{2\pi i}\int_{|s-a|=\widetilde R}^{+}
+        \frac{f(s)}{s-z}\,ds\\
+    &=\sum_{n=0}^{\infty}\frac1{2\pi i}
+        \int_{|s-a|=\widetilde R}^{+}
+        \frac{f(s)(z-a)^n}{(s-a)^{n+1}}\,ds\\
+    &=\sum_{n=0}^{\infty}c_n(\widetilde R)(z-a)^n,
+\end{align*}
+где
+\[
+    c_n(\widetilde R)=\frac1{2\pi i}
+        \int_{|s-a|=\widetilde R}^{+}
+        \frac{f(s)}{(s-a)^{n+1}}\,ds.
+\]
+
+Рассмотрим $I_2$. При $|s-a|=\tilde r$
+\[
+    \frac1{s-z}
+    =-\frac1{z-a}\frac1{1-\frac{s-a}{z-a}}
+    =-\sum_{n=0}^{\infty}\frac{(s-a)^n}{(z-a)^{n+1}}.
+\]
+Следовательно,
+\[
+    \frac{f(s)}{s-z}
+    =-\sum_{n=0}^{\infty}\frac{f(s)(s-a)^n}{(z-a)^{n+1}}.
+\]
+При этом
+\[
+    \left|\frac{f(s)(s-a)^n}{(z-a)^{n+1}}\right|
+    \leqslant\max_{|s-a|=\tilde r}|f(s)|
+        \frac{\tilde r^n}{|z-a|^{n+1}}.
+\]
+Опять ряд из величин в правых частях сходится как геометрическая
+прогрессия со знаменателем $\tilde r/|z-a|$.
+Значит, ряд сходится равномерно на окружности $|s-a|=\tilde r$
+по признаку Вейерштрасса.
+
+Интегрируя почленно, получим
+\begin{align*}
+    I_2
+    &=-\frac1{2\pi i}\int_{|s-a|=\tilde r}^{+}\frac{f(s)}{s-z}\,ds\\
+    &=\sum_{n=0}^{\infty}\frac1{2\pi i}
+        \int_{|s-a|=\tilde r}^{+}
+        \frac{f(s)(s-a)^n}{(z-a)^{n+1}}\,ds\\
+    &\overset{m=-n-1}{=}
+        \sum_{m=-\infty}^{-1}\left(\frac1{2\pi i}
+        \int_{|s-a|=\tilde r}^{+}
+        \frac{f(s)}{(s-a)^{m+1}}\,ds\right)(z-a)^m\\
+    &=\sum_{m=-\infty}^{-1}c_m(\tilde r)(z-a)^m.
+\end{align*}
+% На с. 33 перед промежуточной суммой I_2 ошибочно оставлен минус;
+% он сокращается с минусом в разложении 1/(s-z).
+Следовательно,
+\[
+    f(z)=I_1+I_2
+    =\sum_{n=0}^{\infty}c_n(\widetilde R)(z-a)^n
+        +\sum_{m=-\infty}^{-1}c_m(\tilde r)(z-a)^m.
+\]
+Но интеграл
+\[
+    \int_{|s-a|=\rho}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds
+\]
+не зависит от выбора $\rho\in(r,R)$ в силу интегральной теоремы Коши.
+Если $r<\rho_1<\rho_2<R$, то
+\begin{align*}
+    \int_{|s-a|=\rho_2}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds
+    -\int_{|s-a|=\rho_1}^{+}\frac{f(s)}{(s-a)^{n+1}}\,ds
+    &=\int_{\partial^+\{\rho_1<|s-a|<\rho_2\}}
+        \frac{f(s)}{(s-a)^{n+1}}\,ds=0,
+\end{align*}
+так как $f(s)/(s-a)^{n+1}$ голоморфна в $\{r<|s-a|<R\}$.
+\end{proof}

@@ -7,7 +7,10 @@
 
 \begin{document}
 \maketitle
+\begingroup
+\small
 \tableofcontents
+\endgroup
 \clearpage
 
 \input{lectures/complex_01}
@@ -15,6 +18,8 @@
 \input{lectures/complex_03}
 \input{lectures/complex_04}
 \input{lectures/complex_05}
+% В оглавлении лекции 1–5 и 6–12 располагаются на отдельных страницах.
+\addtocontents{toc}{\protect\newpage}
 \input{lectures/complex_06}
 \input{lectures/complex_07}
 \input{lectures/complex_08}
