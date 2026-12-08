@@ -1,0 +1,15 @@
+% Схема со с. 7: сетка в кубе; выбранные центры принадлежат A.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.85]
+    \draw[step=.5,gray!70] (-2,-2) grid (2,2);
+    \draw[thick] (-2,-2) rectangle (2,2);
+    \draw[thick] (0,0) circle (1.7);
+    \draw[->] (-1.6,-1.6)--(1.6,1.6);
+    \node at (.3,.9) {$A$};
+    \fill (-1.2,.7) circle (1.7pt);
+    \fill (-.2,.2) circle (1.7pt);
+    \fill (.8,-.7) circle (1.7pt);
+    \draw[<->] (-2,-2.35)--(2,-2.35) node[midway,below] {$2r$};
+    \draw[<->] (1,2.25)--(1.5,2.25) node[midway,above] {$\delta$};
+\end{tikzpicture}
+\end{center}

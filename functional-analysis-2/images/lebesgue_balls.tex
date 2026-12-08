@@ -1,0 +1,12 @@
+% Схема со с. 6 исходного PDF.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \draw (0,0) circle (1.5);
+    \draw (.35,.1) circle (.75);
+    \fill (0,0) circle (1.3pt) node[below left] {$x$};
+    \fill (.35,.1) circle (1.3pt) node[above left] {$x_{n_k}$};
+    \draw[->] (0,0)--(1.43,-.45) node[midway,below] {$r$};
+    \draw[->] (.35,.1)--(1.1,.1) node[midway,above] {$r/2$};
+    \node at (0,-1.9) {$U_{r/2}(x_{n_k})\subset U_r(x)$};
+\end{tikzpicture}
+\end{center}

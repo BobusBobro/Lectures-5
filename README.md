@@ -8,6 +8,7 @@ LaTeX-проект в собственной папке.
 | Комплексный анализ | [Читать PDF](complex-analysis/lectures.pdf) | [Открыть](complex-analysis/) | [Замечания](complex-analysis/complex_analysis_notes.md) |
 | Механика сплошных сред | [Читать PDF](continuum-mechanics/lectures.pdf) | [Открыть](continuum-mechanics/) | [Замечания](continuum-mechanics/mss_notes.md) |
 | Функциональный анализ | [Читать PDF](functional-analysis/lectures.pdf) | [Открыть](functional-analysis/) | [Замечания](functional-analysis/functional_analysis_notes.md) |
+| Функциональный анализ_2 | [Читать PDF](functional-analysis-2/lectures.pdf) | [Открыть](functional-analysis-2/) | [Замечания](functional-analysis-2/functional_analysis_notes.md) |
 
 ## Структура
 
@@ -28,6 +29,13 @@ LaTeX-проект в собственной папке.
 │   ├── preamble.tex
 │   ├── latexmkrc
 │   ├── lectures/
+│   └── lectures.pdf
+├── functional-analysis-2/
+│   ├── main.tex
+│   ├── preamble.tex
+│   ├── latexmkrc
+│   ├── lectures/
+│   ├── images/
 │   └── lectures.pdf
 └── continuum-mechanics/
     ├── main.tex
@@ -56,6 +64,7 @@ bash scripts/build.sh
 bash scripts/build.sh complex-analysis
 bash scripts/build.sh continuum-mechanics
 bash scripts/build.sh functional-analysis
+bash scripts/build.sh functional-analysis-2
 ```
 
 Результат каждого проекта — `build/main.pdf`, его копия для публикации —

@@ -1,0 +1,355 @@
+% !TeX root = ../main.tex
+% Источник: с. 29–45 PDF. Последняя страница содержит только
+% формулировку теоремы о мажорируемой сходимости, без её доказательства.
+\section{Лекция 8. Сходимость по мере и интеграл Лебега}
+
+\subsection{Примеры пространств с мерой}
+
+\begin{enumerate}[start=1]
+\item Продолжение по Лебегу меры Стилтьеса на полукольце промежутков прямой называется мерой
+Лебега--Стилтьеса. Соответствующее полное пространство с мерой обозначается \((\mathbb R,\mathcal
+M,\mu)\).
+\item Продолжение стандартной меры прямоугольников в \(\mathbb R^n\) называется мерой Лебега.
+Пространство \((\mathbb R^n,\mathcal M,\mu)\) называется пространством Лебега. Внешняя мера может
+принимать значение \(+\infty\).
+\end{enumerate}
+
+\begin{proof}[Окончание доказательства теоремы Егорова]
+Пусть $f_n\to f$ почти равномерно.
+Тогда $\forall k\ \exists B_k\in\Sigma$, $\mu(B_k)<1/k$,
+такие, что $f_n\rightrightarrows f$ на $X\setminus B_k$.
+Положим $A=\bigcap_{k=1}^{\infty}B_k$. Тогда
+\[
+    \mu(A)\leqslant\mu(B_k)<\frac1k\quad\forall k,
+    \qquad \mu(A)=0.
+\]
+Если $x\notin A$, то $\exists k$: $x\notin B_k$.
+На $X\setminus B_k$ сходимость равномерна, следовательно,
+$f_n(x)\to f(x)$ для каждого $x\in X\setminus A$.
+\end{proof}
+
+% Источник: с. 30–32.
+\subsection{Сходимость по мере}
+
+\begin{definition}
+Измеримые функции \(f_n\) сходятся к \(f\) по мере \(\mu\), если
+\[
+\forall\varepsilon>0\qquad
+\mu\{x:|f_n(x)-f(x)|\ge\varepsilon\}\longrightarrow0.
+\]
+\end{definition}
+
+Обозначение: \(f_n\to f\,(\mu)\). Равносильная запись из конспекта:
+
+\[
+\forall\varepsilon>0\ \exists N\ \forall n\ge N\qquad
+\mu\{|f_n-f|\ge\varepsilon\}<\varepsilon.
+\]
+
+\begin{theorem}[Лебега]
+На пространстве конечной меры сходимость измеримых функций почти всюду влечёт сходимость по мере.
+\end{theorem}
+
+\begin{proof}
+По теореме Егорова $f_n\to f$ почти равномерно.
+Поэтому для каждого $\varepsilon>0$ существует $B\in\Sigma$,
+$\mu(B)<\varepsilon$, такое, что $f_n\rightrightarrows f$ на $X\setminus B$.
+Следовательно,
+\[
+    \exists N\quad\forall n\geqslant N\quad\forall x\in X\setminus B:
+    \qquad |f_n(x)-f(x)|<\varepsilon.
+\]
+Для $E_n=\{x:|f_n(x)-f(x)|\geqslant\varepsilon\}$ получаем
+\[
+    E_n\subset B,\qquad \mu(E_n)\leqslant\mu(B)<\varepsilon
+    \qquad(n\geqslant N).
+\]
+По эквивалентной форме определения $f_n\to f\ (\mu)$.
+% ВОССТАНОВЛЕНО: с. 30, обрезанные справа окончания строк;
+% включение E_n⊂B однозначно следует из равномерной оценки вне B.
+\end{proof}
+
+\begin{theorem}[Рисса]
+Из последовательности, сходящейся по мере, можно выделить подпоследовательность, сходящуюся почти
+всюду к той же функции.
+\end{theorem}
+
+\begin{proof}
+% ИСПРАВЛЕНО: с. 31. Хвостовые множества строятся по выбранной
+% подпоследовательности f_{n_i}, а не по всем исходным f_i
+% с порогами 2^{-i}; последнего сходимость по мере не обеспечивает.
+Выбираем возрастающие индексы \(n_k\), чтобы \(\mu(E_k)<2^{-k}\), где
+\(E_k=\{|f_{n_k}-f|\ge2^{-k}\}\). Положим \(B_k=\bigcup_{i\ge k}E_i\), \(A=\bigcap_kB_k\). Тогда
+
+\[
+\mu(A)\le\mu(B_k)\le\sum_{i\ge k}2^{-i}=2^{1-k}\longrightarrow0.
+\]
+
+% ИСПРАВЛЕНО: с. 31. Сходимость устанавливается вне A, где μ(A)=0.
+Если \(x\notin A\), то при некотором \(k\) и всех \(i\ge k\) выполнено \(x\notin E_i\). Значит,
+\(|f_{n_i}(x)-f(x)|<2^{-i}\), откуда следует сходимость вне \(A\).
+\end{proof}
+
+\begin{example}[Рисса]
+Для $n=2^k+i$, $k=0,1,\ldots$, $i=1,\ldots,2^k$, положим
+\[
+    A_n=\left[\frac{i-1}{2^k},\frac i{2^k}\right),\qquad
+    f_n(x)=\chi_{A_n}(x),\quad x\in[0,1).
+\]
+Для полноты нумерации полагаем $f_1=0$.
+% ДОПОЛНЕНО: с. 32. Исходная формула n=2^k+i при i=1,…,2^k
+% задаёт n≥2; определено недостающее первое слагаемое без смены индексов.
+При $0<\varepsilon\leqslant1$
+\[
+    \mu\{x:|f_n(x)|\geqslant\varepsilon\}=\frac1{2^k}\longrightarrow0,
+    \qquad f_n\to0\ (\mu).
+\]
+При $\varepsilon>1$ это множество пусто.
+В каждой точке $x\in[0,1)$
+\[
+    \limsup_{n\to\infty}f_n(x)=1,\qquad
+    \liminf_{n\to\infty}f_n(x)=0.
+\]
+Таким образом, сходимости почти всюду нет.
+\end{example}
+
+% Источник: с. 32–34.
+\subsection{Интеграл Лебега}
+
+Пусть \((X,\Sigma,\mu)\) --- пространство с мерой.
+
+\begin{definition}
+Для неотрицательной измеримой функции
+\[
+\int_Xf\,d\mu=\sup_\tau\sum_{i=1}^na_i\mu(A_i),\qquad
+a_i=\inf_{x\in A_i}f(x),
+\]
+где супремум берётся по конечным измеримым разбиениям \(X=\bigsqcup_{i=1}^nA_i\) на непустые части.
+Применяется соглашение \(0\cdot\infty=0\). Для \(A\in\Sigma\) полагаем
+\(\int_Af\,d\mu=\int_Xf\chi_A\,d\mu\).
+% УТОЧНЕНО: части разбиения непусты, чтобы inf по A_i имел смысл.
+\end{definition}
+
+\begin{lemma}
+Для простой неотрицательной измеримой функции \(f=\sum_{j=1}^mb_j\chi_{B_j}\), где
+\(X=\bigsqcup_jB_j\), выполнено
+\[
+\int_Xf\,d\mu=\sum_{j=1}^mb_j\mu(B_j).
+\]
+\end{lemma}
+
+\begin{proof}
+Для любого разбиения \(\{A_i\}\) имеем \(a_i\le b_j\) при \(A_i\cap B_j\ne\varnothing\). Поэтому
+
+\[
+\begin{aligned}
+    \sum_i a_i\mu(A_i)
+    &=\sum_i\sum_j a_i\mu(A_i\cap B_j)\\
+    &\leqslant\sum_i\sum_j b_j\mu(A_i\cap B_j)\\
+    &=\sum_j b_j\sum_i\mu(A_i\cap B_j)
+    =\sum_j b_j\mu(B_j).
+\end{aligned}
+\]
+
+Для разбиения \(\{B_j\}\) достигается равенство.
+\end{proof}
+
+\begin{corollary}
+\[
+\int_Xf\,d\mu=\sup_{\substack{0\le g\le f\\g\text{ простая измеримая}}}\int_Xg\,d\mu.
+\]
+\end{corollary}
+
+\begin{lemma}
+Для простых неотрицательных измеримых функций и \(\lambda\ge0\)
+\[
+\int_X\lambda f\,d\mu=\lambda\int_Xf\,d\mu,\qquad
+\int_X(f+g)\,d\mu=\int_Xf\,d\mu+\int_Xg\,d\mu.
+\]
+\end{lemma}
+
+\begin{proof}
+Для \(f=\sum_ia_i\chi_{A_i}\), \(g=\sum_jb_j\chi_{B_j}\) используем общее разбиение \(\{A_i\cap B_j\}\):
+
+\[
+\begin{aligned}
+\int_X(f+g)\,d\mu
+&=\sum_{i,j}(a_i+b_j)\mu(A_i\cap B_j)\\
+&=\sum_i\sum_j a_i\mu(A_i\cap B_j)
+    +\sum_j\sum_i b_j\mu(A_i\cap B_j)\\
+&=\sum_i a_i\mu(A_i)+\sum_j b_j\mu(B_j)
+=\int_Xf\,d\mu+\int_Xg\,d\mu.
+\end{aligned}
+\]
+
+Однородность следует из той же формулы.
+\end{proof}
+
+\begin{definition}
+Для измеримой вещественной функции \(f\) положим \(f_\pm=\max\{\pm f,0\}\), так что \(f=f_+-f_-\).
+Если оба интеграла конечны, функция интегрируема по Лебегу, \(f\in L(X,\mu)\), и
+\[
+\int_Xf\,d\mu=\int_Xf_+\,d\mu-\int_Xf_-\,d\mu.
+\]
+\end{definition}
+
+% ОГОВОРКА: определение знакопеременного интеграла здесь дано
+% для двух конечных интегралов, как в рукописи; ∞−∞ не используется.
+
+% Источник: с. 36–45.
+\subsection{Свойства интеграла}
+
+\begin{enumerate}[start=1]
+\item Монотонность: если \(f\le g\), то \(\int_Xf\,d\mu\le\int_Xg\,d\mu\), когда сравниваемые
+интегралы определены. Для неотрицательных функций это следует из определения.
+Для знакопеременных функций $f=f_+-f_-$, $g=g_+-g_-$ имеем
+$f_+\leqslant g_+$, $f_-\geqslant g_-$. Поэтому
+\[
+    \int_X f\,d\mu=\int_Xf_+\,d\mu-\int_Xf_-\,d\mu
+    \leqslant\int_Xg_+\,d\mu-\int_Xg_-\,d\mu=\int_Xg\,d\mu.
+\]
+% ИСПРАВЛЕНО: с. 37, направления сравнений положительных и отрицательных
+% частей согласованы с f≤g из формулировки на с. 36.
+\end{enumerate}
+
+\begin{theorem}[О монотонной сходимости]
+Если \(0\le f_n\uparrow f\) и все \(f_n\) измеримы, то
+\[
+\int_Xf\,d\mu=\lim_n\int_Xf_n\,d\mu.
+\]
+\end{theorem}
+
+Предел и интегралы могут быть бесконечными.
+
+\begin{proof}
+Пусть $I=\lim_{n\to\infty}\int_Xf_n\,d\mu$.
+По монотонности $I\leqslant\int_Xf\,d\mu$.
+Докажем обратное неравенство.
+Возьмём простую измеримую функцию $g$ такую, что
+\[
+    0\leqslant g(x)\leqslant f(x)\quad\forall x\in X,
+    \qquad g=\sum_{j=1}^m b_j\chi_{B_j},\quad B_j\in\Sigma.
+\]
+По лемме о простых функциях
+\[
+    \nu(A)=\int_Ag\,d\mu=\sum_{j=1}^m b_j\mu(A\cap B_j)
+\]
+--- счётно аддитивная мера на $\Sigma$.
+Для $0<\delta<1$ положим
+\[
+    A_n=\{x:\delta g(x)\leqslant f_n(x)\}.
+\]
+% ИСПРАВЛЕНО: с. 39, знак ≥ заменён на ≤. Именно на A_n
+% требуется δg≤f_n для следующей оценки интеграла.
+Имеем $A_1\subset A_2\subset\dots$ и $X=\bigcup_{n=1}^{\infty}A_n$.
+Действительно, если $g(x)>0$, то $f(x)\geqslant g(x)>\delta g(x)$,
+а если $g(x)=0$, неравенство выполнено сразу.
+% ВОССТАНОВЛЕНО: обоснование покрытия X множествами A_n.
+По непрерывности меры $\nu$ снизу
+\begin{align*}
+    \delta\int_Xg\,d\mu
+    &=\delta\nu(X)=\lim_{n\to\infty}\delta\nu(A_n)\\
+    &=\lim_{n\to\infty}\int_{A_n}\delta g\,d\mu\\
+    &\leqslant\lim_{n\to\infty}\int_{A_n}f_n\,d\mu
+        \leqslant\lim_{n\to\infty}\int_Xf_n\,d\mu=I.
+\end{align*}
+% ИСПРАВЛЕНО: с. 39, в непрерывности используется ν, а не исходная μ.
+Устремляем $\delta\to1-$ и получаем $\int_Xg\,d\mu\leqslant I$.
+Затем берём супремум по простым $g$, $0\leqslant g\leqslant f$:
+\[
+    \int_Xf\,d\mu=\sup_{0\leqslant g\leqslant f}
+        \int_Xg\,d\mu\leqslant I.
+\]
+Следовательно, $\int_Xf\,d\mu=I$.
+\end{proof}
+
+\begin{enumerate}[start=2]
+\item Линейность: для \(f,g\in L(X,\mu)\) и \(\lambda\in\mathbb R\)
+\end{enumerate}
+
+\[
+\int_X\lambda f\,d\mu=\lambda\int_Xf\,d\mu,\qquad
+\int_X(f+g)\,d\mu=\int_Xf\,d\mu+\int_Xg\,d\mu.
+\]
+
+Для неотрицательных функций выбираем простые \(f_n\uparrow f\), \(g_n\uparrow g\), применяем лемму о линейности интеграла простых функций
+и монотонную сходимость к \(f_n+g_n\). Для знакопеременных функций используем равенство
+
+\begin{align*}
+    f+g&=(f+g)_+-(f+g)_-=f_++g_+-f_--g_-,\\
+    (f+g)_++f_-+g_-&=(f+g)_-+f_++g_+.
+\end{align*}
+
+Все интегралы частей конечны. Однородность получается аналогично с учётом знака \(\lambda\).
+
+\begin{enumerate}[start=3]
+\item Счётная аддитивность по области: если \(X=\bigsqcup_iA_i\) и \(f\in L(X,\mu)\), то
+\end{enumerate}
+
+\[
+\int_Xf\,d\mu=\sum_i\int_{A_i}f\,d\mu.
+\]
+
+Для $f\geqslant0$ положим $f_i=f\chi_{A_i}$,
+$g_n=\sum_{i=1}^n f_i$. Тогда $g_n\uparrow f$, и
+\begin{align*}
+    \int_X f\,d\mu
+    &=\lim_{n\to\infty}\int_Xg_n\,d\mu
+    =\lim_{n\to\infty}\sum_{i=1}^n\int_Xf_i\,d\mu\\
+    &=\sum_{i=1}^{\infty}\int_{A_i}f\,d\mu.
+\end{align*} Для общего случая применяем результат к \(f_+\) и \(f_-\).
+% ВОССТАНОВЛЕНО: с. 42,
+% оценка для указанного в рукописи признака сравнения.
+Абсолютная сходимость следует из
+
+\[
+\sum_i\left|\int_{A_i}f\,d\mu\right|
+\le\sum_i\int_{A_i}|f|\,d\mu=\int_X|f|\,d\mu<\infty.
+\]
+
+\begin{enumerate}[start=4]
+\item Оценка модуля:
+\end{enumerate}
+
+\[
+\left|\int_Xf\,d\mu\right|\le\int_X|f|\,d\mu.
+\]
+
+Имеем $f=f_+-f_-$ и $|f|=f_++f_-$, поэтому
+\[
+    \left|\int_Xf\,d\mu\right|
+    =\left|\int_Xf_+\,d\mu-\int_Xf_-\,d\mu\right|
+    \leqslant\int_Xf_+\,d\mu+\int_Xf_-\,d\mu
+    =\int_X|f|\,d\mu.
+\]
+% ИСПРАВЛЕНО: с. 43, в |f| должен стоять плюс между f_+ и f_-.
+
+\begin{lemma}[Фату]
+Если \(f_n\ge0\) измеримы и \(f=\lim_nf_n\), то
+\[
+\int_Xf\,d\mu\le\varliminf_n\int_Xf_n\,d\mu.
+\]
+\end{lemma}
+
+\begin{proof}
+Положим \(g_n=\inf_{i\ge n}f_i\). Тогда \(g_n\uparrow f\), и
+
+\[
+\int_Xf\,d\mu=\lim_n\int_Xg_n\,d\mu
+\le\lim_n\inf_{i\ge n}\int_Xf_i\,d\mu.
+\]
+
+Это требуемая нижняя предельная величина.
+\end{proof}
+
+\begin{theorem}[Лебега о мажорируемой сходимости]
+% ИСПРАВЛЕНО: с. 45, восстановлен знак мажорирования |f_n|≤g.
+Пусть измеримые функции \(f_n\to f\) почти всюду и существует \(g\in L(X,\mu)\), такое что
+\(|f_n|\le g\) почти всюду для всех \(n\). Тогда \(f,f_n\in L(X,\mu)\) и
+\[
+\int_Xf\,d\mu=\lim_n\int_Xf_n\,d\mu.
+\]
+\end{theorem}
+
+% Здесь заканчивается предоставленный PDF. Доказательства этой теоремы
+% в нём нет; оно не добавлялось из прежней редакции и лекция 9 не создавалась.

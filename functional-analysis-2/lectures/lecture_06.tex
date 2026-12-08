@@ -1,0 +1,259 @@
+% !TeX root = ../main.tex
+% Источник: с. 21–25 PDF.
+\section{Лекция 6. Внешняя мера и продолжение меры по Лебегу}
+
+\subsection{Свойства мер}
+
+Пусть \(m:\sigma\to\mathbb R_+\) --- конечнозначная аддитивная мера, \(m'\) --- её продолжение на
+\(\mathcal R(\sigma)\).
+
+\begin{enumerate}[start=1]
+\item Счётная монотонность: если \(A\supset\bigsqcup_{i=1}^{\infty}A_i\), то \(m(A)\ge\sum_i
+m(A_i)\). Действительно, \(B_n=A\setminus\bigsqcup_{i=1}^nA_i\in\mathcal R(\sigma)\), и
+\end{enumerate}
+
+\[
+m(A)=m'(B_n)+\sum_{i=1}^nm(A_i)\ge\sum_{i=1}^nm(A_i).
+\]
+
+Переходим к пределу по \(n\).
+
+\begin{enumerate}[start=2]
+\item Полуаддитивность: из \(A\subset\bigcup_{i=1}^nA_i\) следует \(m(A)\le\sum_{i=1}^nm(A_i)\). Для
+счётного покрытия эта оценка верна, если мера счётно аддитивна. Положим \(B_1=A_1\),
+\(B_i=A_i\setminus\bigcup_{j<i}A_j\). Это непересекающиеся элементы кольца; \(A=\bigsqcup_i(A\cap
+B_i)\). Поэтому
+\end{enumerate}
+
+\[
+m(A)=\sum_im'(A\cap B_i)\le\sum_im'(B_i)\le\sum_im(A_i).
+\]
+
+\begin{enumerate}[start=3]
+\item Непрерывность снизу для счётно аддитивной меры: если \(A_n\uparrow A\), то \(m(A_n)\to m(A)\).
+При \(A_0=\varnothing\)
+\end{enumerate}
+
+\[
+A=\bigsqcup_{i\ge1}(A_i\setminus A_{i-1}),\qquad
+m(A)=\lim_n\sum_{i=1}^n\bigl(m(A_i)-m(A_{i-1})\bigr)=\lim_nm(A_n).
+\]
+
+\begin{enumerate}[start=4]
+\item Непрерывность сверху: если \(A_n\downarrow A\) и \(m(A_1)<\infty\), то \(m(A_n)\to m(A)\). Используем
+\end{enumerate}
+
+\[
+A_1\setminus A=\bigsqcup_{i\ge1}(A_i\setminus A_{i+1}),\qquad
+m(A_1)-m(A)=m(A_1)-\lim_nm(A_n).
+\]
+
+% ДОПОЛНЕНО: с. 22. При конечнозначной m условие m(A_1)<∞ уже выполнено;
+% оно сохранено явно для дальнейших мер со значением +∞.
+При переходе к мерам со значением \(+\infty\) условие конечности \(m(A_1)\) существенно.
+
+% Источник: с. 22–23.
+\subsection{Внешняя мера}
+
+Пусть теперь \(m\) счётно аддитивна. Через \(\mathcal U\) обозначим систему множеств, допускающих
+счётное покрытие элементами \(\sigma\).
+
+\begin{definition}
+Внешняя мера задаётся формулой
+\[
+\mu^*(A)=\inf\left\{\sum_{i=1}^{\infty}m(B_i):A\subset\bigcup_iB_i,\ B_i\in\sigma\right\},
+\qquad A\in\mathcal U.
+\]
+\end{definition}
+
+Она принимает значения в \(\overline{\mathbb R}_+=[0,\infty]\). Используются соглашения
+\(a+\infty=\infty\), \(0\cdot\infty=0\), \(a\cdot\infty=\infty\) при \(a>0\).
+
+\textbf{Свойства внешней меры.}
+\begin{enumerate}[start=1]
+\item \(\mu^*(\varnothing)=0\).
+\item Если \(A\subset B\), то \(\mu^*(A)\le\mu^*(B)\).
+\item Если \(A\subset\bigcup_iA_i\), то \(\mu^*(A)\le\sum_i\mu^*(A_i)\).
+\end{enumerate}
+
+Для третьего свойства достаточно рассмотреть \(\mu^*(A_i)<\infty\). Выбираем покрытия
+\(A_i\subset\bigcup_jB_{ij}\), для которых \(\sum_jm(B_{ij})<\mu^*(A_i)+\varepsilon/2^i\). Тогда
+
+\[
+\mu^*(A)\le\sum_{i,j}m(B_{ij})\le\sum_i\mu^*(A_i)+\varepsilon.
+\]
+
+Устремляя \(\varepsilon\) к нулю, получаем утверждение.
+
+\begin{enumerate}[start=4]
+\item Для \(A\in\mathcal R(\sigma)\) имеем \(\mu^*(A)=m'(A)\). Покрытие собственным конечным
+разбиением даёт \(\mu^*(A)\le m'(A)\), а счётная полуаддитивность \(m'\) даёт обратную оценку для
+любого покрытия. \(\square\)
+\end{enumerate}
+
+\subsection{Регулярность}
+
+\begin{definition}
+% УТОЧНЕНО: с. 23. Рассматривается полукольцо ограниченных
+% промежутков из предыдущей лекции, так что замкнутое F компактно.
+Мера на полукольце ограниченных промежутков в \(\mathbb R^n\) регулярна, если для каждого
+\(A\in\sigma\) и \(\varepsilon>0\) существуют замкнутый \(F\) и открытый \(G\) из \(\sigma\), такие
+что
+\[
+F\subset A\subset G,\qquad m(G)-\varepsilon<m(A)<m(F)+\varepsilon.
+\]
+\end{definition}
+
+\begin{theorem}
+Регулярная аддитивная мера на этом полукольце счётно аддитивна.
+\end{theorem}
+
+\begin{proof}
+Пусть \(A=\bigsqcup_iA_i\). Нижняя оценка \(m(A)\ge\sum_i m(A_i)\) уже доказана. Выбираем компакт
+\(F\subset A\), для которого \(m(A)<m(F)+\varepsilon/2\), и открытые \(G_i\supset A_i\), для которых
+\(m(G_i)<m(A_i)+\varepsilon/2^{i+1}\). Из покрытия компакта выделяется конечное подпокрытие, поэтому
+
+\[
+m(A)<m(F)+\varepsilon/2
+\le\sum_{i=1}^nm(G_i)+\varepsilon/2
+\le\sum_{i=1}^{\infty}m(A_i)+\varepsilon.
+\]
+
+Переходим к пределу \(\varepsilon\downarrow0\).
+\end{proof}
+
+\begin{corollary}
+Меры Стилтьеса на прямой и стандартная мера в \(\mathbb R^n\) счётно аддитивны.
+\end{corollary}
+
+\subsection{Измеримые множества и продолжение меры}
+
+\begin{definition}
+Кольцо называется \(\sigma\)-кольцом, если замкнуто относительно счётных объединений. Если оно
+содержит \(X\), оно называется \(\sigma\)-алгеброй.
+\end{definition}
+
+Положим \(\widehat{\mathcal U}=\{A\in\mathcal U:\mu^*(A)<\infty\}\).
+
+\begin{definition}
+Множество \(A\in\widehat{\mathcal U}\) измеримо, если
+\[
+\forall\varepsilon>0\ \exists B\in\mathcal R(\sigma)\qquad
+\mu^*(A\triangle B)<\varepsilon.
+\]
+\end{definition}
+
+Систему таких множеств обозначаем \(\widehat{\mathcal M}\).
+
+Положим \(\rho(A,B)=\mu^*(A\triangle B)\). Симметрия очевидна, а неравенство треугольника следует из
+\(A\triangle B\subset(A\triangle C)\cup(C\triangle B)\).
+% Источник: с. 24.
+Это полуметрика. После отождествления \(A\sim B\), если \(\mu^*(A\triangle B)=0\), получаем метрику
+на классах эквивалентности. В этой метрике \(\widehat{\mathcal M}\) является замыканием \(\mathcal
+R(\sigma)\).
+
+\begin{lemma}
+Внешняя мера непрерывна на \(\widehat{\mathcal U}\) относительно \(\rho\).
+\end{lemma}
+
+\begin{proof}
+Из \(A\subset B\cup(A\triangle B)\) и симметричного включения следует
+
+\[
+|\mu^*(A)-\mu^*(B)|\le\mu^*(A\triangle B)=\rho(A,B).
+\]
+
+Таким образом, внешняя мера удовлетворяет условию Липшица.
+\end{proof}
+
+\begin{definition}
+Множество \(A\in\mathcal U\) измеримо в общем случае, если \(A=\bigcup_iA_i\), где
+\(A_i\in\widehat{\mathcal M}\). Система всех таких множеств обозначается \(\mathcal M\).
+\end{definition}
+
+\begin{theorem}[О продолжении меры]
+Система \(\mathcal M\) является \(\sigma\)-кольцом, а \(\mu=\mu^*|_{\mathcal M}\) --- счётно
+аддитивной мерой, продолжающей \(m\).
+\end{theorem}
+
+\begin{proof}
+\textbf{I.} Система $\widehat{\mathcal M}$ является кольцом.
+Пусть $A,B\in\widehat{\mathcal M}$,
+$A_n,B_n\in\mathcal R(\sigma)$ и
+$\rho(A,A_n)\to0$, $\rho(B,B_n)\to0$. Тогда
+\begin{align*}
+    \rho(A\cup B,A_n\cup B_n)&\leqslant\rho(A,A_n)+\rho(B,B_n)\to0,\\
+    \rho(A\cap B,A_n\cap B_n)&\leqslant\rho(A,A_n)+\rho(B,B_n)\to0,\\
+    \rho(A\setminus B,A_n\setminus B_n)&\leqslant\rho(A,A_n)+\rho(B,B_n)\to0.
+\end{align*}
+Следовательно, $A\cup B,A\cap B,A\setminus B\in\widehat{\mathcal M}$.
+
+\textbf{II.} Мера $\mu=\mu^*|_{\widehat{\mathcal M}}$ аддитивна.
+Для приближающих множеств кольца
+\[
+    m'(A_n\cup B_n)+m'(A_n\cap B_n)=m'(A_n)+m'(B_n).
+\]
+Переходя к пределу по непрерывности внешней меры, получаем
+\[
+    \mu(A\cup B)+\mu(A\cap B)=\mu(A)+\mu(B).
+\]
+По лемме об аддитивности это означает аддитивность $\mu$.
+
+Нам понадобится следующий переход, используемый далее в рукописи:
+если $E_i\in\widehat{\mathcal M}$ и
+$E=\bigcup_iE_i$ имеет конечную внешнюю меру, то $E\in\widehat{\mathcal M}$.
+% ВОССТАНОВЛЕНО: с. 25. Конечности внешней меры недостаточно самой
+% по себе для измеримости. Ниже обоснован нужный переход без круговой ссылки.
+Заменяя множества непересекающимися разностями, можно считать их
+попарно непересекающимися. По конечной аддитивности и монотонности
+\[
+    \sum_{i=1}^n\mu(E_i)=\mu\left(\bigsqcup_{i=1}^nE_i\right)
+        \leqslant\mu^*(E)<\infty.
+\]
+Следовательно, $\sum_i\mu(E_i)<\infty$, и
+\[
+    \mu^*\left(E\setminus\bigcup_{i=1}^nE_i\right)
+        \leqslant\sum_{i>n}\mu(E_i)\longrightarrow0.
+\]
+Значит, $E$ приближается конечными объединениями $E_i$, а те ---
+множествами $\mathcal R(\sigma)$. По определению $E\in\widehat{\mathcal M}$.
+
+\textbf{III.} Мера $\mu=\mu^*|_{\mathcal M}$ счётно аддитивна.
+Сначала для $A=\bigsqcup_iA_i$,
+$A,A_i\in\widehat{\mathcal M}$ конечная аддитивность даёт
+\[
+    \mu(A)\geqslant\sum_{i=1}^n\mu(A_i)
+    \quad\Rightarrow\quad\mu(A)\geqslant\sum_{i=1}^{\infty}\mu(A_i),
+\]
+а полуаддитивность внешней меры даёт обратное неравенство.
+
+Пусть теперь $A=\bigsqcup_iA_i$, $A_i\in\mathcal M$.
+Если $\mu^*(A)=\infty$, то по полуаддитивности
+$\mu^*(A)\leqslant\sum_i\mu^*(A_i)$, поэтому сумма также бесконечна.
+Если $\mu^*(A)<\infty$, то $A\in\widehat{\mathcal M}$
+по доказанному выше переходу; аналогично $A_i\in\widehat{\mathcal M}$.
+Применяем уже доказанную счётную аддитивность на $\widehat{\mathcal M}$.
+
+\textbf{IV.} Система $\mathcal M$ является $\sigma$-кольцом.
+Пусть $A=\bigcup_iA_i$, где $A_i\in\mathcal M$.
+Для каждого $i$ имеем $A_i=\bigcup_jB_{ij}$,
+где $B_{ij}\in\widehat{\mathcal M}$. Поэтому
+\[
+    A=\bigcup_{i,j}B_{ij}\in\mathcal M.
+\]
+
+Пусть $A=\bigcup_iA_i$, $B=\bigcup_jB_j$,
+где $A_i,B_j\in\widehat{\mathcal M}$. Тогда
+\[
+    A_i\cap B=\bigcup_j(A_i\cap B_j),\qquad
+    \mu^*(A_i\cap B)\leqslant\mu^*(A_i)<\infty.
+\]
+По восстановленному переходу $A_i\cap B\in\widehat{\mathcal M}$,
+откуда $A_i\setminus B=A_i\setminus(A_i\cap B)\in\widehat{\mathcal M}$.
+Следовательно,
+\[
+    A\setminus B=\bigcup_i(A_i\setminus B)\in\mathcal M.
+\]
+Значит, $\mathcal M$ --- $\sigma$-кольцо.
+На исходном полукольце $\mu=m$, поскольку $\mu^*=m'$ на $\mathcal R(\sigma)$.
+\end{proof}
