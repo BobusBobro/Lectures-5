@@ -229,14 +229,30 @@ F(f)=(f(x_1),\ldots,f(x_n))\in\mathbb R^n,\qquad
 \end{theorem}
 
 \begin{proof}
-Выбираем базис \(e_1,\ldots,e_n\). Отображение \(F(\sum_ix_ie_i)=(x_i)\) --- линейная биекция.
-Функция \(\varphi((x_i))=\|\sum_ix_ie_i\|\) непрерывна, поскольку
-
+Пусть $\{e_i\}_{i=1}^n$ --- базис в $E$. Тогда для каждого $x\in E$
+существует $\{x_i\}_{i=1}^n\in\mathbb F^n$, такое что
 \[
-|\varphi((x_i))-\varphi((y_i))|\le\sum_i|x_i-y_i|\|e_i\|
-\le C\left(\sum_i|x_i-y_i|^2\right)^{1/2},
-\quad C=\left(\sum_i\|e_i\|^2\right)^{1/2}.
+    x=\sum_{i=1}^n x_i e_i.
 \]
+Отображение $F\colon E\to\mathbb F^n$, заданное формулой
+$F(x)=\{x_i\}_{i=1}^n$, линейно:
+\begin{align*}
+    F(x+y)&=\{x_i+y_i\}_{i=1}^n
+           =\{x_i\}_{i=1}^n+\{y_i\}_{i=1}^n=F(x)+F(y),\\
+    F(\lambda x)&=\{\lambda x_i\}_{i=1}^n
+           =\lambda\{x_i\}_{i=1}^n=\lambda F(x).
+\end{align*}
+Пусть $\varphi(\{x_i\})=\|x\|$, где $x=\sum_{i=1}^n x_i e_i$.
+Функция $\varphi$ непрерывна в $\mathbb F^n$, поскольку
+\begin{align*}
+    |\varphi(\{x_i\})-\varphi(\{y_i\})|
+    &=\bigl|\|x\|-\|y\|\bigr|\\
+    &\leqslant\|x-y\|
+     =\left\|\sum_{i=1}^n(x_i-y_i)e_i\right\|\\
+    &\leqslant\sum_{i=1}^n|x_i-y_i|\,\|e_i\|\\
+    &\leqslant C\left(\sum_{i=1}^n|x_i-y_i|^2\right)^{1/2},
+    \qquad C=\left(\sum_{i=1}^n\|e_i\|^2\right)^{1/2}.
+\end{align*}
 
 На компактной единичной сфере она достигает минимума \(m>0\) и максимума \(M<\infty\). Минимум
 положителен, поскольку базисные векторы линейно независимы. По однородности

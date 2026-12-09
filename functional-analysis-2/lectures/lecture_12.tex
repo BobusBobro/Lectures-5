@@ -1,0 +1,316 @@
+% !TeX root = ../main.tex
+% Источник: ФА_261205_121912.pdf, с. 40–45 до заголовка лекции 14.
+\section{Лекция 12. Теорема Хана--Банаха и сопряжённые пространства}
+
+\begin{definition}
+Множество $X$ называется упорядоченным, если в нём задано отношение
+порядка $x\leqslant y$, для которого:
+\begin{enumerate}
+\item $x\leqslant x$;
+\item из $x\leqslant y$ и $y\leqslant z$ следует $x\leqslant z$;
+\item из $x\leqslant y$ и $y\leqslant x$ следует $x=y$.
+\end{enumerate}
+Множество $A\subset X$ называется цепью, если для любых $x,y\in A$
+выполнено $x\leqslant y$ или $y\leqslant x$. Элемент $y\in X$ является
+мажорантой $A$, если $x\leqslant y$ для всех $x\in A$. Элемент $x\in X$
+называется максимальным, если из $x\leqslant y$ следует $x=y$.
+\end{definition}
+\begin{lemma}[Цорна]
+Если всякая цепь $A\subset X$ имеет мажоранту, то в $X$ существует
+максимальный элемент.
+\end{lemma}
+\begin{definition}
+Пусть $E$ --- линейное пространство над $\mathbb F=\mathbb R$ или
+$\mathbb C$. Функция $p\colon E\to\mathbb R_+$ называется полунормой, если
+\[
+ p(\lambda x)=|\lambda|p(x),\qquad
+ p(x+y)\leqslant p(x)+p(y)\quad\forall x,y\in E,\ \lambda\in\mathbb F.
+\]
+\end{definition}
+\begin{theorem}[Хана--Банаха]
+Пусть $L\subset E$ --- подпространство и $f\colon L\to\mathbb F$ ---
+линейный функционал, для которого $|f(x)|\leqslant p(x)$ при всех $x\in L$.
+Тогда существует линейный функционал $g\colon E\to\mathbb F$, такой что
+\[
+ |g(x)|\leqslant p(x)\quad\forall x\in E,
+ \qquad g(x)=f(x)\quad\forall x\in L.
+\]
+\end{theorem}
+\begin{proof}
+\textbf{1. $\mathbb F=\mathbb R$.} Пусть $e_1\notin L$ и
+$L_1=\langle L,e_1\rangle=\{x+\lambda e_1:x\in L,\lambda\in\mathbb R\}$.
+Для $x,y\in L$
+\[
+ f(x)+f(y)=f(x+y)\leqslant p(x+y)
+ \leqslant p(x-e_1)+p(e_1+y).
+\]
+Следовательно,
+\[
+ f(x)-p(x-e_1)\leqslant p(e_1+y)-f(y),
+\]
+и существует $c_1\in\mathbb R$, удовлетворяющее этим оценкам для всех
+$x,y\in L$. Умножая на $\lambda>0$ и заменяя переменные, получаем
+\[
+ f(x)-\lambda c_1\leqslant p(x-\lambda e_1),\qquad
+ f(y)+\lambda c_1\leqslant p(\lambda e_1+y).
+\]
+Тем самым $f(x)+\lambda c_1\leqslant p(x+\lambda e_1)$ для всех
+$\lambda\in\mathbb R$. Положим
+$g_1(x+\lambda e_1)=f(x)+\lambda c_1$. Тогда $g_1\leqslant p$ на $L_1$;
+применение к противоположному вектору даёт $|g_1|\leqslant p$.
+
+Если $e_2\notin L_1$, аналогично продолжаем $g_1$ на
+$L_2=\langle L_1,e_2\rangle$. Рассмотрим множество $\mathcal X$ всех пар
+$(g,M)$, где $L\subset M\subset E$, $g$ --- линейное продолжение $f$ и
+$|g|\leqslant p$. Упорядочим пары по включению областей и согласованности
+продолжений: $(g_1,M_1)\leqslant(g_2,M_2)$, если
+$M_1\subset M_2$ и $g_2|_{M_1}=g_1$.
+Для цепи $\{(g_i,M_i)\}_{i\in I}$ положим
+$M=\bigcup_{i\in I}M_i$, $g|_{M_i}=g_i$. Пара $(g,M)$ является мажорантой
+цепи. По лемме Цорна существует максимальный элемент $(g^*,M^*)$.
+Если бы $M^*\ne E$, его можно было бы продолжить на более широкое
+подпространство, что противоречит максимальности. Значит, $M^*=E$.
+
+\textbf{2. $\mathbb F=\mathbb C$.} Пусть $f(x)=u(x)+iv(x)$, где
+$u,v\colon L\to\mathbb R$ --- вещественные линейные функционалы. Так как
+\[
+ f(ix)=if(x)=-v(x)+iu(x),\qquad f(x)=u(x)-iu(ix),
+\]
+продолжим $u$ по вещественному случаю до $h\colon E\to\mathbb R$ и положим
+$g(x)=h(x)-ih(ix)$. Тогда
+\[
+ g(ix)=h(ix)-ih(-x)=h(ix)+ih(x)=ig(x),
+\]
+поэтому $g$ линейно над $\mathbb C$. Если $g(x)=e^{i\theta}|g(x)|$, то
+\[
+ |g(x)|=e^{-i\theta}g(x)=g(e^{-i\theta}x)
+ =h(e^{-i\theta}x)\leqslant p(e^{-i\theta}x)=p(x).
+\]
+При этом $g|_L=f$.
+\end{proof}
+
+\begin{corollary}
+Пусть $E$ нормировано, $L\subset E$ --- подпространство и $f\in L^*$.
+Тогда существует $g\in E^*$, для которого $\|g\|=\|f\|$ и $g|_L=f$.
+\end{corollary}
+\begin{proof}
+Из $|f(x)|\leqslant\|f\|\|x\|=:p(x)$ по теореме существует
+$g\in E^*$ с $|g(x)|\leqslant\|f\|\|x\|$. Следовательно,
+$\|g\|\leqslant\|f\|$; обратное неравенство следует из $g|_L=f$.
+\end{proof}
+\begin{corollary}
+Пусть $E$ нормировано и $x\in E$, $x\ne0$. Тогда существует $g\in E^*$,
+такое что $g(x)=\|x\|$ и $\|g\|=1$.
+\end{corollary}
+\begin{proof}
+На $L=\{y=\lambda x:\lambda\in\mathbb F\}$ положим
+$f(\lambda x)=\lambda\|x\|$. Тогда $\|f\|=1$. По предыдущему следствию
+$f$ продолжается до $g\in E^*$ с $\|g\|=1$.
+\end{proof}
+
+\begin{theorem}[{Рисса о представлении функционалов в $C[a,b]$}]
+Пусть
+\[
+ C[a,b]=\{f\colon[a,b]\to\mathbb F:f\text{ непрерывна}\},\qquad
+ \|f\|=\max_{x\in[a,b]}|f(x)|.
+\]
+Если $\alpha\in C^*[a,b]$, то существует единственная $F\in BV[a,b]$,
+для которой
+\begin{enumerate}
+\item $F(a)=0$;
+\item $F(x)=F(x-0)$ при $x\in(a,b)$;
+\item $\|\alpha\|=V_a^b(F)$;
+\item $\alpha(f)=\int_a^b f\,dF$ для всех $f\in C[a,b]$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Поскольку $C[a,b]\subset B[a,b]$, по следствию из теоремы Хана--Банаха
+продолжим $\alpha$ на $B[a,b]$ с сохранением нормы; продолжение обозначим
+той же буквой. Для $t\in(a,b]$ положим $u_t(x)=\chi_{[a,t)}(x)$,
+$u_a=0$, а $u_b(x)=1$ при всех $x\in[a,b]$, и определим
+$F(t)=\alpha(u_t)$. Тогда $F(a)=0$.
+% УТОЧНЕНО: в исходной записи u_b задана отдельно; u_a=0 для F(a)=0.
+
+Пусть $a=t_0<t_1<\dots<t_n=b$ и
+$F(t_k)-F(t_{k-1})=e^{i\theta_k}|F(t_k)-F(t_{k-1})|$. Тогда
+\begin{align*}
+ \sum_{k=1}^n|F(t_k)-F(t_{k-1})|
+ &=\sum_{k=1}^n e^{-i\theta_k}(F(t_k)-F(t_{k-1}))\\
+ &=\alpha\left(\sum_{k=1}^n e^{-i\theta_k}(u_{t_k}-u_{t_{k-1}})\right)
+ \leqslant\|\alpha\|,
+\end{align*}
+поскольку норма суммы функций внутри функционала не превосходит единицы.
+Следовательно, $F\in BV[a,b]$ и $V_a^b(F)\leqslant\|\alpha\|$.
+
+Для $f\in C[a,b]$ и $\xi_k\in[t_{k-1},t_k]$ положим
+\[
+ f_\tau(x)=\sum_{k=1}^n f(\xi_k)(u_{t_k}(x)-u_{t_{k-1}}(x)).
+\]
+По равномерной непрерывности $f_\tau\rightrightarrows f$ при $d(\tau)\to0$;
+поэтому
+\[
+ \alpha(f)=\lim_{d(\tau)\to0}\alpha(f_\tau)
+ =\lim_{d(\tau)\to0}\sum_{k=1}^n f(\xi_k)(F(t_k)-F(t_{k-1}))
+ =\int_a^b f\,dF.
+\]
+По оценке интеграла Стилтьеса
+$|\alpha(f)|\leqslant\|f\|V_a^b(F)$, так что
+$\|\alpha\|\leqslant V_a^b(F)$ и $\|\alpha\|=V_a^b(F)$.
+
+Для единственности пусть $x_0\in(a,b)$ и $f_n\in C[a,b]$ равна $1$
+на $[a,x_0-1/n]$, равна $0$ на $[x_0,b]$ и линейна между этими отрезками.
+Тогда
+\[
+ \int_a^{x_0-1/n}f_n\,dF=F(x_0-1/n)-F(a)=F(x_0-1/n),
+ \qquad \int_{x_0}^b f_n\,dF=0,
+\]
+а оставшийся интеграл ограничен вариацией на $[x_0-1/n,x_0]$ и стремится
+к нулю. Поэтому
+$\lim_n\alpha(f_n)=\lim_nF(x_0-1/n)=F(x_0)$.
+Таким образом, $F(x_0)$ определяется однозначно; значение $F(b)$
+определяется действием функционала на постоянную единицу.
+\end{proof}
+
+\begin{remark}
+В конспекте $F(x)=F(x-0)$ включено в формулировку теоремы. Для функции,
+построенной выше из произвольного продолжения функционала, непрерывность слева
+в приведённом доказательстве не обоснована; этот переход требует дополнительного
+рассмотрения.
+\end{remark}
+
+\begin{corollary}
+Сопряжённое пространство $C^*[a,b]$ изометрически изоморфно пространству
+\[
+ BV_0[a,b]=\{F\in BV[a,b]:F(a)=0,\ F(x)=F(x-0),\ x\in(a,b)\}.
+\]
+Изоморфизм $I(F)=\alpha$ задан равенством
+$\alpha(f)=\int_a^b f\,dF$ для всех $f\in C[a,b]$.
+\end{corollary}
+\begin{theorem}[О представлении функционалов в $L_p$, без доказательства]
+Если $\alpha\in L_p^*(X,\mu)$, $1\leqslant p<\infty$, то существует
+$g\in L_q(X,\mu)$, $1/p+1/q=1$, такое что
+\[
+ \|\alpha\|=\|g\|_q,\qquad
+ \alpha(f)=\int_Xfg\,d\mu\quad\forall f\in L_p(X,\mu).
+\]
+\end{theorem}
+\begin{remark}
+Формулировка приведена по конспекту. На произвольном пространстве меры
+при $p=1$ для представления может потребоваться дополнительное условие
+на меру; оно в исходной записи не указано.
+\end{remark}
+\begin{corollary}
+В условиях записанной теоремы $L_p^*(X,\mu)$ изометрически изоморфно
+$L_q(X,\mu)$: $I(g)=\alpha$, где $\alpha(f)=\int_Xfg\,d\mu$.
+\end{corollary}
+\begin{definition}
+Для последовательности $x=\{x_n\}$, $x_n\in\mathbb F$, положим
+\[
+ \ell_p=\{x:\|x\|_p<\infty\},\qquad
+ \|x\|_p=\begin{cases}
+ \left(\sum_{n=1}^{\infty}|x_n|^p\right)^{1/p},&1\leqslant p<\infty,\\
+ \sup_n|x_n|,&p=\infty.
+ \end{cases}
+\]
+Это пространство $L_p(X,\mu)$ при $X=\mathbb N$ и счётной мере
+$\mu(A)=|A|$.
+\end{definition}
+\begin{theorem}[О представлении функционалов в $\ell_p$, без доказательства]
+Для $1\leqslant p<\infty$ и $\alpha\in\ell_p^*$ существует
+$y=\{y_n\}\in\ell_q$, $1/p+1/q=1$, такое что
+\[
+ \|\alpha\|=\|y\|_q,\qquad
+ \alpha(x)=\sum_{n=1}^{\infty}x_ny_n\quad\forall x\in\ell_p.
+\]
+\end{theorem}
+\begin{corollary}
+$\ell_p^*$ изометрически изоморфно $\ell_q$, где $1/p+1/q=1$;
+изоморфизм $I(y)=\alpha$ задаётся равенством
+$\alpha(x)=\sum_{n=1}^{\infty}x_ny_n$.
+\end{corollary}
+
+% Источник, с. 44–45: отдельного заголовка лекции 13 в PDF нет.
+\subsection{Слабая и слабая\texorpdfstring{$^*$}{*} сходимость}
+
+\begin{definition}
+Последовательность $\{f_n\}\subset E^*$ сходится сильно к $f\colon E\to\mathbb F$,
+если $\|f_n-f\|\to0$. Она сходится слабо$^*$ к $f$, если
+$f_n(x)\to f(x)$ для каждого $x\in E$.
+\end{definition}
+В конспекте отмечены свойства:
+\begin{enumerate}
+\item сильная сходимость влечёт слабую, а слабая --- слабую$^*$ сходимость;
+\item если $f_n\to f$ слабо$^*$, то
+$\|f\|\leqslant\liminf_{n\to\infty}\|f_n\|$; если, кроме того, $E$ полно,
+то $f\in E^*$.
+\end{enumerate}
+\begin{theorem}[Критерий слабой$^*$ сходимости]
+Пусть $E$ --- полное нормированное пространство. Тогда
+$\{f_n\}\subset E^*$ сходится слабо$^*$ тогда и только тогда, когда
+\begin{enumerate}
+\item $\sup_n\|f_n\|<\infty$;
+\item существует $M\subset E$, линейная оболочка которого плотна в $E$,
+и $\{f_n(x)\}$ фундаментальна в $\mathbb F$ для каждого $x\in M$.
+\end{enumerate}
+\end{theorem}
+% ИСПРАВЛЕНО: в исходном PDF, с. 44, написано M⊂E*, хотя далее
+% рассматриваются f_n(x) при x∈M и утверждается плотность span M в E.
+
+\begin{definition}
+Пусть $E^{**}=(E^*)^*$. Отображение $J\colon E\to E^{**}$,
+$J(x)=\delta_x$, где $\delta_x(f)=f(x)$ для всех $f\in E^*$,
+называется естественным вложением $E$ в $E^{**}$.
+\end{definition}
+\begin{theorem}
+Если $E$ --- нормированное пространство, то $J\colon E\to E^{**}$
+является изометрическим линейным оператором.
+\end{theorem}
+\begin{proof}
+Функционал $\delta_x$ линеен, поскольку
+\[
+ \delta_x(f+g)=(f+g)(x)=f(x)+g(x)=\delta_x(f)+\delta_x(g),\quad
+ \delta_x(\lambda f)=\lambda\delta_x(f).
+\]
+Из $|\delta_x(f)|=|f(x)|\leqslant\|f\|\|x\|$ следует
+$\|\delta_x\|\leqslant\|x\|$ и $\delta_x\in E^{**}$.
+По следствию теоремы Хана--Банаха существует $g\in E^*$ с
+$g(x)=\|x\|$ и $\|g\|=1$, если $x\ne0$. Следовательно,
+$\|\delta_x\|=\|x\|$; при $x=0$ равенство очевидно.
+Кроме того,
+\begin{align*}
+ \delta_{x+y}(f)&=f(x+y)=f(x)+f(y)=\delta_x(f)+\delta_y(f),\\
+ \delta_{\lambda x}(f)&=f(\lambda x)=\lambda f(x)=\lambda\delta_x(f),
+\end{align*}
+поэтому $J(x+y)=J(x)+J(y)$ и $J(\lambda x)=\lambda J(x)$.
+\end{proof}
+\begin{definition}
+Если $\operatorname{Im}J=E^{**}$, пространство $E$ называется рефлексивным.
+\end{definition}
+\begin{example}
+При $1<p<\infty$ пространства $L_p(X,\mu)$ и $\ell_p$ рефлексивны.
+В конспекте приведены как нерефлексивные $C[a,b]$, $L_1[a,b]$,
+$\ell_1$, $\ell_\infty$ и $L_\infty[a,b]$.
+\end{example}
+\begin{definition}
+Пусть $E$ нормировано. Последовательность $\{x_n\}\subset E$ сходится
+сильно к $x\in E$, если $\|x_n-x\|\to0$, и слабо к $x$, если
+$f(x_n)\to f(x)$ для каждого $f\in E^*$.
+\end{definition}
+В конспекте указано, что сильная сходимость влечёт слабую, при слабой
+сходимости $\|x\|\leqslant\liminf_n\|x_n\|$, а в рефлексивном пространстве
+слабая сходимость в $E^*$ совпадает со слабой$^*$ сходимостью.
+\begin{theorem}[Критерий слабой сходимости]
+Пусть $E$ нормировано. Последовательность $\{x_n\}\subset E$ слабо
+сходится к $x\in E$ тогда и только тогда, когда
+\begin{enumerate}
+\item $\sup_n\|x_n\|<\infty$;
+\item существует $M\subset E^*$, линейная оболочка которого плотна в $E^*$,
+и $f(x_n)\to f(x)$ для каждого $f\in M$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Имеем $x_n\to x$ слабо тогда и только тогда, когда
+$\delta_{x_n}\to\delta_x$ слабо$^*$. Поскольку $J\colon E\to E^{**}$
+изометрично, условия и утверждение следуют из соответствующих свойств и
+критерия слабой$^*$ сходимости.
+\end{proof}

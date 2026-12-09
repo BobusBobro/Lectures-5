@@ -39,17 +39,20 @@
 Если \(E\) полно, то \(L(E,E)\) является банаховой алгеброй относительно композиции.
 \end{corollary}
 
-Для \(A,B\in L(E,E)\) положим \((AB)(x)=A(B(x))\). Тогда
-
-\[
-\begin{aligned}
-(AB)(x+y)&=A(B(x)+B(y))=(AB)(x)+(AB)(y),\\
-(AB)(\lambda x)&=\lambda(AB)(x),\\
-\|AB\|&\le\|A\|\|B\|.
-\end{aligned}
-\]
-
-Последняя оценка следует из \(\|A(B(x))\|\le\|A\|\|B\|\|x\|\). Полнота уже доказана.
+Пусть $A,B\in L(E,E)$. Для каждого $x\in E$ положим
+$(AB)(x)=A(B(x))$. Тогда
+\begin{align*}
+(AB)(x+y)&=A(B(x+y))=A(B(x)+B(y))\\
+          &=A(B(x))+A(B(y))=(AB)(x)+(AB)(y),\\
+(AB)(\lambda x)&=\lambda(AB)(x),\qquad \lambda\in\mathbb F.
+\end{align*}
+Кроме того,
+\begin{align*}
+\|AB\|&=\sup_{\|x\|\leqslant1}\|A(B(x))\|
+\leqslant\|A\|\sup_{\|x\|\leqslant1}\|B(x)\|\\
+&=\|A\|\,\|B\|<\infty.
+\end{align*}
+По доказанной теореме пространство $L(E,E)$ полно, поэтому это банахова алгебра.
 
 % Источник: с. 14–15.
 \subsection{Линейные функционалы}

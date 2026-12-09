@@ -1,0 +1,327 @@
+% !TeX root = ../main.tex
+% Источник: ФА_261205_121912.pdf, с. 35–39.
+\section{Лекция 11. Пространства \texorpdfstring{$L_p(X,\mu)$}{Lp(X,mu)}}
+
+\subsection{Продолжение свойств интеграла Стилтьеса}
+
+\textbf{5. Оценка модуля.} В записи продолжается рассмотрение интеграла
+Стилтьеса из предыдущей лекции:
+\[
+ \left|\int_a^b f\,dF\right|
+ \leqslant\sup_{x\in[a,b]}|f(x)|\,V_a^b(F).
+\]
+\begin{proof}
+Для интегральной суммы $S_\tau(f,F,\xi)$ имеем
+\begin{align*}
+ |S_\tau(f,F,\xi)|
+ &=\left|\sum_{k=1}^n f(\xi_k)\bigl(F(x_k)-F(x_{k-1})\bigr)\right|\\
+ &\leqslant \sup_{x\in[a,b]}|f(x)|
+ \sum_{k=1}^n|F(x_k)-F(x_{k-1})|\\
+ &\leqslant\sup_{x\in[a,b]}|f(x)|\,V_a^b(F).
+\end{align*}
+Переходя к пределу при $d(\tau)\to0$, получаем утверждение.
+\end{proof}
+
+\subsection{Комплекснозначные функции и их интегралы}
+
+Пусть $(X,\Sigma,\mu)$ --- измеримое пространство с полной
+$\sigma$-аддитивной мерой $\mu$, а $\mathbb F$ --- поле вещественных чисел
+$\mathbb R$ или комплексных чисел $\mathbb C$.
+
+\begin{definition}
+Функция $f\colon X\to\mathbb C$ называется измеримой, если измеримы
+$\operatorname{Re}f(x)=u(x)$ и $\operatorname{Im}f(x)=v(x)$.
+Полагаем $f\in L(X,\mu)$, если $u,v\in L(X,\mu)$, и определяем
+\[
+ \int_X f\,d\mu=\int_Xu\,d\mu+i\int_Xv\,d\mu.
+\]
+\end{definition}
+
+\begin{enumerate}
+\item \textbf{Линейность.} Для $\lambda\in\mathbb C$, $f,g\in L(X,\mu)$
+\[
+ \int_X\lambda f\,d\mu=\lambda\int_X f\,d\mu,\qquad
+ \int_X(f+g)\,d\mu=\int_Xf\,d\mu+\int_Xg\,d\mu.
+\]
+Пусть $\lambda=a+ib$, $f=u+iv$. Тогда
+$\lambda f=(au-bv)+i(av+bu)$, откуда
+\[
+ \int_X\lambda f\,d\mu
+ =\left(a\int_Xu\,d\mu-b\int_Xv\,d\mu\right)
+ +i\left(a\int_Xv\,d\mu+b\int_Xu\,d\mu\right)
+ =\lambda\int_Xf\,d\mu.
+\]
+
+\item \textbf{Оценка модуля.}
+\[
+ \left|\int_Xf\,d\mu\right|\leqslant\int_X|f|\,d\mu.
+\]
+Пусть $\int_X f\,d\mu=e^{i\varphi}\left|\int_Xf\,d\mu\right|$. Тогда
+\[
+ \left|\int_Xf\,d\mu\right|
+ =e^{-i\varphi}\int_Xf\,d\mu
+ =\int_Xe^{-i\varphi}f\,d\mu
+ =\int_X\operatorname{Re}(e^{-i\varphi}f)\,d\mu
+ \leqslant\int_X|f|\,d\mu.
+\]
+
+\item Если $f_1\sim g_1$, $f_2\sim g_2$, то
+$\lambda f_1\sim\lambda g_1$ и $f_1+f_2\sim g_1+g_2$.
+\begin{proof}
+Из $f_1\sim g_1$ следует, что существует $A_1\in\Sigma$, $\mu(A_1)=0$,
+такое что $f_1(x)=g_1(x)$ для всех $x\in X\setminus A_1$.
+Поэтому $\lambda f_1(x)=\lambda g_1(x)$ вне $A_1$ и
+$\lambda f_1\sim\lambda g_1$. Аналогично существует $A_2\in\Sigma$,
+$\mu(A_2)=0$, такое что $f_2=g_2$ вне $A_2$. На
+$X\setminus(A_1\cup A_2)$ выполнено
+\[
+ f_1(x)+f_2(x)=g_1(x)+g_2(x),\qquad \mu(A_1\cup A_2)=0.
+\]
+Значит, $f_1+f_2\sim g_1+g_2$.
+\end{proof}
+Таким образом, классы эквивалентности функций образуют линейное пространство.
+
+\item Если $f\sim g$ и $f\in L(X,\mu)$, то $g\in L(X,\mu)$.
+\end{enumerate}
+
+\subsection{Пространство \texorpdfstring{$L_\infty(X,\mu)$}{L∞(X,mu)}}
+
+\begin{definition}
+Пространство $L_\infty(X,\mu)$ состоит из классов эквивалентности
+измеримых существенно ограниченных функций $f\colon X\to\mathbb F$ с нормой
+\[
+ \|f\|_\infty=\inf_{\substack{A\in\Sigma\\\mu(A)=0}}
+                 \sup_{x\in X\setminus A}|f(x)|.
+\]
+Оно называется пространством существенно ограниченных функций.
+\end{definition}
+
+\begin{lemma}
+$\|f\|_\infty$ --- норма в $L_\infty(X,\mu)$.
+\end{lemma}
+\begin{proof}
+Равенство $\|\lambda f\|_\infty=|\lambda|\|f\|_\infty$ очевидно.
+По определению нижней грани существуют $A_n\in\Sigma$, $\mu(A_n)=0$, такие что
+\[
+ \sup_{x\in X\setminus A_n}|f(x)|<\|f\|_\infty+\frac1n.
+\]
+Если $A_f=\bigcup_{n=1}^\infty A_n$, то $\mu(A_f)=0$ и
+\[
+ \|f\|_\infty=\sup_{x\in X\setminus A_f}|f(x)|.
+\]
+Для $f,g\in L_\infty(X,\mu)$ положим $A_{f,g}=A_f\cup A_g$.
+Тогда $\mu(A_{f,g})=0$ и
+\begin{align*}
+ \|f+g\|_\infty
+ &\leqslant\sup_{x\in X\setminus A_{f,g}}|f(x)+g(x)|\\
+ &\leqslant\sup_{x\in X\setminus A_f}|f(x)|
+ +\sup_{x\in X\setminus A_g}|g(x)|
+ =\|f\|_\infty+\|g\|_\infty.
+\end{align*}
+Наконец, $\|f\|_\infty=0$ равносильно $f\sim0$: если норма равна нулю,
+то $f(x)=0$ вне множества $A_f$ меры нуль, и обратно.
+\end{proof}
+
+\begin{theorem}
+Нормированное пространство $L_\infty(X,\mu)$ полно.
+\end{theorem}
+\begin{proof}
+Пусть $\{f_n\}\subset L_\infty(X,\mu)$ --- фундаментальная последовательность.
+Существуют $A_{nm}\in\Sigma$, $\mu(A_{nm})=0$, такие что
+\[
+ \|f_n-f_m\|_\infty
+ =\sup_{x\in X\setminus A_{nm}}|f_n(x)-f_m(x)|.
+\]
+Также выберем множество $A_1$ меры нуль, вне которого $f_1$ ограничена.
+Положим $A=A_1\cup\bigcup_{n,m=1}^\infty A_{nm}$. Тогда $\mu(A)=0$ и
+% ДОПОЛНЕНО: без исключительного множества для f_1 функции на X\A
+% могут быть неограниченными, хотя все их разности ограничены.
+\[
+ \|f_n-f_m\|_\infty
+ =\sup_{x\in X\setminus A}|f_n(x)-f_m(x)|\qquad\forall n,m.
+\]
+Следовательно, $\{f_n\}$ фундаментальна в пространстве ограниченных функций
+$B(X\setminus A)$. По его полноте существует $f\in B(X\setminus A)$,
+к которой $f_n$ сходится равномерно на $X\setminus A$.
+Положим $f(x)=0$ при $x\in A$. Тогда $f_n\to f$ в $L_\infty(X,\mu)$.
+\end{proof}
+
+\subsection{Пространства \texorpdfstring{$L_p(X,\mu)$}{Lp(X,mu)}}
+
+\begin{definition}
+При $1\leqslant p<\infty$ пространство $L_p(X,\mu)$ состоит из классов
+эквивалентности измеримых функций, для которых
+\[
+ \int_X|f|^p\,d\mu<\infty,\qquad
+ \|f\|_p=\left(\int_X|f|^p\,d\mu\right)^{1/p}.
+\]
+Оно называется пространством суммируемых в степени $p$ функций.
+\end{definition}
+
+\textbf{Неравенство Гёльдера.} Для $p,q>1$ и $1/p+1/q=1$
+\[
+ \int_X|fg|\,d\mu\leqslant\|f\|_p\|g\|_q.
+\]
+\begin{proof}
+Пусть $a,b\geqslant0$. Так как $y=x^{p-1}$ и $x=y^{q-1}$,
+где $p-1=p/q=1/(q-1)$, то
+\[
+ ab\leqslant\int_0^a x^{p-1}\,dx+\int_0^b y^{q-1}\,dy
+ =\frac{a^p}{p}+\frac{b^q}{q}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[->] (0,0)--(2.5,0) node[right] {$a$};
+\draw[->] (0,0)--(0,2.1) node[above] {$b$};
+\draw (0,1.35)--(2,1.35)--(2,0);
+\draw[domain=0:2,smooth,variable=\x] plot ({\x},{0.34*\x*\x}) node[right] {$y=x^{p-1}$};
+\end{tikzpicture}
+\end{center}
+Положим $A=\int_X|f|^p\,d\mu$, $B=\int_X|g|^q\,d\mu$,
+$a=|f|/A^{1/p}$, $b=|g|/B^{1/q}$. При $A,B>0$
+\[
+ \int_Xab\,d\mu\leqslant
+ \int_X\frac{|f|^p}{pA}\,d\mu+
+ \int_X\frac{|g|^q}{qB}\,d\mu=\frac1p+\frac1q=1,
+\]
+поэтому
+\[
+ \int_X|fg|\,d\mu\leqslant A^{1/p}B^{1/q}=\|f\|_p\|g\|_q.
+\]
+Если $A=0$ или $B=0$, утверждение также выполняется.
+% ДОПОЛНЕНО: нулевые случаи, в которых деление на A или B невозможно.
+\end{proof}
+
+\textbf{Неравенство Минковского.} $\|f+g\|_p\leqslant\|f\|_p+\|g\|_p$.
+\begin{proof}
+При $p=1$ утверждение следует из $|f+g|\leqslant|f|+|g|$.
+Пусть $p>1$ и $C=\int_X|f+g|^p\,d\mu$. Тогда
+\begin{align*}
+ C&=\int_X|f+g|\,|f+g|^{p-1}\,d\mu\\
+ &\leqslant\int_X|f|\,|f+g|^{p-1}\,d\mu
+ +\int_X|g|\,|f+g|^{p-1}\,d\mu\\
+ &\leqslant A^{1/p}C^{1/q}+B^{1/p}C^{1/q},
+\end{align*}
+где $A=\int_X|f|^p\,d\mu$, $B=\int_X|g|^p\,d\mu$ и
+$(p-1)q=p$. Отсюда $C^{1/p}\leqslant A^{1/p}+B^{1/p}$.
+% УТОЧНЕНО: конечность C следует из |f+g|^p≤2^{p-1}(|f|^p+|g|^p).
+\end{proof}
+
+\begin{theorem}
+Нормированное пространство $L_p(X,\mu)$ при $1\leqslant p<\infty$ полно.
+\end{theorem}
+\begin{proof}
+Пусть $\{f_n\}$ --- фундаментальная последовательность в $L_p(X,\mu)$.
+Выберем $n_1<n_2<\cdots$ так, чтобы
+\[
+ \|f_i-f_j\|_p<2^{-k}\qquad\forall i,j\geqslant n_k.
+\]
+Положим
+\[
+ g(x)=|f_{n_1}(x)|+\sum_{i=1}^{\infty}|f_{n_{i+1}}(x)-f_{n_i}(x)|,
+ \quad
+ g_m(x)=|f_{n_1}(x)|+\sum_{i=1}^{m}|f_{n_{i+1}}(x)-f_{n_i}(x)|.
+\]
+Тогда $g_m\uparrow g$. По теореме о монотонной сходимости и
+неравенству Минковского
+\[
+ \int_X|g|^p\,d\mu=\lim_{m\to\infty}\int_X|g_m|^p\,d\mu,
+ \qquad
+ \|g_m\|_p\leqslant\|f_{n_1}\|_p+\sum_{i=1}^m2^{-i}
+ \leqslant\|f_{n_1}\|_p+1.
+\]
+Значит, $g\in L_p(X,\mu)$ и $g(x)<\infty$ почти всюду. Поэтому
+\[
+ f(x)=f_{n_1}(x)+\sum_{i=1}^{\infty}
+       \bigl(f_{n_{i+1}}(x)-f_{n_i}(x)\bigr)
+     =\lim_{i\to\infty}f_{n_i}(x)
+\]
+конечна почти всюду и $|f(x)|\leqslant g(x)$ почти всюду; следовательно,
+$f\in L_p(X,\mu)$. По лемме Фату
+\[
+ \int_X|f_{n_k}-f|^p\,d\mu
+ \leqslant\liminf_{j\to\infty}\int_X|f_{n_k}-f_{n_j}|^p\,d\mu
+ \leqslant 2^{-kp}.
+\]
+Отсюда $\|f_{n_k}-f\|_p\leqslant2^{-k}$ и для $n\geqslant n_k$
+\[
+ \|f_n-f\|_p\leqslant\|f_n-f_{n_k}\|_p+\|f_{n_k}-f\|_p
+ \leqslant2^{-k+1}\longrightarrow0.
+\]
+\end{proof}
+
+\begin{theorem}
+Множество простых измеримых функций всюду плотно в $L_p(X,\mu)$,
+$1\leqslant p\leqslant\infty$.
+\end{theorem}
+\begin{proof}
+Пусть $f=u+iv=(u_+-u_-)+i(v_+-v_-)$, где
+$u_\pm=\max\{\pm u,0\}$ и $v_\pm=\max\{\pm v,0\}$.
+Существуют простые измеримые неотрицательные функции
+$u_{\pm n}\uparrow u_\pm$, $v_{\pm n}\uparrow v_\pm$. Положим
+\[
+ f_n=(u_{+n}-u_{-n})+i(v_{+n}-v_{-n}).
+\]
+Тогда $f_n$ --- простая измеримая функция и при $1\leqslant p<\infty$
+\[
+ \|f-f_n\|_p\leqslant
+ \|u_+-u_{+n}\|_p+\|u_--u_{-n}\|_p+
+ \|v_+-v_{+n}\|_p+\|v_--v_{-n}\|_p\longrightarrow0.
+\]
+При $p=\infty$ приближения можно выбрать равномерно сходящимися
+почти всюду, откуда $\|f-f_n\|_\infty\to0$.
+\end{proof}
+
+\begin{definition}
+Пусть $(X,\Sigma,\mu)$ --- измеримое пространство с $\sigma$-аддитивной
+мерой и $(X,\rho)$ --- метрическое пространство. Мера $\mu$ называется
+регулярной, если для каждого $\varepsilon>0$ и каждого $A\in\Sigma$
+существуют открытое множество $G\in\Sigma$ и замкнутое множество
+$F\in\Sigma$, для которых
+\[
+ F\subset A\subset G,\qquad \mu(G\setminus F)<\varepsilon.
+\]
+\end{definition}
+Мера Лебега--Стилтьеса в $\mathbb R$ и мера Лебега в $\mathbb R^n$
+являются регулярными.
+
+\begin{theorem}
+Если мера $\mu$ регулярна, то множество непрерывных функций всюду плотно
+в пространстве $L_p(X,\mu)$ при $1\leqslant p<\infty$.
+\end{theorem}
+\begin{proof}
+По предыдущей теореме для каждого $\varepsilon>0$ существует простая
+измеримая функция $h(x)=\sum_{i=1}^n a_i\chi_{A_i}(x)$, для которой
+$\|f-h\|_p<\varepsilon/2$, где $f\in L_p(X,\mu)$.
+Пусть $C=\sum_{i=1}^n|a_i|>0$. Выберем открытые $G_i$ и замкнутые $F_i$ так, что
+\[
+ F_i\subset A_i\subset G_i,\qquad
+ \mu(G_i\setminus F_i)<\left(\frac{\varepsilon}{2C}\right)^p.
+\]
+Положим
+\[
+ g_i(x)=\frac{\rho(x,X\setminus G_i)}
+ {\rho(x,X\setminus G_i)+\rho(x,F_i)},\qquad
+ g_i(x)=1\quad(x\in F_i),\qquad g_i(x)=0\quad(x\notin G_i).
+\]
+В остальных точках $0\leqslant g_i\leqslant1$. Пусть
+$g(x)=\sum_{i=1}^n a_i g_i(x)$. Тогда
+\[
+ \|\chi_{A_i}-g_i\|_p^p
+ =\int_X|\chi_{A_i}-g_i|^p\,d\mu
+ \leqslant\mu(G_i\setminus F_i)
+ <\left(\frac{\varepsilon}{2C}\right)^p,
+\]
+\[
+ \|h-g\|_p\leqslant\sum_{i=1}^n|a_i|\,
+ \|\chi_{A_i}-g_i\|_p<\frac\varepsilon2,
+ \quad
+ \|f-g\|_p\leqslant\|f-h\|_p+\|h-g\|_p<\varepsilon.
+\]
+Функции $g_i$ непрерывны, поскольку
+$|\rho(x,M)-\rho(y,M)|\leqslant\rho(x,y)$; следовательно, $g$ непрерывна.
+Таким образом, для каждого $f\in L_p(X,\mu)$ и $\varepsilon>0$
+существует непрерывная $g$ с $\|f-g\|_p<\varepsilon$.
+% УТОЧНЕНО: при пустых F_i или X\G_i соответствующую функцию g_i
+% можно выбрать тождественно равной 0 или 1; случай C=0 тривиален.
+\end{proof}

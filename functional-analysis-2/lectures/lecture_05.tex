@@ -178,9 +178,19 @@ A\setminus B=\bigsqcup_i\left(A_i\setminus\bigcup_jB_j\right)=\bigsqcup_{i,k}C_{
 \end{lemma}
 
 \begin{proof}
-Первое условие влечёт второе; второе влечёт первое по индукции. Третье влечёт второе при \(A\cap
-B=\varnothing\). Наконец, из второго и разложений \(A=(A\cap B)\sqcup(A\setminus B)\), \(B=(A\cap
-B)\sqcup(B\setminus A)\) получаем третье.
+$(1\Rightarrow2)$ очевидно; $(3\Rightarrow2)$ получается при
+$A\cap B=\varnothing$, а $(2\Rightarrow1)$ --- по индукции.
+Для $(2\Rightarrow3)$ представим
+\[
+    A=(A\cap B)\sqcup(A\setminus B),\qquad
+    B=(A\cap B)\sqcup(B\setminus A).
+\]
+Тогда, как в конспекте,
+\begin{align*}
+    m(A)+m(B)
+    &=2m(A\cap B)+m(A\triangle B)\\
+    &=m(A\cap B)+m(A\cup B).
+\end{align*}
 \end{proof}
 
 \begin{definition}

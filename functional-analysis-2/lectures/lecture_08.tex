@@ -232,29 +232,29 @@ $f_+\leqslant g_+$, $f_-\geqslant g_-$. Поэтому
 \]
 По лемме о простых функциях
 \[
-    \nu(A)=\int_Ag\,d\mu=\sum_{j=1}^m b_j\mu(A\cap B_j)
+    \gamma(A)=\int_Ag\,d\mu=\sum_{j=1}^m b_j\mu(A\cap B_j)
 \]
 --- счётно аддитивная мера на $\Sigma$.
-Для $0<\delta<1$ положим
+Для $0<\lambda<1$ положим
 \[
-    A_n=\{x:\delta g(x)\leqslant f_n(x)\}.
+    A_n=\{x:\lambda g(x)\leqslant f_n(x)\}.
 \]
 % ИСПРАВЛЕНО: с. 39, знак ≥ заменён на ≤. Именно на A_n
-% требуется δg≤f_n для следующей оценки интеграла.
+% требуется λg≤f_n для следующей оценки интеграла.
 Имеем $A_1\subset A_2\subset\dots$ и $X=\bigcup_{n=1}^{\infty}A_n$.
-Действительно, если $g(x)>0$, то $f(x)\geqslant g(x)>\delta g(x)$,
+Действительно, если $g(x)>0$, то $f(x)\geqslant g(x)>\lambda g(x)$,
 а если $g(x)=0$, неравенство выполнено сразу.
 % ВОССТАНОВЛЕНО: обоснование покрытия X множествами A_n.
-По непрерывности меры $\nu$ снизу
+По непрерывности меры $\gamma$ снизу
 \begin{align*}
-    \delta\int_Xg\,d\mu
-    &=\delta\nu(X)=\lim_{n\to\infty}\delta\nu(A_n)\\
-    &=\lim_{n\to\infty}\int_{A_n}\delta g\,d\mu\\
+    \lambda\int_Xg\,d\mu
+    &=\lambda\gamma(X)=\lim_{n\to\infty}\lambda\gamma(A_n)\\
+    &=\lim_{n\to\infty}\int_{A_n}\lambda g\,d\mu\\
     &\leqslant\lim_{n\to\infty}\int_{A_n}f_n\,d\mu
         \leqslant\lim_{n\to\infty}\int_Xf_n\,d\mu=I.
 \end{align*}
-% ИСПРАВЛЕНО: с. 39, в непрерывности используется ν, а не исходная μ.
-Устремляем $\delta\to1-$ и получаем $\int_Xg\,d\mu\leqslant I$.
+% ИСПРАВЛЕНО: с. 39, в непрерывности используется γ, а не исходная μ.
+Устремляем $\lambda\to1-$ и получаем $\int_Xg\,d\mu\leqslant I$.
 Затем берём супремум по простым $g$, $0\leqslant g\leqslant f$:
 \[
     \int_Xf\,d\mu=\sup_{0\leqslant g\leqslant f}
