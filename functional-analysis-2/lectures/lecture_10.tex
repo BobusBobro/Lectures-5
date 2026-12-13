@@ -1,304 +1,369 @@
 % !TeX root = ../main.tex
-% Источник: фотографии страниц 47–54 и 55–61 присланного конспекта.
+% Рукопись, с. 54 (после заголовка «Лекция 10») — 61.
 \section{Лекция 10. Критерий Лебега. Ограниченная вариация. Интегралы Стилтьеса}
 
 \subsection{Завершение доказательства теоремы Фубини}
-
-В предыдущей лекции теорема Фубини доказана для $f(x)\geqslant0$.
-Представим
+\begin{remark}[К доказательству теоремы Фубини]
+Теорема Фубини была доказана для \(f(x)\ge0\).
 \[
- f(x)=f_+(x)-f_-(x),\qquad f_\pm(x)=\max\{\pm f(x),0\}\geqslant0.
+ f(x)=f_+(x)-f_-(x),\quad\text{где }f_\pm(x)=\max\{\pm f(x),0\}\ge0.
 \]
-Применяя доказанное к $f_+$ и $f_-$, получаем теорему Фубини в общем случае.
+\(\Rightarrow\) теорема Фубини верна в общем случае.
+\end{remark}
 
 \subsection{Функции Бэра и суммы Дарбу}
-
-Пусть \(I=[a,b]\subset\mathbb R^n\) --- невырожденный замкнутый прямоугольник, \(f:I\to\mathbb R\) ограничена, \(U_r(x)=\{y:\|x-y\|<r\}\).
-
 \begin{definition}
-Нижняя и верхняя функции Бэра имеют вид
+\(\exists\, f\colon I\to\mathbb R\) --- ограниченная функция на
+\(I:=[a,b]\subset\mathbb R^n\) (отрезок в \(\mathbb R^n\), формулировали ранее).
 \[
-\underline f(x)=\lim_{r\downarrow0}\inf_{y\in I\cap U_r(x)}f(y),\qquad
-\overline f(x)=\lim_{r\downarrow0}\sup_{y\in I\cap U_r(x)}f(y).
+ \underline f(x):=\lim_{r\to0}\inf_{y\in I\cap U_r(x)}f(y)
+ \quad\text{и}\quad
+ \overline f(x):=\lim_{r\to0}\sup_{y\in I\cap U_r(x)}f(y)
 \]
+--- нижняя и верхняя функции Бэра.
+\[
+ U_r(x):=\{y\in\mathbb R^n\mid\|x-y\|<r\}.
+\]
+\(\forall x\in I\quad \underline f(x)\le f(x)\le\overline f(x)\) и
+\[
+ f\in C(I)\iff \underline f(x)=f(x)=\overline f(x)\quad\forall x\in I
+ \qquad\text{(следует из определения)}.
+\]
+\(\exists\, A_f:=\{x\in I\mid\underline f(x)\ne\overline f(x)\}\) ---
+множество точек разрыва \(f\).
 \end{definition}
 
-Всегда \(\underline f\le f\le\overline f\). Функция непрерывна в точке \(x\) тогда и только тогда, когда \(\underline f(x)=f(x)=\overline f(x)\). Поэтому множество точек разрыва равно \(A_f=\{x:\underline f(x)\ne\overline f(x)\}\).
-
 \begin{lemma}
-Функции Бэра измеримы.
+Функции Бэра \(\underline f(x)\) и \(\overline f(x)\) --- измеримые функции.
 \end{lemma}
-
 \begin{proof}
-Множества \(\{\underline f>c\}\) и \(\{\overline f<c\}\) открыты в \(I\). Если \(\underline f(x)>c\), найдётся \(r>0\) с \(d=\inf_{I\cap U_r(x)}f>c\). Для \(y\in I\cap U_r(x)\) достаточно малая окрестность \(y\) лежит в \(U_r(x)\), поэтому \(\underline f(y)\ge d>c\). Для верхней функции рассуждение аналогично. Применяем критерий измеримости.
+\(\forall c\in\mathbb R\), \(\underline A=\{x\in I\mid\underline f(x)>c\}\)
+и \(\overline A=\{x\in I\mid\overline f(x)<c\}\) являются открытыми множествами на \(I\).
+Действительно, если \(\underline f(x)>c\) и \(\varepsilon=\underline f(x)-c>0\),
+то \(\exists U_r(x)\colon\)
+\begin{align*}
+ f(y)>c+\varepsilon\quad\forall y\in I\cap U_r(x)
+ &\Rightarrow\underline f(y)\ge c+\varepsilon\quad\forall y\in I\cap U_r(x),\\
+ \underline f(y)>c\quad\forall y\in I\cap U_r(x)
+ &\Rightarrow \underline A\text{ открыто в }I.
+\end{align*}
+Аналогично для \(\overline A\). По критерию измеримости функций
+\(\underline f\) и \(\overline f\) измеримы.
+% С. 55. С указанным в оригинале ε строгая оценка не следует из определения.
+% Достаточно взять 0<ε<нижняя f(x)−c; формулировка источника сохранена.
 \end{proof}
 
 \begin{definition}
-Разбиение \(\tau\) прямоугольника \(I\) --- конечное представление \(I=\bigcup_{j=1}^NI_j\) прямоугольниками с попарно непересекающимися внутренностями. Положим
+\(\exists\, f\colon I\to\mathbb R,\ I=[a,b]\subset\mathbb R^n\);
+\(\tau=\{I=\bigcup_{j=1}^{N} I_j\colon I_j=[a^j,b^j]\subset\mathbb R^n,\)
+где \((a^i,b^i)\cap(a^j,b^j)=\varnothing\ \forall i\ne j\}\) --- разбиение.
+Тогда
 \[
-a_j^*=\inf_{x\in I_j}f(x),\quad b_j^*=\sup_{x\in I_j}f(x),\qquad
-\underline S_\tau(f)=\sum_ja_j^*m(I_j),\quad
-\overline S_\tau(f)=\sum_jb_j^*m(I_j).
+ \underline S_\tau(f):=\sum_{j=1}^{N}a_jm(I_j),\qquad
+ \overline S_\tau(f):=\sum_{j=1}^{N}b_jm(I_j),
 \]
+где \(a_j:=\inf_{x\in I_j}f(x),\ b_j:=\sup_{x\in I_j}f(x)\),
+\(m(I_j)\) --- стандартная мера \(I_j\).
 \end{definition}
 
-Это нижняя и верхняя суммы Дарбу; \(m(I_j)\) обозначает объём.
-
 \begin{proposition}[Критерий Дарбу]
-Ограниченная функция интегрируема по Риману тогда и только тогда, когда
 \[
-\underline S(f)=\sup_\tau\underline S_\tau(f)
-=\inf_\tau\overline S_\tau(f)=\overline S(f).
+ f\in R(I)\ \text{(интегрируема по Риману)}
+ \quad\Longleftrightarrow\quad
+ \underline S(f)=\overline S(f)=(R)\int_a^b f(x)\,dx ,
 \]
+где \(\underline S(f)=\sup_\tau\underline S_\tau(f)\),
+\(\overline S(f)=\inf_\tau\overline S_\tau(f)\).
 \end{proposition}
 
-Общее значение равно интегралу Римана \((R)\int_If(x)\,dx\).
-
 \subsection{Критерий Лебега}
-
 \begin{theorem}[Критерий Лебега]
-Функция \(f\) интегрируема по Риману на \(I\) тогда и только тогда, когда она ограничена и \(\mu(A_f)=0\). При этом она интегрируема по Лебегу, а интегралы совпадают.
-\end{theorem}
-
-\begin{proof}
-Необходимость ограниченности устанавливается как в курсе математического анализа. Для ограниченной функции докажем
-
 \[
-(L)\int_I\underline f\,d\mu=\underline S(f),\qquad
-(L)\int_I\overline f\,d\mu=\overline S(f).
+ f\in R(I)\ \Longleftrightarrow\
+ \begin{cases}
+  1)\ f\text{ ограничена на }I,\\
+  2)\ \mu(A_f)=0 .
+ \end{cases}
 \]
-
-Выберем последовательность разбиений $\{\tau_k\}$, для которой
+Если \(f\in R(I)\), то \(f\in L(I)\) и их интегралы совпадают.
+\end{theorem}
+\begin{proof}
+\emph{Необходимость.} 1) \(f\) ограничена на \(I\) --- доказательство такое же,
+как в матанализе. 2) \(\mu(A_f)=0\).
+Докажем, что
+\[
+ (L)\int_a^b\underline f\,d\mu=\underline S(f)
+ \quad\text{и}\quad
+ (L)\int_a^b\overline f\,d\mu=\overline S(f).
+\]
+Выберем последовательность разбиений \(\{\tau_k\}\):
 \begin{enumerate}
-\item $d(\tau_k)\to0$;
-\item $\tau_{k+1}$ является измельчением $\tau_k$;
-\item $\underline S_{\tau_k}(f)\to\underline S(f)$.
+\item \(d(\tau_k)\to0\) (диаметр разбиения),
+\item \(\tau_{k+1}\) является продолжением (измельчением) \(\tau_k\),
+\item \(\lim_{k\to\infty}\underline S_{\tau_k}(f)=\underline S(f)\).
 \end{enumerate}
-На каждом шаге можно взять общее измельчение предыдущего разбиения,
-мелкой сетки и разбиения, нижняя сумма которого близка к супремуму.
-Пусть $I_j^{(k)}$ --- части разбиения $\tau_k$, а
-$a_j^{(k)}=\inf_{x\in I_j^{(k)}}f(x)$. Рассмотрим функцию
 \[
  f_k(x)=\sum_{j=1}^{N_k}a_j^{(k)}\chi_{I_j^{(k)}}(x).
 \]
-На общих границах частей значения можно согласованно задать отдельно;
-объединение всех границ имеет меру нуль.
-% УТОЧНЕНО: на общих границах прямоугольников исходная сумма может
-% учитывать точку несколько раз; переопределение на множестве меры нуль
-% не изменяет интегралов и сумм Дарбу.
-
-Вне объединения границ всех прямоугольников для каждого $k$ существует
-единственная часть $I_{j_k}^{(k)}$, содержащая $x$, и
+\(\forall x\in I\colon x\notin\partial I_j^{(k)}\ \forall j,k\quad
+ \exists\{j_k\}\):
 \[
  I_{j_1}^{(1)}\supset I_{j_2}^{(2)}\supset\cdots,\qquad
- \bigcap_{k=1}^{\infty}I_{j_k}^{(k)}=\{x\}.
+ \bigcap_{k=1}^{\infty}I_{j_k}^{(k)}=\{x\}\text{ --- точка}.
 \]
-Эта часть содержит окрестность $x$ в $I$, а её диаметр стремится к нулю. Отсюда \(f_k(x)\uparrow\underline f(x)\): любое малое значение в окрестности \(x\) учитывается при вычислении нижней функции Бэра, а сами части в итоге помещаются в любую заданную окрестность. На границах можно положить \(f_k\) равными общей нижней грани функции. Прибавив общую константу для неотрицательности, применяем монотонную сходимость:
-
 \[
-(L)\int_I\underline f\,d\mu
-=\lim_k(L)\int_If_k\,d\mu
-=\lim_k\underline S_{\tau_k}(f)=\underline S(f).
+ f_1(x)\le f_2(x)\le\cdots\quad\text{и}\quad
+ \lim_{k\to\infty} f_k(x)=\underline f(x)
+ \quad\forall x\in I\setminus\Bigl(\bigcup_{k=1}^{\infty}
+       \bigcup_{j=1}^{N_k}\partial I_j^{(k)}\Bigr).
 \]
-
-Для верхней функции применяем результат к \(-f\).
-
-Если \(f\) интегрируема по Риману, критерий Дарбу даёт \(\int_I(\overline f-\underline f)\,d\mu=0\). Разность неотрицательна, поэтому равна нулю почти всюду, то есть \(\mu(A_f)=0\). Полнота меры Лебега обеспечивает измеримость \(f\), совпадающей почти всюду с измеримой \(\underline f\). Ограниченность и конечность меры \(I\) дают интегрируемость.
-
-Обратно, если \(\mu(A_f)=0\), то \(\underline f=f=\overline f\) почти всюду. Поэтому \(f\) измерима и интегрируема, а
-
+По теореме о монотонной сходимости
 \[
-\underline S(f)=(L)\int_If\,d\mu=\overline S(f).
+ (L)\int_a^b\underline f\,d\mu
+ =\lim_{k\to\infty}(L)\int_a^b f_k\,d\mu
+ =\lim_{k\to\infty}\underline S_{\tau_k}(f)=\underline S(f).
 \]
+Аналогично, \((L)\int_a^b\overline f\,d\mu=\overline S(f)\).
+\[
+ \Rightarrow\ \text{по критерию Дарбу}\quad
+ (L)\int_a^b\underline f\,d\mu=(L)\int_a^b\overline f\,d\mu
+ \quad\Rightarrow\quad\int_a^b(\overline f-\underline f)\,d\mu=0.
+\]
+Так как \(\underline f(x)\le\overline f(x)\), то
+\(\overline f-\underline f\ge0\Rightarrow\overline f(x)=\underline f(x)\)
+п.~в. (почти всюду).
+\[
+ \Rightarrow\ \underline f(x)=f(x)=\overline f(x)\quad\text{п.~в. на }I
+ \quad\Rightarrow\quad\mu(A_f)=0 .
+\]
+Необходимость доказана.
 
-По критерию Дарбу она интегрируема по Риману, и интегралы совпадают.
+\emph{Достаточность.} В доказательстве необходимости было показано, что
+\[
+ (L)\int_a^b\underline f\,d\mu=\underline S(f),\qquad
+ (L)\int_a^b\overline f\,d\mu=\overline S(f).
+\]
+Если \(\underline f(x)=f(x)=\overline f(x)\) п.~в., так как \(\mu(A_f)=0\), то
+\[
+ \underline S(f)=(L)\int_a^b\underline f\,d\mu
+ =(L)\int_a^b\overline f\,d\mu=\overline S(f).\qedhere
+\]
 \end{proof}
 
 \subsection{Функции ограниченной вариации}
-
 \begin{definition}
-Функция \(f:[a,b]\to\mathbb R\) имеет ограниченную вариацию, если
+Функция \(f\colon[a,b]\to\mathbb R,\ [a,b]\subset\mathbb R\)
+(одномерный отрезок), называется функцией ограниченной вариации, если
 \[
-V_a^b(f)=\sup_\tau\sum_{k=1}^n|f(x_k)-f(x_{k-1})|<\infty,
-\qquad\tau=\{a=x_0<\cdots<x_n=b\}.
+ V_a^b(f):=\sup_{\tau}\sum_{k=1}^{n}|f(x_k)-f(x_{k-1})|<\infty,
 \]
+где \(\tau=\{a=x_0<x_1<\cdots<x_n=b\}\).
+Пространство функций ограниченной вариации обозначается \(BV[a,b]\).
+В нём вводится норма \(\|f\|:=|f(a)|+V_a^b(f)\).
 \end{definition}
 
-Пространство таких функций обозначается \(BV[a,b]\); в нём вводится норма \(\|f\|=|f(a)|+V_a^b(f)\).
-
 \textbf{Свойства.}
-\begin{enumerate}[start=1]
-\item Функция ограничена, поскольку \(|f(x)|\le|f(a)|+|f(x)-f(a)|\le|f(a)|+V_a^b(f)=\|f\|\).
-\end{enumerate}
-
-\begin{enumerate}[start=2]
-\item Для $a<c<b$ верно $V_a^b(f)=V_a^c(f)+V_c^b(f)$.
-Пусть $\tau=\{a=x_0<\cdots<x_k=c<\cdots<x_n=b\}$. Тогда
+\begin{enumerate}
+\item \(f\in BV[a,b]\Rightarrow f\) ограничена.
+\begin{proof}
+\[
+ \forall x\in[a,b]\quad |f(x)|\le |f(a)|+|f(x)-f(a)|
+ \le |f(a)|+V_a^b(f)\le\|f\|.\qedhere
+\]
+\end{proof}
+\item \(f\in BV[a,b]\) и \(a<c<b\Rightarrow V_a^b(f)=V_a^c(f)+V_c^b(f)\).
+\begin{proof}
+Если \(\tau=\{a=x_0<\cdots<x_k=c<\cdots<x_n=b\}\), то
 \begin{align*}
  \sum_{i=1}^{n}|f(x_i)-f(x_{i-1})|
  &=\sum_{i=1}^{k}|f(x_i)-f(x_{i-1})|
- +\sum_{i=k+1}^{n}|f(x_i)-f(x_{i-1})|\\
- &\leqslant V_a^c(f)+V_c^b(f).
+   +\sum_{i=k+1}^{n}|f(x_i)-f(x_{i-1})|\\
+ &\le V_a^c(f)+V_c^b(f).
 \end{align*}
-Если разбиение не содержит $c$, его можно добавить: сумма от этого не
-уменьшится. Поэтому $V_a^b(f)\leqslant V_a^c(f)+V_c^b(f)$.
-Для обратной оценки при $\varepsilon>0$ выберем разбиение так, чтобы
+Если разбиение \(\tau\) не содержит \(c\), то её можно добавить.
+От этого сумма только увеличится.
 \[
- V_a^c(f)<\sum_{i=1}^{k}|f(x_i)-f(x_{i-1})|+\frac\varepsilon2,
- \qquad
- V_c^b(f)<\sum_{i=k+1}^{n}|f(x_i)-f(x_{i-1})|+\frac\varepsilon2.
+ \Rightarrow V_a^b(f)\le V_a^c(f)+V_c^b(f).
 \]
-Тогда
+Выберем \(\tau=\{a=x_0<\cdots<x_k=c<\cdots<x_n=b\}\):
+\(\forall\varepsilon>0\)
 \[
- V_a^c(f)+V_c^b(f)
- <\sum_{i=1}^{n}|f(x_i)-f(x_{i-1})|+\varepsilon
- \leqslant V_a^b(f)+\varepsilon.
+ V_a^c(f)<\sum_{i=1}^{k}|f(x_i)-f(x_{i-1})|+\frac{\varepsilon}{2}
+ \quad\text{и}\quad
+ V_c^b(f)<\sum_{i=k+1}^{n}|f(x_i)-f(x_{i-1})|+\frac{\varepsilon}{2}.
 \]
-Поскольку $\varepsilon>0$ произвольно, получаем требуемое равенство.
-
-\item Функция $V(x)=V_a^x(f)$ не убывает. Если $f$ непрерывна слева
-в $x\in(a,b]$, то и $V$ непрерывна слева в $x$.
-Действительно, выберем разбиение $\{a=x_0<\cdots<x_n=x\}$, для которого
 \[
- V_a^x(f)<\sum_{i=1}^{n}|f(x_i)-f(x_{i-1})|+\frac\varepsilon2.
+ V_a^c(f)+V_c^b(f)<\sum_{i=1}^{n}|f(x_i)-f(x_{i-1})|+\varepsilon
+ \le V_a^b(f)+\varepsilon \quad\forall\varepsilon>0 .
 \]
-Если $y$ достаточно близко к $x$ слева и лежит после $x_{n-1}$, то
-$|f(x)-f(y)|<\varepsilon/2$. Добавляя $y$ к разбиению, получаем
 \[
+ \Rightarrow V_a^b(f)\ge V_a^c(f)+V_c^b(f)
+ \quad\Rightarrow\quad V_a^b(f)=V_a^c(f)+V_c^b(f).\qedhere
+\]
+\end{proof}
+\item \(f\in BV[a,b]\Rightarrow V(x)=V_a^x(f)\) --- неубывающая функция,
+и если \(f(x)=f(x-0)\) непрерывна слева, то \(V(x)=V(x-0)\)
+тоже непрерывна слева \(\forall x\in[a,b]\).
+\begin{proof}
+Неубывание вытекает из определения.
+Докажем второе свойство: \(\exists f(x)=f(x-0),\ x\in[a,b]\),
+т.~е. \(f\) непрерывна слева. Выберем разбиение
+\(\tau=\{a=x_0<\cdots<x_{n-1}=y<x_n=x\}\) отрезка \([a,x]\).
+\(\forall\varepsilon>0\)
+\[
+ V_a^x(f)<\sum_{k=1}^{n}|f(x_k)-f(x_{k-1})|+\frac{\varepsilon}{2}
+ \quad\text{и}\quad |f(x)-f(y)|<\frac{\varepsilon}{2},
+\]
+\(y\in(x-\delta,x),\ \delta>0\) --- в силу непрерывности слева.
+\begin{align*}
  V(x)-V(y)
- <\sum_{i=1}^{n}|f(x_i)-f(x_{i-1})|+\frac\varepsilon2
-   -V(y)
- \leqslant |f(x)-f(y)|+\frac\varepsilon2<\varepsilon.
+ &\le V_a^x(f)-\sum_{k=1}^{n-1}|f(x_k)-f(x_{k-1})|\\
+ &<\underbrace{V_a^x(f)-\sum_{k=1}^{n}|f(x_k)-f(x_{k-1})|}_{<\,\varepsilon/2}
+      +\frac{\varepsilon}{2}<\varepsilon
+      \qquad\forall y\in(x-\delta,x).
+\end{align*}
+\(\Rightarrow\) функция \(V(x)\) непрерывна слева.
+% С. 58: первое строгое < может быть равенством.
+\end{proof}
+\item \emph{Разложение Жордана.} Если \(f\in BV[a,b]\), то \(\exists\)
+неубывающие функции \(\alpha,\beta\):
+\[
+ f(x)=\alpha(x)-\beta(x)+f(a),\qquad\text{где }\alpha(a)=\beta(a)=0 .
 \]
-Следовательно, $V$ непрерывна слева.
+\begin{proof}
+\[
+ \alpha(x):=\tfrac12\bigl(V(x)+f(x)-f(a)\bigr),\qquad
+ \beta(x):=\tfrac12\bigl(V(x)-f(x)+f(a)\bigr),\quad V(x)=V_a^x(f).
+\]
+\(\exists x>y\):
+\begin{align*}
+ \alpha(x)-\alpha(y)&=\tfrac12\bigl(V_y^x(f)+f(x)-f(y)\bigr)\ge0,\\
+ &\text{так как } |f(x)-f(y)|\le V_y^x(f)
+ \quad\Rightarrow\quad\alpha\uparrow .
+\end{align*}
+Аналогично \(\beta(x)-\beta(y)=\tfrac12(V_y^x(f)-f(x)+f(y))\ge0\)
+и \(\beta\uparrow\).
+% Исправление с. 59: исходная α=(V−f+f(a))/2, β=(V+f−f(a))/2.
+% Тогда получилось бы β−α=f−f(a); названия функций согласованы с теоремой.
+\end{proof}
 \end{enumerate}
-
-\begin{enumerate}[start=4]
-\item Разложение Жордана: существуют неубывающие \(\alpha,\beta\) с \(\alpha(a)=\beta(a)=0\), для которых \(f(x)=\alpha(x)-\beta(x)+f(a)\). Достаточно положить
-\end{enumerate}
-
-\[
-% ИСПРАВЛЕНО: фото 11 (с. 59). В рукописи определения α и β
-% переставлены относительно f=α−β+f(a); здесь они согласованы с этим равенством.
-\alpha(x)=\tfrac12(V(x)+f(x)-f(a)),\qquad
-\beta(x)=\tfrac12(V(x)-f(x)+f(a)).
-\]
-
-Для \(y<x\) имеем \(V(x)-V(y)=V_y^x(f)\ge|f(x)-f(y)|\), откуда
-
-\[
-\alpha(x)-\alpha(y)=\tfrac12(V_y^x(f)+f(x)-f(y))\ge0,
-\]
-
-\[
-\beta(x)-\beta(y)=\tfrac12(V_y^x(f)-f(x)+f(y))\ge0.
-\]
-
-Таким образом, обе функции не убывают. \(\square\)
 
 \subsection{Интеграл Римана--Стилтьеса}
-
 \begin{definition}
-Для \(f,F:[a,b]\to\mathbb R\), разбиения \(\tau=\{a=x_0<\cdots<x_n=b\}\) и меток \(\xi_k\in[x_{k-1},x_k]\) сумма Римана--Стилтьеса равна
+\(\exists\,\tau=\{a=x_0<x_1<\cdots<x_n=b\},\ f,F\colon[a,b]\to\mathbb R,\ 
+ \xi_k\in[x_{k-1},x_k]\).
 \[
-S_\tau(f,F,\xi)=\sum_{k=1}^nf(\xi_k)(F(x_k)-F(x_{k-1})).
+ S_\tau(f,F,\xi):=\sum_{k=1}^{n} f(\xi_k)\bigl(F(x_k)-F(x_{k-1})\bigr)
+ \quad\text{--- суммы Римана--Стилтьеса}.
 \]
-Если при \(d(\tau)=\max_k(x_k-x_{k-1})\to0\) эти суммы имеют общий конечный предел для произвольных меток, то он называется интегралом Римана--Стилтьеса:
-
 \[
-(R\text{-}S)\int_a^bf\,dF=\lim_{d(\tau)\to0}S_\tau(f,F,\xi).
+ (R\text{-}S)\int_a^b f\,dF:=\lim_{d(\tau)\to0}S_\tau(f,F,\xi)
+ \quad\text{--- интеграл Римана--Стилтьеса}.
 \]
+\(d(\tau)\) --- диаметр.
 \end{definition}
 
-\textbf{Свойства.} Все записываемые интегралы предполагаются существующими.
-\begin{enumerate}[start=1]
-\item Линейность по подынтегральной функции:
-\end{enumerate}
-
+\textbf{Свойства.}
+\begin{enumerate}
+\item Линейность.
 \[
-\int_a^b(f+g)\,dF=\int_a^bf\,dF+\int_a^bg\,dF,\qquad
-\int_a^b\lambda f\,dF=\lambda\int_a^bf\,dF.
+ \int_a^b(f+g)\,dF=\int_a^b f\,dF+\int_a^b g\,dF,\qquad
+ \int_a^b(\lambda f)\,dF=\lambda\int_a^b f\,dF .
 \]
-
-Действительно,
+\begin{proof}
+Следует из
 \[
- S_\tau(f+g,F,\xi)=S_\tau(f,F,\xi)+S_\tau(g,F,\xi),\qquad
- S_\tau(\lambda f,F,\xi)=\lambda S_\tau(f,F,\xi).
+ S_\tau(f+g,F,\xi)=S_\tau(f,F,\xi)+S_\tau(g,F,\xi)
+ \quad\Big|\ \lim_{d(\tau)\to0},
 \]
-Переход к пределу даёт оба равенства.
-\begin{enumerate}[start=2]
-\item Линейность по интегратору:
-\end{enumerate}
-
 \[
-\int_a^bf\,d(F+G)=\int_a^bf\,dF+\int_a^bf\,dG,
+ S_\tau(\lambda f,F,\xi)=\lambda S_\tau(f,F,\xi)
+ \quad\Big|\ \lim_{d(\tau)\to0}.\qedhere
 \]
-
-поскольку \(S_\tau(f,F+G,\xi)=S_\tau(f,F,\xi)+S_\tau(f,G,\xi)\).
-\begin{enumerate}[start=3]
-\item Аддитивность по промежутку: \(\int_a^bf\,dF=\int_a^cf\,dF+\int_c^bf\,dF\). Для доказательства берём разбиения, содержащие \(c\), и складываем суммы по частям.
-\item Интегрирование по частям:
-\end{enumerate}
-
+\end{proof}
+\item \(\displaystyle\int_a^b f\,d(F+G)=\int_a^b f\,dF+\int_a^b f\,dG\).
+\begin{proof}
 \[
-\int_a^bf\,dF+\int_a^bF\,df=f(b)F(b)-f(a)F(a).
+ S_\tau(f,F+G,\xi)=S_\tau(f,F,\xi)+S_\tau(f,G,\xi)
+ \quad\Big|\ \lim_{d(\tau)\to0}.\qedhere
 \]
-
-Для разбиения раскроем и перегруппируем сумму:
+\end{proof}
+\item \(\displaystyle\int_a^b f\,dF=\int_a^c f\,dF+\int_c^b f\,dF\), где \(a<c<b\).
+\begin{proof}
+\(\tau=\{a=x_0<\cdots<x_k=c<\cdots<x_n=b\}\).
+\end{proof}
+\item Формула интегрирования по частям.
+\[
+ \int_a^b f\,dF+\int_a^b F\,df=\bigl.f(x)\cdot F(x)\bigr|_a^b .
+\]
+Во всех свойствах все интегралы должны существовать.
+\begin{proof}
 \begin{align*}
  S_\tau(f,F,\xi)
- &=\sum_{k=1}^n f(\xi_k)F(x_k)
-   -\sum_{k=1}^n f(\xi_k)F(x_{k-1})\\
- &=\sum_{k=1}^{n-1}F(x_k)\bigl(f(\xi_k)-f(\xi_{k+1})\bigr)
-   +f(\xi_n)F(b)-f(\xi_1)F(a).
+ &=\sum_{k=1}^{n} f(\xi_k)F(x_k)-\sum_{k=1}^{n}f(\xi_k)F(x_{k-1})\\
+ &=\sum_{k=1}^{n-1} F(x_k)\bigl(f(\xi_k)-f(\xi_{k+1})\bigr)
+    +f(\xi_n)F(x_n)-f(\xi_1)F(x_0).
 \end{align*}
-Для разбиений с $n\geqslant2$ выбираем $\xi_1=a$, $\xi_n=b$,
-а остальные метки --- внутри соответствующих промежутков. Тогда
+Поскольку \(\xi_k\) произвольные, то считаем \(\xi_n=b,\ \xi_1=a\). Тогда
 \[
- S_\tau(f,F,\xi)=f(b)F(b)-f(a)F(a)
- -\sum_{k=1}^{n-1}F(x_k)(f(\xi_{k+1})-f(\xi_k)).
+ S_\tau(f,F,\xi)=-S_{\tau'}(F,f,\eta)+\bigl.f(x)F(x)\bigr|_a^b ,
 \]
-
-Последняя сумма является суммой для \(\int_a^bF\,df\) по разбиению \(\tau'=\{a=\xi_1<\cdots<\xi_n=b\}\), причём \(x_k\in[\xi_k,\xi_{k+1}]\) и \(d(\tau')\le2d(\tau)\). Переходим к пределу. \(\square\)
+где \(\eta=\{x_k\}_{k=1}^{n-1}\) и
+\(\tau'=\{a=\xi_1\le\xi_2\le\cdots\le\xi_n=b\}\).
+Если \(d(\tau)\to0\), то \(d(\tau')\to0\).
+И, переходя к \(\lim_{d(\tau)\to0}\), получим нужную формулу.
+% С. 60: у нового разбиения n−1 интервалов, поэтому у η n−1 меток.
+\end{proof}
+\end{enumerate}
 
 \subsection{Интеграл Лебега--Стилтьеса}
-
 \begin{definition}
-Пусть \(F\in BV[a,b]\), \(F=\alpha-\beta+F(a)\) --- разложение Жордана с \(\alpha(a)=\beta(a)=0\). Продолжаем \(\alpha,\beta\) нулём при \(x\le a\) и постоянными значениями \(\alpha(b),\beta(b)\) при \(x\ge b\). Пусть \(\mu_\alpha,\mu_\beta\) --- соответствующие меры Лебега--Стилтьеса. На \(\mathcal M_F=\mathcal M_\alpha\cap\mathcal M_\beta\) задаётся конечная знакопеременная мера \(\mu_F=\mu_\alpha-\mu_\beta\). Для функции, интегрируемой по обеим мерам, полагаем
+\(\exists\, f,F\colon[a,b]\to\mathbb R,\ F\in BV[a,b]\),
+\(F(x)=\alpha(x)-\beta(x)+F(a)\) --- разложение Жордана, где \(\alpha,\beta\)
+не убывают, \(\alpha(a)=\beta(a)=0\).
+
+\(\exists\,\alpha(x)=\beta(x)=0\), если \(x\le a\);
+\(\exists\,\alpha(x)=\alpha(b),\ \beta(x)=\beta(b)\), если \(x\ge b\).
+
+\(\exists\,\mu_\alpha\) и \(\mu_\beta\) --- меры Лебега--Стилтьеса на
+\(\sigma\)-алгебрах \(\mathcal M_\alpha\) и \(\mathcal M_\beta\).
+\(\mu_F:=\mu_\alpha-\mu_\beta\) --- \(\sigma\)-аддитивная функция множества
+на \(\sigma\)-алгебре \(\mathcal M_F:=\mathcal M_\alpha\cap\mathcal M_\beta\).
 \[
-(L\text{-}S)\int_a^bf\,d\mu_F
-=(L)\int_a^bf\,d\mu_\alpha-(L)\int_a^bf\,d\mu_\beta.
+ (L\text{-}S)\int_a^b f\,d\mu_F
+ :=(L)\int_a^b f\,d\mu_\alpha-(L)\int_a^b f\,d\mu_\beta
+ \quad\text{--- интеграл Лебега--Стилтьеса}.
 \]
 \end{definition}
 
 \begin{theorem}[О равенстве интегралов Стилтьеса]
-Если \(f\in C[a,b]\), \(F\in BV[a,b]\) и \(F(x)=F(x-0)\) при всех \(x\in(a,b]\), то
+\(\exists f\in C[a,b],\ F\in BV[a,b]\) и \(F(x)=F(x-0)\ \forall x\in(a,b]\)
+(непрерывна слева). Тогда
 \[
-(R\text{-}S)\int_a^bf\,dF=(L\text{-}S)\int_a^bf\,d\mu_F.
+ (R\text{-}S)\int_a^b f\,dF=(L\text{-}S)\int_a^b f\,d\mu_F .
 \]
+Существует интеграл \((R\text{-}S)\int_a^b f\,dF\), и он равен
+\((L\text{-}S)\int_a^b f\,d\mu_F\).
 \end{theorem}
-
 \begin{proof}
-По свойству 3 функция вариации непрерывна слева, поэтому и канонические \(\alpha,\beta\) непрерывны слева. Достаточно доказать результат для \(F=\alpha\), где \(\alpha\) не убывает и \(\alpha(a)=0\).
-
-Для разбиения и произвольных меток определим \(f_\tau(x)=f(\xi_k)\) на \([x_{k-1},x_k)\) при \(k<n\), а на последней части \([x_{n-1},b]\) --- значением \(f(\xi_n)\). По непрерывности \(\alpha\) слева
-
+\(\tau=\{a=x_0<x_1<\cdots<x_n=b\},\quad\xi_k\in[x_{k-1},x_k]\).
 \[
-\mu_\alpha([x_{k-1},x_k))=\alpha(x_k)-\alpha(x_{k-1}).
+ \begin{cases}
+ f_n(x):=f(\xi_k),&\text{если }x\in[x_{k-1},x_k),\quad k=\overline{1,n-1},\\
+ f_n(x):=f(\xi_n),&\text{если }x\in[x_{n-1},b].
+ \end{cases}
 \]
-
-Для последней части включение точки \(b\) не меняет меру: продолжение постоянно справа, а \(\alpha\) непрерывна слева в \(b\), поэтому \(\mu_\alpha(\{b\})=0\). Следовательно,
-
+Без ограничения общности считаем, что \(F(x)=\alpha(x)\),
+\(\alpha\) не убывает, \(\alpha(a)=0\)
+(поскольку \(F(x)\) представляется как разность неубывающих функций).
 \[
-(L)\int_a^bf_\tau\,d\mu_\alpha=S_\tau(f,\alpha,\xi).
+ (L\text{-}S)\int_a^b f\,d\mu_\alpha
+ =\lim_{n\to\infty}(L\text{-}S)\int_a^b f_n\,d\mu_\alpha ,
+ \qquad\text{так как } f_n\to f(x),\quad d(\tau)\to0,
 \]
-
-По равномерной непрерывности \(f\) имеем \(\|f_\tau-f\|\to0\) при \(d(\tau)\to0\), независимо от меток. Так как \(\mu_\alpha([a,b])<\infty\),
-
 \[
-\left|\int_a^b(f_\tau-f)\,d\mu_\alpha\right|
-\le\|f_\tau-f\|\,\mu_\alpha([a,b])\longrightarrow0.
+ =\lim_{n\to\infty} S_\tau(f,\alpha,\xi)=(R\text{-}S)\int_a^b f\,d\alpha .
 \]
-
-Поэтому суммы Римана--Стилтьеса имеют требуемый общий предел. Аналогично для \(\beta\); вычитаем два равенства.
+Аналогично \(\displaystyle (L\text{-}S)\int_a^b f\,d\mu_\beta
+ =(R\text{-}S)\int_a^b f\,d\beta\).
 \end{proof}

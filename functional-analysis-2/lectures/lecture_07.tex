@@ -1,214 +1,218 @@
 % !TeX root = ../main.tex
-% Источник: с. 25–29 PDF.
+% Источник: ФА_261205_121912.pdf, с. 25–29.
 \section{Лекция 7. Измеримые функции и теорема Егорова}
 
 \subsection{Следствия из теоремы о продолжении меры}
+$m\colon\sigma\to\mathbb R_+$ --- $\sigma$-аддитивная мера на полукольце $\sigma$,
+$\mu^*$ --- соответствующая внешняя мера, $\mathcal M$ --- система всех измеримых множеств
+и $\mu:=\mu^*|_{\mathcal M}$ называется \emph{продолжением меры $m$ по Лебегу}.
+\begin{corollary}
+$\exists\mathcal B(\sigma)$ --- минимальное $\sigma$-кольцо, содержащее $\sigma$.
+Тогда $\mathcal B(\sigma)\subset\mathcal M$.
+\end{corollary}
+\begin{corollary}
+$\exists X$ --- единица полукольца $\sigma$.
+Если $X=\bigcup_{n=1}^{\infty} B_n$, $B_n\in\sigma$, то $X$ --- единица
+$\mathcal M\Rightarrow\mathcal M$ является $\sigma$-алгеброй.
+\end{corollary}
+\begin{corollary}
+Мера $\mu=\mu^*|_{\mathcal M}$ является полной, то есть
+\[
+ \forall A\in\mathcal M,\quad\mu(A)=0
+ \Rightarrow\forall B\subset A\quad B\in\mathcal M,\quad\mu(B)=0.
+\]
+\end{corollary}
+$\mu^*(A)=0$, то $A\in\mathcal M$ и $\forall B\subset A$, $B\in\mathcal M$.
 
-Пусть \(\mu=\mu^*|_{\mathcal M}\) --- продолжение по Лебегу счётно аддитивной меры \(m\) на
-полукольце \(\sigma\).
-
-\begin{enumerate}[start=1]
-\item Минимальное \(\sigma\)-кольцо \(\mathcal B(\sigma)\), содержащее \(\sigma\), содержится в
-\(\mathcal M\).
-\item Если \(X=\bigcup_iB_i\), где \(B_i\in\sigma\), то \(X\in\mathcal M\), поэтому \(\mathcal M\)
---- \(\sigma\)-алгебра.
-\item Мера \(\mu\) полна: если \(A\in\mathcal M\) и \(\mu(A)=0\), то каждое \(B\subset A\) измеримо
-и \(\mu(B)=0\). Действительно, внешняя мера \(B\) равна нулю, и в определении измеримости его можно
-приближать пустым множеством.
-\end{enumerate}
-
-% Источник: с. 26–27.
 \subsection{Измеримые функции}
 
 \begin{definition}
-Измеримое пространство \((X,\Sigma)\) --- множество с заданной \(\sigma\)-алгеброй \(\Sigma\),
-содержащей \(X\). Отображение \(f:(X_1,\Sigma_1)\to(X_2,\Sigma_2)\) измеримо, если
-\(f^{-1}(A)\in\Sigma_1\) для каждого \(A\in\Sigma_2\).
+$(X,\Sigma)$ называется \emph{измеримым пространством}, если $\Sigma$ является
+$\sigma$-алгеброй с единицей $X$.
+$\exists(X_1,\Sigma_1)$ и $(X_2,\Sigma_2)$ --- измеримые пространства.
+$f\colon X_1\to X_2$ называется \emph{измеримым}, если
+\[
+ \forall A\in\Sigma_2\Rightarrow f^{-1}(A)\in\Sigma_1.
+\]
+Если $A\in\Sigma$, то $A$ называется измеримым множеством в $(X,\Sigma)$.
 \end{definition}
-
 \begin{example}
-Борелевская \(\sigma\)-алгебра \(\mathcal B\) на \(\mathbb R\) порождена открытыми промежутками.
-Измеримые отображения \((\mathbb R,\mathcal B)\to(\mathbb R,\mathcal B)\) называются борелевскими
-функциями.
+$\exists\mathcal B$ --- минимальная $\sigma$-алгебра, содержащая все промежутки
+$\{a,b\}\subset\mathbb R$, $a<b$. $\mathcal B$ называется \emph{борелевской $\sigma$-алгеброй}.
+Функция $f\colon\mathbb R\to\mathbb R$ называется \emph{борелевской}, если
+$f$ --- измеримое отображение измеримых пространств $(\mathbb R,\mathcal B)$.
 \end{example}
-
 \begin{definition}
-Вещественная функция \(f:X\to\mathbb R\) измерима, если она измерима как отображение
-\((X,\Sigma)\to(\mathbb R,\mathcal B)\).
+$(X,\Sigma)$ --- измеримое пространство, функция $f\colon X\to\mathbb R$ называется
+\emph{измеримой}, если $f$ --- измеримое отображение $(X,\Sigma)$ и $(\mathbb R,\mathcal B)$,
+то есть $\forall B\in\mathcal B\Rightarrow f^{-1}(B)\in\Sigma$.
 \end{definition}
-
 \begin{lemma}
-Для функции \(f:X\to\mathbb R\) равносильны следующие четыре условия, каждое из которых требуется
-для всех \(c\in\mathbb R\):
-\begin{enumerate}[start=1]
-\item \(\{x:f(x)>c\}\in\Sigma\);
-\item \(\{x:f(x)\ge c\}\in\Sigma\);
-\item \(\{x:f(x)<c\}\in\Sigma\);
-\item \(\{x:f(x)\le c\}\in\Sigma\). Эти множества в конспекте называются множествами Лебега функции.
+$\exists f\colon X\to\mathbb R$. Тогда следующие условия эквивалентны:
+\begin{enumerate}
+\item $\forall c\in\mathbb R\quad f^{-1}(c,\infty):=\{x\mid f(x)>c\}\in\Sigma$;
+\item $\forall c\in\mathbb R\quad f^{-1}[c,\infty):=\{x\mid f(x)\geqslant c\}\in\Sigma$;
+\item $\forall c\in\mathbb R\quad f^{-1}(-\infty,c):=\{x\mid f(x)<c\}\in\Sigma$;
+\item $\forall c\in\mathbb R\quad f^{-1}(-\infty,c]:=\{x\mid f(x)\leqslant c\}\in\Sigma$.
 \end{enumerate}
+Множества Лебега функции $f$.
 \end{lemma}
-
 \begin{proof}
-Для переходов \(1\Rightarrow\allowbreak 2\Rightarrow\allowbreak 3\Rightarrow\allowbreak
-4\Rightarrow\allowbreak 1\) используем
-
-\[
-\begin{aligned}
-\{f\ge c\}&=\bigcap_{n\ge1}\{f>c-1/n\},\\
-\{f<c\}&=X\setminus\{f\ge c\},\\
-\{f\le c\}&=\bigcap_{n\ge1}\{f<c+1/n\},\\
-\{f>c\}&=X\setminus\{f\le c\}.
-\end{aligned}
-\]
+\begin{align*}
+ 1)\Rightarrow 2)\quad&\text{так как } f^{-1}[c,\infty)=
+             \bigcap_{n=1}^{\infty}f^{-1}(c-1/n,\infty);\\
+ 2)\Rightarrow 3)\quad&\text{так как } f^{-1}(-\infty,c)=X\setminus f^{-1}[c,\infty);\\
+ 3)\Rightarrow 4)\quad&\text{так как } f^{-1}(-\infty,c]=
+             \bigcap_{n=1}^{\infty}f^{-1}(-\infty,c+1/n);\\
+ 4)\Rightarrow 1)\quad&\text{так как } f^{-1}(c,\infty)=X\setminus f^{-1}(-\infty,c].\qedhere
+\end{align*}
+% С. 26: в последней строке рукописи правая скобка выглядит круглой;
+% противоположное к (c,∞) множество содержит c.
 \end{proof}
-
-\begin{theorem}[Критерий измеримости]
-Функция \(f:X\to\mathbb R\) измерима тогда и только тогда, когда \(\{f>c\}\in\Sigma\) при каждом
-\(c\in\mathbb R\).
+\begin{theorem}[Критерий измеримости функции]
+$(X,\Sigma)$ --- измеримое пространство. Функция $f\colon X\to\mathbb R$ является измеримой
+$\Leftrightarrow\forall c\in\mathbb R\ f^{-1}(c,\infty)\in\Sigma$.
 \end{theorem}
-
 \begin{proof}
-Необходимость следует из борелевской измеримости лучей. Для достаточности положим \(\mathcal
-A=\{B\subset\mathbb R:f^{-1}(B)\in\Sigma\}\). Прообраз сохраняет объединения, разности и счётные
-объединения, причём \(f^{-1}(\mathbb R)=X\). Поэтому \(\mathcal A\) --- \(\sigma\)-алгебра. По лемме
-она содержит все открытые интервалы \((a,b)\), поскольку \(f^{-1}((a,b))=\{f>a\}\cap\{f<b\}\).
-Значит, \(\mathcal B\subset\mathcal A\).
+$(\Rightarrow)$ $(c,\infty)=\bigcup_{n=1}^{\infty}(c,c+n)\in\mathcal B
+\Rightarrow f^{-1}(c,\infty)\in\Sigma$.
+
+$(\Leftarrow)$ $\mathcal A=\{A\subset\mathbb R\mid f^{-1}(A)\in\Sigma\}$.
+Так как $f^{-1}\{a,b\}=f^{-1}(-\infty,b)\cap f^{-1}\{a,\infty)\in\Sigma$,
+то $\mathcal A\ni\{a,b\}$.
+% С. 27: фигурные скобки обозначают произвольный тип концов промежутка.
+Докажем, что $\mathcal A$ --- $\sigma$-алгебра.
+$\forall A,B,A_i\in\mathcal A$
+\begin{gather*}
+ \Rightarrow f^{-1}(A\cup B)=f^{-1}(A)\cup f^{-1}(B)\in\Sigma,\\
+ f^{-1}(A\setminus B)=f^{-1}(A)\setminus f^{-1}(B)\in\Sigma
+ \quad\text{и}\quad
+ f^{-1}\Bigl(\bigcup_{i=1}^{\infty}A_i\Bigr)
+ =\bigcup_{i=1}^{\infty}f^{-1}(A_i)\in\Sigma.\\
+ f^{-1}(\mathbb R)=X\Rightarrow\mathcal A\text{ --- $\sigma$-алгебра}
+ \Rightarrow\mathcal B\subset\mathcal A.\qedhere
+\end{gather*}
 \end{proof}
 
-% Источник: с. 27–28.
 \subsection{Свойства измеримых функций}
-
-\begin{enumerate}[start=1]
-\item Если \(f,g\) измеримы, то измеримы \(f+g\), \(fg\), \(|f|\) и \(f/g\) при \(g\ne0\). В более
-общем виде, если \(F:\Omega\to\mathbb R\) непрерывна на открытом \(\Omega\subset\mathbb R^2\) и
-\((f(x),g(x))\in\Omega\), то \(h(x)=F(f(x),g(x))\) измерима. Действительно, открытое множество
-\(F^{-1}((c,\infty))\) является счётным объединением открытых прямоугольников, поэтому
-\end{enumerate}
-
+\begin{enumerate}
+\item Если $f,g\colon X\to\mathbb R$ измеримы, то $f+g$, $fg$, $f/g$ ($g\ne0$), $|f|$
+являются измеримыми функциями.
+$F\colon\Omega\to\mathbb R$ --- непрерывная функция, где $\Omega\subset\mathbb R^2$ ---
+открытое множество.
 \[
-\{h>c\}=\bigcup_n\bigl(f^{-1}((a_n,b_n))\cap g^{-1}((c_n,d_n))\bigr)\in\Sigma.
+ F^{-1}(c,\infty)=\bigcup_{i=1}^{\infty}(a_i,b_i)\times(c_i,d_i).
 \]
-
-\begin{enumerate}[start=2]
-\item Для последовательности измеримых функций измеримы \(\sup_nf_n\), \(\inf_nf_n\),
-\(\varlimsup_nf_n\), \(\varliminf_nf_n\), если они конечнозначны. Это следует из
-\end{enumerate}
-
+$\exists h(x)=F(f(x),g(x))$, такие, что $(f(x),g(x))\in\Omega$.
 \[
-\begin{gathered}
-\{\sup_nf_n>c\}=\bigcup_n\{f_n>c\},\qquad
-\{\inf_nf_n<c\}=\bigcup_n\{f_n<c\},\\
-\varlimsup_nf_n=\inf_n\sup_{m\ge n}f_m,\qquad
-\varliminf_nf_n=\sup_n\inf_{m\ge n}f_m.
-\end{gathered}
+ h^{-1}(c,\infty)=\bigcup_{i=1}^{\infty}
+ \bigl(f^{-1}(a_i,b_i)\cap g^{-1}(c_i,d_i)\bigr)\in\Sigma.
 \]
-
-Те же формулы определяют измеримость расширенных вещественных функций.
-
+\item $\exists f_n\colon X\to\mathbb R$ измеримые, где $n\in\mathbb N$.
+Тогда функции
+\[
+ f(x)=\sup_n f_n(x),\quad g(x)=\inf_n f_n(x),\quad
+ F(x)=\varlimsup_{n\to\infty}f_n(x),\quad G(x)=\varliminf_{n\to\infty}f_n(x)
+\]
+являются измеримыми, если принимают конечные значения.
+\begin{gather*}
+ f^{-1}(c,\infty)=\bigcup_{n=1}^{\infty}f_n^{-1}(c,\infty),\qquad
+ g^{-1}(-\infty,c)=\bigcup_{n=1}^{\infty}f_n^{-1}(-\infty,c),\\
+ F(x)=\inf_{m\geqslant1}\sup_{n\geqslant m}f_n(x),\qquad
+ G(x)=\sup_{m\geqslant1}\inf_{n\geqslant m}f_n(x).
+\end{gather*}
+\end{enumerate}
 \begin{definition}
-Простая функция принимает конечное число значений \(c_1,\ldots,c_s\). При \(A_i=f^{-1}(\{c_i\})\)
+$f\colon X\to\mathbb R$ называется \emph{простой}, если $f(X)=\{c_1,\ldots,c_n\}$.
+$\exists A_i=f^{-1}\{c_i\}$, где $i=\overline{1,n}$.
 \[
-f=\sum_{i=1}^sc_i\chi_{A_i},\qquad X=\bigsqcup_iA_i,\qquad
-\chi_A(x)=\begin{cases}1,&x\in A,\\0,&x\notin A.\end{cases}
+ \chi_{A_i}(x)=\begin{cases}1,&x\in A_i,\\0,&x\notin A_i.\end{cases}
 \]
+Тогда $f(x)=\sum_{i=1}^{n}c_i\chi_{A_i}(x)$, $X=\bigsqcup_{i=1}^{n}A_i$.
+Простая функция $f$ измерима $\Leftrightarrow A_i\in\Sigma$, $i=\overline{1,n}$.
 \end{definition}
-
-Она измерима тогда и только тогда, когда все \(A_i\) измеримы.
-
 \begin{enumerate}[start=3]
-\item Каждая измеримая функция является поточечным пределом простых измеримых функций. Для
-неотрицательной функции приближение можно выбрать монотонно возрастающим; для ограниченной функции
---- равномерным.
-\end{enumerate}
-
+\item $\exists f\colon X\to\mathbb R$ --- измеримая функция.
+Тогда $\exists f_n\colon X\to\mathbb R$ --- простые измеримые функции, такие, что
+$f_n(x)\to f(x)$, $\forall x\in X$.
+Если $\forall x\in X\ f(x)\geqslant0$, то $\forall x\in X\ f_n(x)\uparrow f(x)$.
+Если $|f(x)|\leqslant C$ $\forall x\in X$, то $f_n\rightrightarrows f$ на $X$.
 \begin{proof}
-Пусть \(f\ge0\). Определим
-
+$\exists f(x)\geqslant0$ $\forall x\in X$.
+\begin{gather*}
+ f_n(x)=\sum_{i=1}^{n2^n}\frac{i-1}{2^n}\chi_{A_i^{(n)}}(x)+n\chi_{A^{(n)}}(x),
+ \qquad A_i^{(n)}=\left\{x\ \middle|\ \frac{i-1}{2^n}\leqslant f(x)<\frac{i}{2^n}\right\},\\
+ A^{(n)}=\{x\mid f(x)\geqslant n\},\qquad i=1,2,\ldots,n2^n,\quad n\in\mathbb N,
+ \qquad X=\bigsqcup_{i=1}^{n2^n}A_i^{(n)}\sqcup A^{(n)}.
+\end{gather*}
+% С. 28: в коэффициенте написано (i−n)/2^n; исправлено по левой границе A_i.
+$\forall x\in X$: $f_n(x)\to f(x)$, так как $|f_n(x)-f(x)|<1/2^n$, если $f(x)<n$.
+Если $f(x)\leqslant C$ $\forall x\in X$, то $\forall n>C$ $\forall x\in X$
+$|f_n(x)-f(x)|<1/2^n$.
 \[
-\begin{aligned}
-% ИСПРАВЛЕНО: с. 28. Коэффициент (i-n)/2^n заменён на (i-1)/2^n:
-% это нижний конец соответствующего двоичного промежутка.
-A_i^{(n)}&=\{x:(i-1)/2^n\le f(x)<i/2^n\},\quad1\le i\le n2^n,\\
-A^{(n)}&=\{x:f(x)\ge n\},\\
-f_n&=\sum_{i=1}^{n2^n}\frac{i-1}{2^n}\chi_{A_i^{(n)}}+n\chi_{A^{(n)}}.
-\end{aligned}
+ A_i^{(n)}=A_{2i-1}^{(n+1)}\sqcup A_{2i}^{(n+1)},\qquad
+ f_n(x)\leqslant f_{n+1}(x)\quad\forall x\in X.
 \]
-
-Эти множества образуют разбиение \(X\). При \(f(x)<n\) имеем \(0\le f(x)-f_n(x)<2^{-n}\), поэтому
-\(f_n(x)\to f(x)\). Двоичная сетка измельчается, а уровень отсечения растёт, откуда $f_n\leqslant
-f_{n+1}$.
-В терминах разбиений каждый двоичный промежуток делится пополам:
-\[
-    A_i^{(n)}=A_{2i-1}^{(n+1)}\sqcup A_{2i}^{(n+1)}.
-\]
-% В этой формуле i≤n2^n: оба дочерних промежутка лежат ниже уровня n,
-% поэтому принадлежат разбиению следующего шага.
-Если \(f\le C\), оценка ошибки равномерна при \(n>C\).
-
-В общем случае $f\colon X\to\mathbb R$ представим
-\[
-    f(x)=f_+(x)-f_-(x),\qquad
-    f_\pm(x)=\max\{\pm f(x),0\}\geqslant0.
-\]
-Пусть $f_n^+\to f_+$ и $f_n^-\to f_-$ --- простые измеримые
-приближения, построенные выше. Тогда
-\[
-    f_n(x)=f_n^+(x)-f_n^-(x)\longrightarrow f(x)
-    \qquad\forall x\in X.
-\]
-Если $|f(x)|\leqslant C$ для всех $x\in X$, то сходимость равномерна.
-% ИСПРАВЛЕНО: с. 28, условие |f|≤0 заменено на |f|≤C.
+$f\colon X\to\mathbb R$, $f(x)=f_+(x)-f_-(x)$, где
+$f_{\pm}(x)=\max\{\pm f(x),0\}\geqslant0$.
+$\exists f_n(x)=f_{n+}(x)-f_{n-}(x)$, тогда $f_n(x)\to f(x)$, $\forall x\in X$.
+Если $|f(x)|\leqslant C\Rightarrow f_n\rightrightarrows f$ на $X$.
+% С. 28: в последней строке «|f(x)|≤0»; в формулировке и вычислении выше стоит C.
 \end{proof}
-
-% Источник: с. 28–29.
-\subsection{Почти всюду и почти равномерно}
-
-\begin{definition}
-Пространство с мерой \((X,\Sigma,\mu)\) состоит из множества, \(\sigma\)-алгебры и счётно аддитивной
-меры \(\mu:\Sigma\to[0,\infty]\).
-\end{definition}
-
-Функции \(f,g\) эквивалентны, если существует измеримое множество \(A\) меры нуль, вне которого
-\(f=g\). Обозначение: \(f\sim g\).
-
-\begin{enumerate}[start=4]
-\item
-% УСЛОВИЕ: с. 28. Полнота меры явно записана и в рукописи.
-Если мера полна, \(f\) измерима и \(f\sim g\), то \(g\) измерима. Множество расхождения содержится в
-измеримом множестве меры нуль, поэтому по полноте оно измеримо. Вне него функции совпадают, а внутри
-любое подмножество измеримо; следовательно, множества уровней \(g\) измеримы.
 \end{enumerate}
 
+\subsection{Почти всюду и почти равномерно}
 \begin{definition}
-Сходимость \(f_n\to f\) почти всюду означает, что она выполняется вне одного измеримого множества
-меры нуль. Сходимость почти равномерно означает: для каждого \(\varepsilon>0\) существует
-\(A\in\Sigma\), \(\mu(A)<\varepsilon\), такое что \(f_n\rightrightarrows f\) на \(X\setminus A\).
+$(X,\Sigma,\mu)$ --- измеримое пространство с мерой $\mu$, если $\Sigma$ ---
+$\sigma$-алгебра с единицей $X$ и $\mu\colon\Sigma\to\overline{\mathbb R}_+$ ---
+$\sigma$-аддитивная мера. $A\in\Sigma$ называется измеримым в пространстве $(X,\Sigma,\mu)$.
+
+Функции $f,g\colon X\to\mathbb R$ называются \emph{эквивалентными}, $f\sim g$, если
+$\exists A\in\Sigma$, $\mu(A)=0$, такое, что $f(x)=g(x)$ $\forall x\in X\setminus A$,
+то есть $f|_{X\setminus A}=g|_{X\setminus A}$.
 \end{definition}
+\begin{enumerate}[start=4]
+\item $\exists$ мера $\mu$ полная. Тогда, если $f\sim g$ и $f$ измерима, то $g$ измерима.
+\begin{proof}
+$A=\{x\mid f(x)\ne g(x)\}$. По условию $\mu(A)=0$, $A\in\Sigma$.
+$B=X\setminus A$ измеримо.
+$f|_B=g|_B\Rightarrow g$ измерима на $B$.
+Так как $\mu$ полная, то $\forall C\subset A\Rightarrow C\in\Sigma$
+$\Rightarrow g|_A$ измерима. $g=g\cdot\chi_A+g\cdot\chi_B$ --- измеримая функция.
+\end{proof}
+\end{enumerate}
+\begin{definition}
+$\exists f,f_n\colon X\to\mathbb R$. $f_n\to f$ п.\,в. (сходится почти всюду), если
+$\exists A\in\Sigma$, $\mu(A)=0$: $\forall x\in X\setminus A\ f_n(x)\to f(x)$.
 
+$f_n\to f$ п.\,р. (сходится почти равномерно), если
+$\forall\varepsilon>0$ $\exists A\in\Sigma$, $\mu(A)<\varepsilon$,
+такое, что $f_n\rightrightarrows f$ на $X\setminus A$.
+\end{definition}
 \begin{theorem}[Егорова]
-Для измеримых вещественных функций на пространстве конечной меры сходимость почти всюду равносильна
-сходимости почти равномерно.
+$\exists f,f_n\colon X\to\mathbb R$ измеримые и $\mu(X)<\infty$.
+Тогда $f_n\to f$ п.\,в. $\Leftrightarrow f_n\to f$ п.\,р.
 \end{theorem}
-
-\begin{proof}[Доказательство необходимости]
-% УТОЧНЕНО: с. 29. В B_n^{(k)} явно сохранена зависимость от k.
-Для каждого \(k\in\mathbb N\) положим
-
+\begin{proof}
+$k\in\mathbb N$, $B_n=\bigcup_{i=n}^{\infty}\{x\mid |f_i(x)-f(x)|\geqslant1/k\}$.
+$B_1\supset B_2\supset\ldots$, $C=\bigcap_{n=1}^{\infty}B_n$.
+Так как $B_n\in\Sigma\Rightarrow C\in\Sigma$.
 \[
-B_n^{(k)}=\bigcup_{i=n}^{\infty}\{x:|f_i(x)-f(x)|\ge1/k\}.
+ C\subset A\ (=\{x\mid f_n(x)\not\to f(x)\}),\qquad \mu(A)=0.
 \]
+Если $x\notin A$, то $\exists n$ $\forall i\geqslant n\ |f_i(x)-f(x)|<1/k
+\Rightarrow x\notin B_n\Rightarrow x\notin C$.
 
-При фиксированном \(k\) множества убывают, а их пересечение содержится в множестве, где сходимости
-нет. По непрерывности меры сверху \(\mu(B_n^{(k)})\to0\). Выбираем \(n_k\), чтобы
-\(\mu(B_{n_k}^{(k)})<\varepsilon/2^k\), и полагаем \(B=\bigcup_kB_{n_k}^{(k)}\). Тогда
-\(\mu(B)<\varepsilon\). Имеем
+По свойству непрерывности меры сверху $\lim_{n\to\infty}\mu(B_n)=0$,
+так как $C=\bigcap_{n=1}^{\infty}B_n$, $C\subset A\Rightarrow\mu(C)=0$.
+$\exists\{n_k\}$ такие, что $\mu(B_{n_k})<\varepsilon/2^k$,
+$B=\bigcup_{k=1}^{\infty}B_{n_k}$.
 \[
-    \mu(B)\leqslant\sum_{k=1}^{\infty}\mu(B_{n_k}^{(k)})
-        <\sum_{k=1}^{\infty}\frac{\varepsilon}{2^k}=\varepsilon.
+ \mu(B)\leqslant\sum_{k=1}^{\infty}\mu(B_{n_k})
+ <\sum_{k=1}^{\infty}\frac{\varepsilon}{2^k}=\varepsilon.
 \]
-Если $x\notin B$, то
-\[
-    \forall k\quad\forall i\geqslant n_k\qquad
-    |f_i(x)-f(x)|<\frac1k.
-\] Это равномерная сходимость на \(X\setminus B\). Обратное направление продолжается в следующей лекции.
+Докажем, что сходимость равномерная $\forall x\in X\setminus B$.
+Если $x\notin B$, то $x\notin B_{n_k}$ $\forall k\Rightarrow\forall i\geqslant n_k$
+$|f_i(x)-f(x)|<1/k\Rightarrow f_n\rightrightarrows f$ на $X\setminus B$.
+% С. 29: зависимость B_n от k в рукописи оставлена неявной.
 \end{proof}

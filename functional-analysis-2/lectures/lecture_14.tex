@@ -3,215 +3,244 @@
 \section{Лекция 14. Евклидовы и гильбертовы пространства}
 
 \begin{definition}
-Пусть $E$ --- линейное пространство над полем $\mathbb F=\mathbb R$ или
-$\mathbb C$. Функция $q\colon E\times E\to\mathbb F$ называется скалярным
-произведением и обозначается $\langle x,y\rangle=q(x,y)$, если
+Пусть $E$ --- линейное пространство над полем $\mathbb F=\mathbb R$ или $\mathbb C$.
+Функция $q\colon E\times E\to\mathbb F$ называется скалярным произведением
+и обозначается $\langle x,y\rangle\coloneqq q(x,y)$, $\forall x,y\in E$, если
 \begin{enumerate}
 \item $\langle x,y\rangle=\overline{\langle y,x\rangle}$;
-\item $\langle\lambda_1x_1+\lambda_2x_2,y\rangle
-=\lambda_1\langle x_1,y\rangle+\lambda_2\langle x_2,y\rangle$;
-\item $\langle x,x\rangle\geqslant0$, причём
-$\langle x,x\rangle=0\Longleftrightarrow x=0$.
+\item $\langle\lambda_1 x_1+\lambda_2 x_2,y\rangle
+ =\lambda_1\langle x_1,y\rangle+\lambda_2\langle x_2,y\rangle$,
+ где $\lambda_1,\lambda_2\in\mathbb F$;
+\item $\langle x,x\rangle\geqslant0$ и
+ $\langle x,x\rangle=0\iff x=0$.
 \end{enumerate}
-Полагаем $\|x\|=\sqrt{\langle x,x\rangle}$ и $\rho(x,y)=\|x-y\|$;
-это евклидовы норма и метрика. Пространство $(E,\langle\cdot,\cdot\rangle)$
-называется евклидовым.
+$\|x\|\coloneqq\sqrt{\langle x,x\rangle}$, $\rho(x,y)\coloneqq\|x-y\|$ ---
+евклидовы норма и метрика.
+$(E,\langle x,y\rangle)$ называется евклидовым пространством.
 \end{definition}
 
-\textbf{1. Неравенство Коши--Буняковского.} Для всех $x,y\in E$
+\textbf{1. Неравенство Коши--Буняковского.}
 \[
- |\langle x,y\rangle|\leqslant\|x\|\,\|y\|.
+ |\langle x,y\rangle|\leqslant\|x\|\cdot\|y\|,\qquad \forall x,y\in E.
 \]
-\begin{proof}
-Если $\langle x,y\rangle\ne0$, положим
-$z=tx+\lambda y$, где $t\in\mathbb R$ и
-$\lambda=\langle x,y\rangle/|\langle x,y\rangle|$. Тогда
+Пусть $z=tx+\lambda y$, $t\in\mathbb R$,
+$\lambda=\dfrac{\langle x,y\rangle}{|\langle x,y\rangle|}\in\mathbb F$.
+% С. 46: выбор λ предполагает ненулевое скалярное произведение.
+Тогда
 \begin{align*}
  \langle z,z\rangle
  &=t^2\langle x,x\rangle+2t\operatorname{Re}
- (\overline\lambda\langle x,y\rangle)+|\lambda|^2\langle y,y\rangle\\
+       (\bar\lambda\langle x,y\rangle)+|\lambda|^2\langle y,y\rangle\\
  &=t^2\|x\|^2+2t|\langle x,y\rangle|+\|y\|^2\geqslant0
- \qquad\forall t\in\mathbb R.
+ \qquad\forall t\in\mathbb R,\\
+ |\langle x,y\rangle|^2-\|x\|^2\cdot\|y\|^2&\leqslant0.
 \end{align*}
-Следовательно, $|\langle x,y\rangle|^2-\|x\|^2\|y\|^2\leqslant0$.
-Равенство имеет место тогда и только тогда, когда $x$ и $y$ линейно зависимы.
-При $\langle x,y\rangle=0$ оценка очевидна.
-\end{proof}
+$(=)\iff x$ и $y$ линейно зависимы.
 
-\textbf{2. Неравенство треугольника.} Для всех $x,y\in E$
+\textbf{2. Неравенство треугольника.}
+$\|x+y\|\leqslant\|x\|+\|y\|$, $\forall x,y\in E$.
 \begin{align*}
- \|x+y\|^2&=\langle x+y,x+y\rangle
+ \|x+y\|^2
+ &=\langle x+y,x+y\rangle
  =\langle x,x\rangle+2\operatorname{Re}\langle x,y\rangle+\langle y,y\rangle\\
- &\leqslant\|x\|^2+2\|x\|\|y\|+\|y\|^2
- =(\|x\|+\|y\|)^2.
+ &\leqslant\|x\|^2+2\|x\|\|y\|+\|y\|^2=(\|x\|+\|y\|)^2.
 \end{align*}
-Равенство соответствует положительной линейной зависимости ненулевых векторов.
-Следовательно, евклидово пространство строго нормировано.
+$(=)\iff\operatorname{Re}\langle x,y\rangle=\|x\|\|y\|
+\iff x=\lambda y$; $\operatorname{Re}\lambda=|\lambda|\iff\lambda\geqslant0$.
+% С. 46: запись x=λy описывает случай ненулевых x,y; при y=0 равенство также верно.
+\par\textbf{Следствие.} Евклидово пространство является строго нормированным
+($x=\lambda y$, $\lambda\geqslant0$).
 
 \begin{lemma}
 Функция $q(x,y)=\langle x,y\rangle$ непрерывна.
 \end{lemma}
 \begin{proof}
-По неравенству Коши--Буняковского
 \begin{align*}
  &|\langle x,y\rangle-\langle x_0,y_0\rangle|\\
- &\quad=|\langle x-x_0,y-y_0\rangle
- +\langle x-x_0,y_0\rangle+\langle x_0,y-y_0\rangle|\\
- &\quad\leqslant\|x-x_0\|\|y-y_0\|
- +\|x-x_0\|\|y_0\|+\|x_0\|\|y-y_0\|
- <\delta^2+2C\delta<\varepsilon,
+ &=|-\langle x-x_0,y-y_0\rangle+\langle x-x_0,y\rangle
+                                   +\langle x,y-y_0\rangle|\\
+ &\leqslant|\langle x-x_0,y-y_0\rangle|+
+      |\langle x-x_0,y\rangle|+|\langle x,y-y_0\rangle|\\
+ &\overset{\text{К.--Б.}}{\leqslant}
+ \|x-x_0\|\cdot\|y-y_0\|+\|x-x_0\|\cdot\|y\|+\|x\|\cdot\|y-y_0\|
+ \leqslant\delta^2+2C\delta<\varepsilon,
 \end{align*}
-где $\|x_0\|,\|y_0\|\leqslant C$ и $\|x-x_0\|,\|y-y_0\|<\delta$.
+где $\|x_0\|\leqslant C$, $\|y_0\|\leqslant C$,
+$\|x-x_0\|<\delta$, $\|y-y_0\|<\delta$.
+% С. 46: в первом слагаемом равенства у автора плюс, что даёт лишний
+% удвоенный смешанный член. Восстановлен минус; последующая цепочка исходная.
+% Для последней оценки C должно ограничивать также нормы x,y в окрестности.
 \end{proof}
 
 \begin{definition}
 Евклидово пространство, полное относительно евклидовой метрики,
-называется гильбертовым и обозначается $H$.
+называется гильбертовым и обозначается через $H$.
 \end{definition}
 \begin{example}
-$\mathbb F^n$ --- конечномерное гильбертово пространство, где
+$\mathbb F^n$ --- конечномерное гильбертово пространство.
+$x=(x_1,\ldots,x_n)$, $y=(y_1,\ldots,y_n)\in\mathbb F^n$,
 \[
- \langle x,y\rangle=\sum_{i=1}^n x_i\overline{y_i},\qquad
+ \langle x,y\rangle=\sum_{i=1}^n x_i\bar y_i,\qquad
  \|x\|=\left(\sum_{i=1}^n|x_i|^2\right)^{1/2}.
 \]
 \end{example}
 \begin{example}
-В $L_2(X,\mu)$ положим
-\[
- \langle f,g\rangle=\int_Xf\overline g\,d\mu,\qquad
- \|f\|_2=\left(\int_X|f|^2\,d\mu\right)^{1/2}.
-\]
+$L_2(X,\mu)$, $\displaystyle\langle f,g\rangle\coloneqq\int_X f\bar g\,d\mu$,
+$\displaystyle\|f\|_2=\left(\int_X|f|^2\,d\mu\right)^{1/2}$.
 \end{example}
 \begin{example}
-В $\ell_2$ для $x=\{x_n\}$, $y=\{y_n\}$,
-$\sum_{n=1}^{\infty}|x_n|^2<\infty$,
+$l_2$, $x=\{x_n\}$, $\sum_{n=1}^{\infty}|x_n|^2<\infty$, $y=\{y_n\}$,
 \[
- \langle x,y\rangle=\sum_{n=1}^{\infty}x_n\overline{y_n},\qquad
+ \langle x,y\rangle=\sum_{n=1}^{\infty}x_n\bar y_n,\qquad
  \|x\|=\left(\sum_{n=1}^{\infty}|x_n|^2\right)^{1/2}.
 \]
 \end{example}
 
 \begin{definition}
-Пусть $L\subset H$ --- подпространство гильбертова пространства. Если для
-каждого $x\in H$ существует $y\in L$, для которого
-$\rho(x,L)=\|x-y\|$, то отображение $P\colon H\to L$, $P(x)=y$,
-называется метрической проекцией. Если $x\in L$, то $P(x)=x$. Здесь
+Пусть $L\subset H$ --- подпространство в гильбертовом пространстве $H$.
+Если $\forall x\in H\ \exists! y\in L:\ \rho(x,L)=\|x-y\|$,
+то оператор $P\colon H\to L$, $P(x)=y$ называется метрической проекцией.
+Если $x\in L$, то $P(x)=x$.
 \[
  \rho(x,L)=\inf_{y\in L}\|x-y\|.
 \]
 \end{definition}
 \begin{lemma}
-Метрическая проекция $P\colon H\to L$ существует тогда и только тогда,
-когда подпространство $L$ замкнуто.
+Метрическая проекция $P\colon H\to L$ существует $\iff$
+подпространство $L$ является замкнутым.
 \end{lemma}
 \begin{proof}
-Пусть $\{y_n\}\subset L$ и $y_n\to x$. Тогда $\rho(x,L)=0$ и
-$\|x-P(x)\|=0$, следовательно, $x=P(x)\in L$.
-
-Обратно, пусть $L$ замкнуто и $d=\rho(x,L)$. Выберем $y_n\in L$ так,
-чтобы $\|x-y_n\|\to d$. По равенству параллелограмма
+$(\Rightarrow)$ Пусть $\{y_n\}\subset L$, т.\,ч. $\|x-y_n\|\to0$, $y_n\to x$.
+\[
+ \Rightarrow\quad \rho(x,L)=0=\|x-P(x)\|\quad\Rightarrow\quad P(x)=x\in L.
+\]
+$(\Leftarrow)$ Пусть $d=\rho(x,L)$ и $L$ --- замкнутое подпространство.
+$\exists\{y_n\}\subset L:\ \|x-y_n\|\to d$.
 \begin{align*}
  \|y_n-y_m\|^2
+ &=\|(x-y_m)-(x-y_n)\|^2\\
  &=2\|x-y_n\|^2+2\|x-y_m\|^2
- -\|(x-y_n)+(x-y_m)\|^2\\
- &\leqslant2\|x-y_n\|^2+2\|x-y_m\|^2-4d^2\longrightarrow0,
+ -\underbrace{\|(x-y_m)+(x-y_n)\|^2}_{
+  4\|x-\frac12(y_n+y_m)\|^2\geqslant4d^2}\\
+ &\leqslant2\|x-y_n\|^2+2\|x-y_m\|^2-4d^2
+ \xrightarrow[n,m\to\infty]{}0,\qquad \tfrac12(y_n+y_m)\in L.
 \end{align*}
-поскольку $(y_n+y_m)/2\in L$. По полноте $y_n\to y\in L$ и
-$\|x-y\|=d$. Единственность следует из строгой нормированности.
+% С. 47: в вычитаемом повторён знак минус вместо плюса, несовместимый
+% с подписанным прямо под ним квадратом расстояния до полусуммы.
+$\{y_n\}\subset H$ --- фундаментальная последовательность
+$\Rightarrow\exists\lim_{n\to\infty}y_n=y\Rightarrow y\in L$.
+\[
+ \lim_{n\to\infty}\|x-y_n\|=\|x-y\|=d
+ \quad\Rightarrow\quad \exists!y\in L:\ \|x-y\|=d.
+\]
 \end{proof}
 
 \begin{definition}
-Для подпространства $L\subset H$ его ортогональным дополнением называется
-\[
- L^\perp=\{x\in H:\langle x,y\rangle=0\quad\forall y\in L\}.
-\]
-Векторы $x,y\in H$ называются ортогональными, $x\perp y$, если
-$\langle x,y\rangle=0$.
+Пусть $L\subset H$ --- подпространство в гильбертовом пространстве $H$.
+$L^\perp\coloneqq\{x\in H\mid\langle x,y\rangle=0\ \forall y\in L\}$
+называется ортогональным дополнением.
+$x,y\in H$ называются ортогональными, $x\perp y$, если $\langle x,y\rangle=0$.
 \end{definition}
-
 \begin{theorem}[Об ортогональном разложении]
-Пусть $L\subset H$ --- замкнутое подпространство гильбертова пространства.
-Тогда для каждого $x\in H$ существуют единственные $y\in L$ и
-$z\in L^\perp$, такие что $x=y+z$, то есть $H=L\oplus L^\perp$.
+Пусть $L\subset H$ --- замкнутое подпространство гильбертова пространства $H$.
+Тогда $\forall x\in H\ \exists!y\in L,\ \exists!z\in L^\perp:\ x=y+z$,
+т.\,е. $H=L\oplus L^\perp$.
 \end{theorem}
 \begin{proof}
-Пусть $P\colon H\to L$ --- метрическая проекция, $y=P(x)$,
-$z=x-y$. Докажем, что $z\in L^\perp$. Если существует $\omega\in L$,
-для которого $\langle z,\omega\rangle\ne0$, положим
-$u=y+\lambda\omega\in L$, где
-$\lambda=\langle z,\omega\rangle/\langle\omega,\omega\rangle$. Тогда
+Пусть $P\colon H\to L$ --- метрическая проекция.
+$\forall x\in H\ \exists!y\in L:\ \rho(x,L)=\|x-y\|$. Положим $z=x-y$.
+Докажем, что $z\in L^\perp$. Если $\exists\omega\in L:\langle z,\omega\rangle\ne0$,
+то $u=y+\lambda\omega\in L$, т.\,ч.
+$\lambda=\dfrac{\langle z,\omega\rangle}{\langle\omega,\omega\rangle}$.
+Тогда
 \begin{align*}
  \|x-u\|^2&=\|z-\lambda\omega\|^2\\
- &=\langle z,z\rangle-2\operatorname{Re}
- (\overline\lambda\langle z,\omega\rangle)
+ &=\langle z,z\rangle-2\operatorname{Re}(\bar\lambda\langle z,\omega\rangle)
  +|\lambda|^2\langle\omega,\omega\rangle\\
- &=\|z\|^2-|\lambda|^2\|\omega\|^2<\|z\|^2,
+ &=\|z\|^2-|\lambda|^2\|\omega\|^2<\|z\|^2
+ \quad\Rightarrow\quad\|x-u\|<\|x-y\|
 \end{align*}
-что противоречит выбору $y$. Итак, $x=y+z$ с $y\in L$, $z\in L^\perp$.
-Если $x=y_1+z_1=y_2+z_2$, то
-$y_1-y_2=z_2-z_1\in L\cap L^\perp=\{0\}$; разложение единственно.
+--- противоречие существованию наилучшего приближения.
+$\forall x\in H\ \exists y\in L\ \exists z\in L^\perp:\ x=y+z$.
+\[
+ x=y_1+z_1=y_2+z_2,\qquad y_1,y_2\in L,\quad z_1,z_2\in L^\perp,
+\]
+\[
+ y_1-y_2=z_2-z_1\in L\cap L^\perp\quad\Rightarrow\quad y_1=y_2,\ z_1=z_2.
+\]
+% С. 48: строгие неравенства следуют из ненулевого скалярного произведения;
+% исходное ≤ не давало противоречия. Исправлен порядок разности z_2−z_1.
 \end{proof}
 
 \textbf{Свойства метрической проекции.}
 \begin{enumerate}
-\item $P(x)=y\Longleftrightarrow x-y\perp L$. В прямую сторону это
-следует из доказанного разложения. Обратно, если $y\in L$ и
-$\langle x-y,z\rangle=0$ для всех $z\in L$, то для $z\in L$
+\item $P(x)=y\iff x-y\perp L$.
+\begin{proof}
+Пусть $\langle x-y,z\rangle=0$, $\forall z\in L$.
 \[
- \|x-y\|^2=\langle x-y,x-y\rangle
- =\langle x-y,x-z\rangle\leqslant\|x-y\|\|x-z\|.
+ \|x-y\|^2=\langle x-y,x-y\rangle=\langle x-y,x-z\rangle
+ \leqslant\|x-y\|\cdot\|x-z\|,\quad\forall z\in L.
 \]
-Следовательно, $\|x-y\|\leqslant\|x-z\|$ и $P(x)=y$.
-\item $P\colon H\to L$ --- линейный оператор. Если $P(x_i)=y_i$,
-то $x_i-y_i\perp L$, поэтому
-$(x_1+x_2)-(y_1+y_2)\perp L$ и
-$P(x_1+x_2)=P(x_1)+P(x_2)$. Аналогично $P(\lambda x)=\lambda P(x)$.
-\item Если $L\ne\{0\}$, то $\|P\|=1$. Действительно, при $x=y+z$,
-$y\in L$, $z\in L^\perp$,
+$\Rightarrow\|x-y\|\leqslant\|x-z\|$, $\forall z\in L\Rightarrow P(x)=y$.
+\end{proof}
+\item $P\colon H\to L$ --- линейный оператор.
+\begin{proof}
+$x_1,x_2\in H$ и $y_1,y_2\in L$, т.\,ч. $x_1-y_1\perp L$ и $x_2-y_2\perp L$.
+Тогда $(x_1+x_2)-(y_1+y_2)\perp L\Rightarrow P(x_1+x_2)=y_1+y_2$.
+$x\in H$ и $y\in L:\ x-y\perp L$, то $\lambda x-\lambda y\perp L
+\Rightarrow P(\lambda x)=\lambda y$.
+\end{proof}
+\item $\|P\|=1$.
+% С. 48: условие L≠{0} в рукописи отсутствует. Для L={0} норма равна нулю.
+\begin{proof}
+$\forall x\in H\ \exists y\in L\ \exists z\in L^\perp:\ x=y+z\Rightarrow$
 \[
- \|x\|^2=\|y+z\|^2=\|y\|^2+2\operatorname{Re}\langle y,z\rangle+\|z\|^2
+ \|x\|^2=\|y+z\|^2=\langle y,y\rangle
+ +2\operatorname{Re}\langle y,z\rangle+\langle z,z\rangle
  =\|y\|^2+\|z\|^2.
 \]
-Отсюда $\|P(x)\|=\|y\|\leqslant\|x\|$. С другой стороны,
-$P(y)=y$ для $y\in L$, поэтому $\|P\|=1$.
-% ИСПРАВЛЕНО: в исходном утверждении не выделено L={0}; для него ||P||=0.
+$\|P(x)\|=\|y\|\leqslant\|x\|\Rightarrow\|P\|\leqslant1$.
+Так как $P(y)=y$, $\forall y\in L$, то $\|P\|=1$.
+\end{proof}
 \end{enumerate}
 
-\begin{theorem}[Рисса о представлении функционалов]
-Пусть $H$ --- гильбертово пространство. Для каждого $\alpha\in H^*$
-существует единственный $y\in H$, такой что
-\[
- \alpha(x)=\langle x,y\rangle\quad\forall x\in H,
- \qquad \|\alpha\|=\|y\|.
-\]
+\begin{theorem}[Рисса о представлении функционалов в гильбертовом пространстве]
+Пусть $H$ --- гильбертово пространство. Тогда $\forall\alpha\in H^*\
+\exists!y\in H:\ \alpha(x)=\langle x,y\rangle$, $\forall x\in H$,
+и $\|\alpha\|=\|y\|$.
 \end{theorem}
 \begin{proof}
-Положим $L=\ker\alpha=\{y\in H:\alpha(y)=0\}$. Так как $\alpha$ непрерывен,
-$L$ --- замкнутое подпространство. Если $L^\perp=\{0\}$, то
-$H=L\oplus L^\perp=L$ и $\alpha=0$; тогда подходит $y=0$.
-Иначе выберем $z\in L^\perp$, $\|z\|=1$. Для $x\in H$ положим
-$u=\alpha(x)z-\alpha(z)x$. Тогда $\alpha(u)=0$, то есть $u\in L$, и
+Пусть $L=\ker\alpha=\{y\in H\mid\alpha(y)=0\}$. Тогда, так как
+$\alpha\in C(H)$, то $L$ --- замкнутое подпространство в $H$.
+Если $L^\perp=0$, то $H=L\oplus L^\perp=L\Rightarrow\alpha\equiv0$.
+Если $L^\perp\ne0$, то $\exists z\in L^\perp:\ \|z\|=1$.
+$\forall x\in H$ пусть $u=\alpha(x)z-\alpha(z)x\Rightarrow\alpha(u)=0
+\Rightarrow u\in L$.
 \[
- 0=\langle u,z\rangle
- =\alpha(x)\langle z,z\rangle-\alpha(z)\langle x,z\rangle
- =\alpha(x)-\langle x,y\rangle,
- \qquad y=\overline{\alpha(z)}z.
+ \langle u,z\rangle=0=\alpha(x)\langle z,z\rangle-\alpha(z)\langle x,z\rangle
+ =\alpha(x)-\langle x,y\rangle,\qquad y=\overline{\alpha(z)}z\in L^\perp.
 \]
-Если $\langle x,y_1\rangle=\langle x,y_2\rangle$ при всех $x\in H$,
-то $y_1=y_2$. По неравенству Коши--Буняковского
-$|\alpha(x)|\leqslant\|x\|\|y\|$, откуда $\|\alpha\|\leqslant\|y\|$.
-При $y\ne0$ подстановка $x=y/\|y\|$ даёт обратное неравенство;
-случай $y=0$ очевиден.
+Следовательно, $\alpha(x)=\langle x,y\rangle$, $\forall x\in H$.
+Если $\alpha(x)=\langle x,y_1\rangle=\langle x,y_2\rangle$, то
+$\langle x,y_1-y_2\rangle=0$, $\forall x\in H\Rightarrow y_1=y_2$.
+\[
+ |\alpha(x)|=|\langle x,y\rangle|\leqslant\|x\|\cdot\|y\|
+ \quad\Rightarrow\quad\|\alpha\|\leqslant\|y\|.
+\]
+$\alpha(x)=\langle x,y\rangle$, $x=\dfrac{y}{\|y\|}
+\Rightarrow\alpha(x)=\|y\|\Rightarrow\|\alpha\|=\|y\|$.
 \end{proof}
 \begin{example}
-Для $\alpha\in(\mathbb F^n)^*$ имеем
-$\alpha(x)=\sum_{i=1}^n x_i\overline{y_i}$, где $y=\{y_i\}\in\mathbb F^n$.
+$\displaystyle\forall\alpha\in(\mathbb F^n)^*\quad
+\alpha(x)=\sum_{i=1}^n x_i\bar y_i$, где $y=\{y_i\}\in\mathbb F^n$.
 \end{example}
 \begin{example}
-Для $\alpha\in L_2^*(X,\mu)$ имеем
-$\alpha(f)=\int_X f\overline g\,d\mu$, где $g\in L_2(X,\mu)$.
+$\displaystyle\alpha\in L_2^*(X,\mu),\quad\alpha(f)=\int_X f\bar g\,d\mu$,
+где $g\in L_2(X,\mu)$.
 \end{example}
 \begin{example}
-Для $\alpha\in\ell_2^*$ имеем
-$\alpha(x)=\sum_{i=1}^{\infty}x_i\overline{y_i}$, где $y\in\ell_2$.
+$\displaystyle\forall\alpha\in l_2^*\quad
+\alpha(x)=\sum_{i=1}^{\infty}x_i\bar y_i$, где $y=\{y_n\}\in l_2$.
+% С. 49: в примерах 5–6 согласованы буква функционала и звёздочка
+% сопряжённого пространства с записью непосредственно предшествующей теоремы.
 \end{example}

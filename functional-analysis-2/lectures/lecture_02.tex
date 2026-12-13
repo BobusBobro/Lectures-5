@@ -1,313 +1,222 @@
 % !TeX root = ../main.tex
-% Источник: с. 5–9 PDF, до заголовка лекции 3.
+% Рукопись, с. 5–9.
 \section{Лекция 2. Компактные множества}
 
 \subsection{Компактность и сходящиеся подпоследовательности}
 \begin{definition}
-Пусть $(X,\rho)$ --- метрическое пространство.
-Множество $K\subset X$ называется \emph{компактным}, если
-из всякого покрытия $K\subset\bigcup_{i\in I}A_i$ открытыми множествами
-можно выделить конечное подпокрытие:
-\[
-    K\subset\bigcup_{j=1}^n A_{i_j},\qquad i_1,\ldots,i_n\in I.
-\]
+Пусть $(X,\rho)$ --- метрическое пространство. Множество $K\subset X$ называется
+компактным, если $\forall$ открытого покрытия $K\subset\bigcup_{i\in I} A_i$,
+$A_i$ --- открытые множества, $\exists$ конечное подпокрытие
+$K\subset\bigcup_{k=1}^{n}A_{i_k}$, $i_k\in I$ --- множество индексов.
 \end{definition}
 
 \begin{theorem}
-Следующие условия эквивалентны:
+Следующие утверждения эквивалентны:
 \begin{enumerate}
-    \item Множество $K\subset X$ компактно.
-    \item Всякое бесконечное подмножество $A\subset K$ имеет предельную
-    точку $x\in K$. В конспекте это свойство называется счётной компактностью.
-    \item Для всякой последовательности $\{x_n\}\subset K$ существует
-    подпоследовательность $x_{n_k}\to x\in K$.
-    Это свойство называется секвенциальной компактностью.
+\item Множество $K\subset X$ компактно.
+\item Множество $K\subset X$ счётно компактно, т.~е. $\forall A\subset K$,
+бесконечное подмножество, имеет предельную точку $x\in K$.
+\item $\forall\{x_n\}\subset K$ имеет подпоследовательность $\{x_{n_k}\}$,
+т.~ч. $x_{n_k}\to x\in K$. Множество $K\subset X$ секвенциально компактно.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-$(1\Rightarrow2)$.
-Пусть $A\subset K$ бесконечно. Предположим, что $K\cap A'=\varnothing$.
-% ИСПРАВЛЕНО: с. 5, отрицание существования предельной точки в K.
-Тогда для каждого $x\in K$ существует окрестность $U_{r_x}(x)$,
-содержащая не более чем одну точку $A$.
-Эти окрестности покрывают $K$, поэтому
-\[
-    A\subset K\subset\bigcup_{j=1}^n U_{r_{x_j}}(x_j).
-\]
-Следовательно, $A$ конечно. Получено противоречие.
+$1)\Rightarrow2)$ Пусть $A\subset K$ --- бесконечное подмножество.
+Предположим, что $A'\cap K=\varnothing$.
+% С. 5: записано A'=∅; здесь отрицается наличие предельной точки в K.
+Тогда $\forall x\in K\ \exists U_r(x):\ U_r(x)\cap A$ состоит не более чем из одной точки.
+Множество таких шаров $U_r(x)$, $r>0$ и $x\in K$, покрывает $K$
+$\Rightarrow$ по условию компактности
+$A\subset K\subset\bigcup_{k=1}^{n} U_{r_k}(x_k)$
+$\Rightarrow A$ --- конечное множество.
 
-$(2\Rightarrow3)$.
-Пусть $A=\{x_n:n\in\mathbb N\}$.
-Если некоторое значение встречается бесконечно много раз,
-выделяем постоянную подпоследовательность.
-% ВОССТАНОВЛЕНО: с. 5, этот случай в исходной записи не отделён.
-Иначе $A$ бесконечно и имеет предельную точку $x\in K$.
-Каждая окрестность $x$ содержит бесконечно много точек $A$.
-Поэтому можно последовательно выбирать $n_k>n_{k-1}$ так, что
+$2)\Rightarrow3)$ Пусть $A=\{x_n\}$, $x_n\ne x_m$ $(n\ne m)$.
+По условию счётной компактности $A'\ne\varnothing$,
+$\exists x\in K$ --- предельная точка $A$.
+% С. 5: у автора x∈A; по условию счётной компактности x∈K.
+% Случай повторяющихся значений автор отдельно не рассматривает.
 \[
-    x_{n_k}\in U_{1/k}(x)\cap A,\qquad
-    \rho(x_{n_k},x)<\frac1k\longrightarrow0.
+\exists x_{n_k}\in U_{1/k}(x)\cap A\ \Rightarrow\
+\rho(x_{n_k},x)<\frac1k\ \Rightarrow\ x_{n_k}\to x .
 \]
-Значит, $x_{n_k}\to x$.
 
-$(3\Rightarrow1)$.
-Сначала докажем лемму Лебега о покрытии.
-\renewcommand{\qedsymbol}{}
-\end{proof}
-
-\begin{lemma}[Лебега о покрытии]
-Пусть $K$ секвенциально компактно,
-$K\subset\bigcup_{i\in I}A_i$, где все $A_i$ открыты.
-Тогда
+$3)\Rightarrow1)$. \textbf{Лемма Лебега.}
+Пусть $K\subset\bigcup_{i\in I} A_i$, $A_i$ --- открытые множества
+и $K\subset X$ секвенциально компактно. Тогда
 \[
-    \exists\varepsilon>0\quad\forall x\in K\quad\exists i\in I:
-    \qquad U_\varepsilon(x)\subset A_i.
+\exists\varepsilon>0\quad\forall x\in K\quad\exists i\in I,\quad
+\text{т.~ч. }U_\varepsilon(x)\subset A_i.
 \]
-\end{lemma}
-\begin{proof}
-Предположим противное. Тогда
+$\forall n\ \exists x_n\in K\ \forall i\in I\quad U_{1/n}(x_n)\not\subset A_i$.
+$\{x_n\}\subset K$, то $\exists x_{n_k}\to x\in K$
+$\Rightarrow x\in A_i\Rightarrow\exists U_r(x)\subset A_i$.
+Пусть $1/n_k<r/2$ и $\rho(x_{n_k},x)<r/2$.
 \[
-    \forall n\in\mathbb N\quad\exists x_n\in K\quad\forall i\in I:
-    \qquad U_{1/n}(x_n)\not\subset A_i.
-\]
-Выделим $x_{n_k}\to x\in K$.
-Существуют $i_0\in I$ и $r>0$ такие, что $U_r(x)\subset A_{i_0}$.
-При достаточно больших $k$
-\[
-    \frac1{n_k}<\frac r2,\qquad \rho(x_{n_k},x)<\frac r2.
-\]
-Тогда
-\[
-    U_{1/n_k}(x_{n_k})\subset U_{r/2}(x_{n_k})
-        \subset U_r(x)\subset A_{i_0}.
+ U_{1/n_k}(x_{n_k})\subset U_{r/2}(x_{n_k})\subset U_r(x)\subset A_i.
 \]
 \input{images/lebesgue_balls}
-Это противоречит выбору $x_{n_k}$.
-\end{proof}
 
-\begin{proof}[Окончание доказательства теоремы]
-Построим конечное покрытие $K$ шарами $U_\varepsilon(x_j)$,
-где $\varepsilon$ взято из леммы.
-Предположим, что конечного покрытия нет.
-Берём $x_1\in K$, затем выбираем
+Построим конечное покрытие шарами $U_r(x)$, как в лемме.
+Предположим, что не существует конечного покрытия.
 \[
-    x_2\notin U_\varepsilon(x_1),\qquad
-    x_3\notin U_\varepsilon(x_1)\cup U_\varepsilon(x_2),\quad\ldots,
+ x_1\in K,\quad \exists x_2\notin U_\varepsilon(x_1),\quad
+ \exists x_3\notin U_\varepsilon(x_1)\text{ и }x_3\notin U_\varepsilon(x_2)
+ \text{ и т.~д.}
 \]
-причём все точки принадлежат $K$.
-% ИСПРАВЛЕНО: с. 6. Каждый новый выбор исключает все предыдущие шары.
-Получим последовательность $\{x_n\}\subset K$, для которой
-\[
-    \rho(x_n,x_m)\geqslant\varepsilon\qquad\forall n\ne m.
-\]
-Она не имеет сходящейся подпоследовательности --- противоречие.
-Следовательно, существует конечное покрытие шарами $U_\varepsilon(x_j)$.
-Каждый из этих шаров содержится в одном из $A_i$, поэтому
-\[
-    K\subset\bigcup_{j=1}^nU_\varepsilon(x_j)
-        \subset\bigcup_{j=1}^nA_{i_j}.
-\]
-Получено конечное подпокрытие.
+$\Rightarrow\exists x_n\in K$, т.~ч. $\rho(x_n,x_m)\geqslant\varepsilon$,
+$\forall n>m$. Последовательность $\{x_n\}$ не имеет сходящихся подпоследовательностей.
 \end{proof}
-
 \begin{corollary}
-Компактное множество в метрическом пространстве замкнуто.
+$\forall K\subset X$ компактное множество замкнуто.
 \end{corollary}
 \begin{corollary}
-Замкнутое подмножество компактного множества компактно.
+$\forall A\subset K$ замкнутое подмножество компактного множества $K$ является компактным.
 \end{corollary}
 
 \subsection{Вполне ограниченные множества}
-% Источник: с. 6–7.
 \begin{definition}
-Множество $A\subset X$ называется \emph{вполне ограниченным}, если
+Множество $A\subset X$ метрического пространства $(X,\rho)$ называется вполне
+ограниченным, если $\forall\varepsilon>0\ \exists x_1,\ldots,x_n\in A$, т.~ч.
 \[
-    \forall\varepsilon>0\quad\exists x_1,\ldots,x_n\in A:
-    \qquad A\subset\bigcup_{k=1}^n S_\varepsilon(x_k).
+ A\subset\bigcup_{k=1}^{n}S_\varepsilon(x_k).
 \]
-Множество $\{x_k\}_{k=1}^n$ называется \emph{$\varepsilon$-сетью}
-множества $A$, если
-\[
-    \forall x\in A\quad\exists k\in\{1,\ldots,n\}:
-    \qquad\rho(x,x_k)\leqslant\varepsilon.
-\]
+Множество $\{x_k\}_{k=1}^{n}$ называется $\varepsilon$-сетью $A$,
+если $\forall x\in A\ \exists x_k$ $(1\leqslant k\leqslant n)$,
+т.~ч. $\rho(x,x_k)\leqslant\varepsilon$.
 \end{definition}
 \begin{definition}
-Множество $A\subset X$ называется \emph{ограниченным}, если
-существует шар конечного радиуса, содержащий $A$.
+$A\subset X$ называется ограниченным, если $\exists S_r(x)\supset A$.
 \end{definition}
 \begin{example}
-Интервал $(a,b)\subset\mathbb R$ вполне ограничен, но не компактен.
+$(a,b)\subset\mathbb R$ --- вполне ограниченное, но не компактное множество.
 \end{example}
 
 \textbf{Свойства.}
 \begin{enumerate}
-    \item Вполне ограниченное множество ограничено.
-    Для конечной $\varepsilon$-сети $\{x_k\}_{k=1}^n$ и $x_0\in X$ положим
-    \[
-        r=\max_{1\leqslant k\leqslant n}\rho(x_k,x_0)+\varepsilon.
-    \]
-    Тогда для каждого $x\in A$ можно выбрать $x_k$ так, что
-    \[
-        \rho(x,x_0)\leqslant\rho(x,x_k)+\rho(x_k,x_0)\leqslant r,
-        \qquad A\subset S_r(x_0).
-    \]
-    \item Если $A$ вполне ограничено, то $\overline A$ вполне ограничено:
-    \[
-        A\subset\bigcup_{i=1}^n S_\varepsilon(x_i)
-        \quad\Rightarrow\quad
-        \overline A\subset\bigcup_{i=1}^n S_\varepsilon(x_i),
-    \]
-    поскольку конечное объединение замкнутых шаров замкнуто.
-    \item Всякое ограниченное множество $A\subset\mathbb R^n$
-    вполне ограничено. Поместим $A$ в куб с ребром $2r$ и разобьём его
-    на кубики с ребром $\delta=2r/k$, $k\in\mathbb N$.
-    У сетки $(k+1)^n$ вершин, число кубиков равно $k^n$.
-    Из каждого кубика, пересекающего $A$, выберем по одной точке самого $A$.
-    % ИСПРАВЛЕНО: с. 7. Вершины кубиков не обязательно лежат в A,
-    % а по определению центры сети должны принадлежать A.
-    Диаметр кубика равен $\sqrt n\,\delta$, поэтому получаем
-    $\varepsilon$-сеть множества $A$, где
-    \[
-        \varepsilon=\frac{\sqrt n\,2r}{k}\longrightarrow0
-        \qquad(k\to\infty).
-    \]
+\item $\forall$ вполне ограниченное множество $A\subset X$ является ограниченным.
+$\forall x_0\in X$, $r=\max_{1\leqslant k\leqslant n}\rho(x_k,x_0)+\varepsilon$,
+где $\{x_k\}_{k=1}^n$ --- $\varepsilon$-сеть множества $A$.
+\[
+\forall x\in A,\quad \rho(x,x_0)\leqslant\rho(x,x_k)+\rho(x_k,x_0)\leqslant r
+\quad\Rightarrow\quad A\subset S_r(x_0).
+\]
+\item Если $A\subset X$ вполне ограничено, то $\overline A\subset X$ вполне ограничено.
+\[
+ A\subset\underbrace{\bigcup_{k=1}^{n}S_\varepsilon(x_k)}_{\text{замкнуто}}
+ \quad\Rightarrow\quad \overline A\subset\bigcup_{k=1}^{n}S_\varepsilon(x_k).
+\]
+\item $\forall$ ограниченное множество $A\subset\mathbb R^n$ является вполне ограниченным.
+$A\subset S_r(x_0)\Rightarrow A$ содержится в $n$-мерном кубе с ребром $2r$.
+$\delta=2r/k$, $k\in\mathbb N$, $(k+1)^n=m$.
+Вершины этих кубиков $\{x_j\}_{j=1}^m$ образуют $\varepsilon$-сеть множества $A$,
+где $\varepsilon=\sqrt n\,2r/k\to0$ $(k\to\infty)$
+$\Rightarrow A$ вполне ограничено.
+% С. 7: m названо числом кубиков. (k+1)^n — число вершин, число кубиков k^n.
+% Вершины не обязательно лежат в A; для внутренней сети нужна точка A
+% в каждой пересекающей A ячейке. Это уточнение не входит в исходное доказательство.
     \input{images/finite_net}
 \end{enumerate}
 
 \begin{theorem}[Хаусдорфа]
-Множество $K\subset X$ секвенциально компактно тогда и только тогда,
-когда оно вполне ограничено и полно с индуцированной метрикой.
+Множество $K\subset X$ в метрическом пространстве $(X,\rho)$ является
+секвенциально компактным $\Longleftrightarrow K$ вполне ограничено и полно.
 \end{theorem}
 \begin{proof}
-$(\Rightarrow)$.
-Докажем полноту. Пусть $\{x_n\}\subset K$ фундаментальна:
+$(\Rightarrow)$ Докажем полноту.
+Пусть $\{x_n\}\subset K$ --- фундаментальная последовательность,
+$\forall\varepsilon>0\ \exists N\ \forall n,m\geqslant N\quad\rho(x_n,x_m)<\varepsilon/2$.
+Так как $K$ секвенциально компактно, то $\exists x_{n_k}\to x\in K$.
+Тогда $\exists n_k\ge N$, т.~ч. $\rho(x_{n_k},x)<\varepsilon/2$,
 \[
-    \forall\varepsilon>0\quad\exists N\quad\forall n,m\geqslant N:
-    \qquad\rho(x_n,x_m)<\frac\varepsilon2.
+ \rho(x_n,x)\leqslant\rho(x_n,x_{n_k})+\rho(x_{n_k},x)<\varepsilon .
 \]
-По секвенциальной компактности $\exists x_{n_k}\to x\in K$.
-Выбираем $k$ так, чтобы $n_k\geqslant N$ и
-$\rho(x_{n_k},x)<\varepsilon/2$. Тогда при $n\geqslant N$
-\[
-    \rho(x_n,x)\leqslant\rho(x_n,x_{n_k})+\rho(x_{n_k},x)<\varepsilon.
-\]
-Значит, $x_n\to x\in K$.
 
-Вполне ограниченность доказывается так же, как при переходе $(3\Rightarrow1)$:
-в противном случае можно последовательно выбрать точки $x_n\in K$,
-попарные расстояния между которыми не меньше некоторого $\varepsilon>0$.
-Такая последовательность не имеет сходящейся подпоследовательности.
+Докажем вполне ограниченность (уже доказали, когда $3)\Rightarrow1)$).
+$\varepsilon>0$. Предположим, что $K$ не является вполне ограниченным.
+Пусть $x_1\in K$, тогда $\exists x_2\in K$, т.~ч. $x_2\notin U_\varepsilon(x_1)$,
+$\exists x_3\in K$, т.~ч. $x_3\notin U_\varepsilon(x_2)$, и т.~д.
+% На с. 7 для x_3 указан только второй шар; на с. 6 условие
+% явно выписано для обоих шаров.
+\begin{gather*}
+ \Rightarrow\exists\{x_n\}\subset K:\ \rho(x_n,x_m)\geqslant\varepsilon,\
+ \forall n<m
+ \\ \Rightarrow\ \{x_n\}\text{ не имеет сходящейся подпоследовательности}.
+\end{gather*}
 
-$(\Leftarrow)$.
-Возьмём конечную $1$-сеть множества $K$.
-Один из шаров радиуса $1$ содержит бесконечную подпоследовательность
-$\{x_j^{(1)}\}$ исходной последовательности $\{x_n\}$.
-Затем с помощью конечной $1/2$-сети выделяем из неё
-$\{x_j^{(2)}\}$, лежащую в одном шаре радиуса $1/2$.
-Продолжаем с радиусами $1/n$.
-Строки являются подпоследовательностями предыдущих строк.
-Положим $z_n=x_n^{(n)}$ --- диагональная подпоследовательность.
-При $m>n$ точки $z_n,z_m$ лежат в одном шаре $S_{1/n}(y_n)$, поэтому
-\[
-    \rho(z_n,z_m)\leqslant\rho(z_n,y_n)+\rho(y_n,z_m)
-        \leqslant\frac2n\longrightarrow0.
-\]
-% ИСПРАВЛЕНО: с. 7, в диагональной оценке нужен общий центр y_n.
-По полноте $z_n\to z\in K$.
+$(\Leftarrow)$ Берём $1$-сеть в множестве $K$.
+$\{x_n\}\subset K\Rightarrow\exists U_1(y_1)$: он содержит бесконечную
+подпоследовательность $\{x_n^{(1)}\}\subset\{x_n\}$.
+Берём $\tfrac12$-сеть $K\Rightarrow\exists U_{1/2}(y_2)$: он содержит бесконечную
+подпоследовательность $\{x_n^{(2)}\}\subset\{x_n^{(1)}\}$ и т.~д.
+$\Rightarrow$ пусть $z_n=x_n^{(n)}$ --- диагональная подпоследовательность.
+\begin{gather*}
+ \rho(z_n,z_m)\leqslant\rho(z_n,y_n)+\rho(y_n,z_m)\leqslant\frac2n,\quad n<m
+ \\ \Rightarrow\ \{z_n\}\text{ фундаментальна в }K
+ \ \Rightarrow\ z_n\to z\in K.\qedhere
+\end{gather*}
+% С. 7: вместо центра y_n в двух слагаемых написано x_n^(n)=z_n;
+% именно расстояния до центра ограничены радиусом 1/n.
 \end{proof}
-
 \begin{corollary}
-Множество $K\subset X$ компактно тогда и только тогда,
-когда оно вполне ограничено и полно.
+Множество $K\subset X$ компактно $\Longleftrightarrow$ вполне ограничено и полно.
 \end{corollary}
 \begin{corollary}
-Множество $K\subset\mathbb R^n$ компактно тогда и только тогда,
-когда оно ограничено и замкнуто.
+Множество $K\subset\mathbb R^n$ компактно $\Longleftrightarrow$ замкнуто и ограничено.
 \end{corollary}
 
 \subsection{Теорема Бэра}
-% Источник: с. 8–9.
 \begin{definition}
-Множество $A\subset X$ называется \emph{нигде не плотным}, если
-$\mathring{\overline A}=\varnothing$.
-Равносильно: в каждом открытом шаре имеется открытый шар,
-не пересекающий $\overline A$.
+Пусть $(X,\rho)$ --- метрическое пространство. Множество $A\subset X$ называется
+нигде не плотным, если $\overline A$ не имеет внутренних точек
+$\Longleftrightarrow\forall U_r(x):\ U_r(x)\setminus\overline A\ne\varnothing$.
 \end{definition}
 \begin{definition}
-Множество $A\subset X$ называется \emph{множеством первой категории},
-если $A=\bigcup_{n=1}^\infty A_n$, где все $A_n$ нигде не плотны.
-Множество называется \emph{множеством второй категории},
-если оно не является множеством первой категории.
+$A\subset X$ в метрическом пространстве $(X,\rho)$ называется множеством
+$1$-й категории, если $A=\bigcup_{n=1}^{\infty} A_n$, где $A_n$ нигде не плотные.
+Множество $A\subset X$ называется множеством $2$-й категории, если оно не является
+множеством $1$-й категории.
 \end{definition}
 \begin{theorem}[Бэра]
-Пусть $(X,\rho)$ --- полное метрическое пространство. $(X,\rho)$ не является
-множеством первой категории.
+Пусть $(X,\rho)$ --- полное метрическое пространство. $(X,\rho)$
+не является множеством $1$-й категории.
 \end{theorem}
+% С. 8: предполагается X≠∅, в рукописной формулировке это не вынесено в условие.
 \begin{proof}
-Пусть $A\subset X$ --- множество первой категории. Тогда
-\[
-    A=\bigcup_{n=1}^{\infty}A_n,\qquad A_n\text{ --- нигде не плотное множество}.
-\]
-Докажем, что $A\ne X$. Для любого шара $U_r(x)$ множество
-$U_r(x)\setminus\overline A_1\ne\varnothing$ открыто. Выберем
-$x_1\in U_r(x)\setminus\overline A_1$; тогда
-\[
-    \exists U_{r_1}(x_1)\subset U_r(x)\setminus\overline A_1,
-    \qquad r_1<1.
-\]
-Далее $U_{r_1}(x_1)\setminus\overline A_2\ne\varnothing$;
-выберем $x_2\in U_{r_1}(x_1)\setminus\overline A_2$, так что
-\[
-    U_{r_2}(x_2)\subset U_{r_1}(x_1)\setminus\overline A_2,
-    \qquad r_2<\frac12,
-\]
-и так далее. Получаем
-\[
-    U_{r_1}(x_1)\supset U_{r_2}(x_2)\supset\cdots,
-    \qquad r_n<\frac1n\ \Longrightarrow\ r_n\to0,
-\]
-\[
-    S_{r_1}(x_1)\supset S_{r_2}(x_2)\supset S_{r_3}(x_3)\supset\cdots
-\]
-и, по лемме о вложенных шарах,
-\[
-    \bigcap_{n=1}^{\infty}S_{r_n}(x_n)\ne\varnothing,
-    \qquad S_{r_n}(x_n)\cap A_n=\varnothing.
-\]
-Для $x\in\bigcap_{n=1}^{\infty}S_{r_n}(x_n)$ имеем
-\[
-    \forall n:\ x\notin A_n
-    \quad\Longrightarrow\quad
-    x\notin\bigcup_{n=1}^{\infty}A_n
-    \quad\Longrightarrow\quad x\notin A.
-\]
-% ИСПРАВЛЕНО: в исходном PDF, с. 8, в последней строке записано
-% «существует n»; для вывода о необъединении необходимо «для всех n».
-% Для вложенности замкнутых шаров радиусы открытых шаров нужно выбирать
-% достаточно малыми; на с. 9 вложенность замкнутых шаров приведена явно.
+Пусть $A\subset X$ --- множество $1$-й категории. Тогда
+$A=\bigcup_{n=1}^\infty A_n$, где $A_n$ нигде не плотны. Докажем, что $A\ne X$.
+$\forall U_r(x)$ множество $U_r(x)\setminus\overline A_1\ne\varnothing$
+($x_1\in U_r(x)$)
+$\Rightarrow\exists U_{r_1}(x_1)\subset
+\underbrace{U_r(x)\setminus\overline A_1}_{\text{открыто}},\ r_1<1$.
+Далее $U_{r_1}(x_1)\setminus\overline A_2\ne\varnothing$
+($x_2\in U_{r_1}(x_1)$)
+$\Rightarrow\exists U_{r_2}(x_2)\subset U_{r_1}(x_1)\setminus\overline A_2$,
+$r_2<\tfrac12$, и т.~д.
+\begin{gather*}
+ U_{r_1}(x_1)\supset U_{r_2}(x_2)\supset\cdots,\qquad
+ r_n<\frac1n\ \Rightarrow\ r_n\to0,\\
+ S_{r_1}(x_1)\supset S_{r_2}(x_2)\supset S_{r_3}(x_3)\supset\cdots
+ \ \Rightarrow\ \bigcap_{n=1}^{\infty} S_{r_n}(x_n)\ne\varnothing,\quad
+ S_{r_n}(x_n)\cap A_n=\varnothing,\\
+ x\in\bigcap_{n=1}^{\infty}S_{r_n}(x_n)
+ \ \Rightarrow\ \forall n:\ x\notin A_n
+ \ \Rightarrow\ x\notin\bigcup_{n=1}^{\infty} A_n
+ \ \Rightarrow\ x\notin A .\qedhere
+\end{gather*}
+% С. 8: в последней строке рукописи ∃ n, но на с. 9 в замечании стоит ∀ n.
+% Радиусы нужно выбирать настолько малыми, чтобы замкнутые шары тоже
+% лежали в соответствующих открытых разностях; в рукописи это не уточняется.
 \end{proof}
-\begin{remark}
-Формулировка воспроизведена по конспекту. Если допускать пустое
-метрическое пространство, для утверждения требуется условие $X\ne\varnothing$.
-\end{remark}
-
 \begin{lemma}[О вложенных шарах]
-Пусть $(X,\rho)$ полно и
-\[
-    S_{r_1}(x_1)\supset S_{r_2}(x_2)\supset\dots,
-    \qquad\lim_{n\to\infty}r_n=0.
-\]
+Пусть $(X,\rho)$ --- полное метрическое пространство.
+$S_{r_1}(x_1)\supset S_{r_2}(x_2)\supset\cdots$ и $\lim_{n\to\infty}r_n=0$.
 Тогда $\bigcap_{n=1}^\infty S_{r_n}(x_n)\ne\varnothing$.
 \end{lemma}
 \begin{proof}
-При $m>n$ имеем $x_m\in S_{r_n}(x_n)$, то есть
-$\rho(x_n,x_m)\leqslant r_n$.
-Последовательность $\{x_n\}$ фундаментальна, поэтому по полноте $x_n\to x\in X$.
-При фиксированном $n$, переходя к пределу по $m$, получаем
-\[
-    \rho(x_n,x)\leqslant r_n,\qquad x\in S_{r_n}(x_n).
-\]
-Это верно для всех $n$, следовательно,
-$x\in\bigcap_{n=1}^\infty S_{r_n}(x_n)$.
+$\rho(x_n,x_m)\leqslant r_n$, $\forall n<m$.
+Так как $r_n\to0$, то $\{x_n\}$ фундаментальна.
+В силу полноты $(X,\rho)$ $x_n\to x\in X$.
+$\rho(x_n,x_m)\leqslant r_n\ \xRightarrow[m\to\infty]{}\ \rho(x_n,x)\leqslant r_n,\
+\forall n\Rightarrow\forall n:\ x\in S_{r_n}(x_n)$.
+% С. 9: для замкнутого шара строгое «<» заменено на «≤».
 \end{proof}
