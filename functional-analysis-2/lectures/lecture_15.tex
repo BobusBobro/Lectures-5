@@ -1,0 +1,290 @@
+% !TeX root = ../main.tex
+% Источник: lect15.pdf, с. 1–4 (с. 5 пустая).
+\section{Лекция 15. Ортонормированные системы в гильбертовом пространстве}
+
+\begin{definition}
+Система элементов $\{x_i\}_{i\in I}$, где $x_i\in H$ и $x_i\ne0$,
+называется \emph{ортогональной системой} (ОС) в гильбертовом пространстве $H$,
+если $\langle x_i,x_j\rangle=0$ при $i\ne j$, и \emph{нормированной}, если
+$\|x_i\|=1$ для всех $i\in I$. Ортогональная и нормированная система называется
+\emph{ортонормированной системой} (ОНС).
+\end{definition}
+Всякую ортогональную систему $\{x_i\}_{i\in I}$ можно нормировать, полагая
+$y_i:=x_i/\|x_i\|$. Тогда $\{y_i\}_{i\in I}$ будет ОНС.
+
+\begin{definition}
+Ортогональная система $\{x_i\}_{i\in I}$ называется \emph{полной} в $H$, если
+для всякого $y\in H$, такого что $\langle x_i,y\rangle=0$ для всех $i\in I$,
+следует $y=0$. Ортогональная система $\{x_i\}_{i\in I}$ называется
+\emph{замкнутой в подпространстве} $L\subset H$, если
+$\overline{\operatorname{sp}\{x_i\}_{i\in I}}=L$.
+Замкнутая в $H$ ортогональная система называется просто замкнутой.
+\end{definition}
+
+\begin{example}
+Пусть
+\[
+ \ell_2(I):=\left\{x=\{x_i\}_{i\in I}\ \middle|\ x_i\in\mathbb F,\quad
+ \sum_{i\in I}|x_i|^2<\infty\right\}.
+\]
+Здесь предполагается, что координаты $x_i\ne0$ только для не более чем счётного
+числа индексов $i\in I$. Скалярное произведение и норма имеют вид
+\[
+ \langle x,y\rangle=\sum_{i\in I}x_i\overline{y_i},\qquad
+ \|x\|=\sqrt{\langle x,x\rangle}
+ =\left(\sum_{i\in I}|x_i|^2\right)^{1/2}<\infty.
+\]
+Пространство $\ell_2(I)$ является частным случаем пространства $L_2(X,\mu)$,
+где $X=I$ и мера $\mu(A)=|A|$ --- число точек множества $A\subset I$.
+Поэтому $\ell_2(I)$ --- гильбертово пространство. Его элементы
+$e_i:=\{\delta_{ij}\}_{j\in I}$, где
+\[
+ \delta_{ij}=\begin{cases}1,&i=j,\\0,&i\ne j,\end{cases}
+\]
+--- символ Кронекера, образуют полную ОНС в $\ell_2(I)$.
+Если множество $I$ несчётно, то пространство $\ell_2(I)$ несепарабельно.
+\end{example}
+
+\begin{example}
+Пространство последовательностей
+\[
+ \ell_2:=\ell_2(\mathbb N)
+ =\left\{x=\{x_n\}\mid x_n\in\mathbb F,\quad
+ \sum_{n=1}^{\infty}|x_n|^2<\infty\right\}
+\]
+является гильбертовым пространством. Скалярное произведение и норма
+\[
+ \langle x,y\rangle=\sum_{n=1}^{\infty}x_n\overline{y_n},\qquad
+ \|x\|=\left(\sum_{n=1}^{\infty}|x_n|^2\right)^{1/2}.
+\]
+Элементы $e_n=\{\delta_{ni}\}_{i=1}^{\infty}$ образуют полную ОНС в $\ell_2$.
+Пространство $\ell_2$ является сепарабельным.
+\end{example}
+
+\begin{lemma}
+Если $H$ --- сепарабельное гильбертово пространство, то в нём всякая
+ортонормированная система не более чем счётна.
+\end{lemma}
+\begin{proof}
+Предположим, что $\{x_i\}_{i\in I}\subset H$ --- несчётная ОНС. Тогда
+\[
+ \|x_i-x_j\|^2=\langle x_i-x_j,x_i-x_j\rangle
+ =\langle x_i,x_i\rangle+\langle x_j,x_j\rangle=2,
+ \quad\text{т.е. }\|x_i-x_j\|=\sqrt2,\quad i\ne j.
+\]
+Рассмотрим множество шаров $U_{1/2}(x_i)$, $i\in I$. Если
+$x\in U_{1/2}(x_i)\cap U_{1/2}(x_j)$, то
+\[
+ \|x_i-x_j\|\le\|x_i-x\|+\|x-x_j\|<1.
+\]
+Поэтому шары $U_{1/2}(x_i)$ не пересекаются. Так как шаров несчётное число,
+то всякое всюду плотное множество в $H$ является несчётным, т.е. $H$
+несепарабельно. Противоречие.
+\end{proof}
+
+Далее мы будем рассматривать только счётные ОНС. Пусть
+$\{e_n\}_{n=1}^{\infty}\subset H$ --- ОНС в гильбертовом пространстве $H$.
+Числа $c_n=\langle x,e_n\rangle$ называются \emph{коэффициентами Фурье}
+элемента $x\in H$. Ряд $\sum_{n=1}^{\infty}c_ne_n$ называется \emph{рядом Фурье}
+элемента $x\in H$. Если для всех $x\in H$ ряд Фурье сходится к $x$, т.е.
+\[
+ x=\lim_{n\to\infty}S_n,\qquad S_n=\sum_{k=1}^{n}c_ke_k,
+\]
+то ОНС называется \emph{базисом} $H$.
+
+\textbf{Неравенство Бесселя.}
+\[
+ \sum_{n=1}^{\infty}|c_n|^2\le\|x\|^2,
+ \qquad c_n=\langle x,e_n\rangle.
+\]
+\[
+ \|x-S_n\|^2=\langle x-S_n,x-S_n\rangle
+ =\langle x,x\rangle-2\operatorname{Re}\langle x,S_n\rangle
+ +\langle S_n,S_n\rangle
+ =\|x\|^2-\sum_{k=1}^{n}|c_k|^2\ge0,\quad\forall n.
+\]
+
+\textbf{Равенство Парсеваля.}
+\[
+ \|x\|^2=\sum_{n=1}^{\infty}|c_n|^2,
+ \qquad c_n=\langle x,e_n\rangle
+ \quad\Longleftrightarrow\quad
+ x=\sum_{n=1}^{\infty}c_ne_n.
+\]
+Если выполняется равенство Парсеваля, то
+$\|x-S_n\|^2=\|x\|^2-\sum_{k=1}^{n}|c_k|^2\to0$, т.е. ряд Фурье сходится.
+Обратное также следует из этого равенства.
+
+\begin{lemma}
+Если для всех $x\in H$ выполняется равенство Парсеваля, то для всех $x,y\in H$
+\[
+ \langle x,y\rangle=\sum_{n=1}^{\infty}a_n\overline{b_n},\qquad
+ a_n=\langle x,e_n\rangle,\quad b_n=\langle y,e_n\rangle.
+\]
+\end{lemma}
+\begin{proof}
+Так как $\langle x+\lambda y,e_n\rangle=a_n+\lambda b_n$, то в силу равенства
+Парсеваля
+\begin{align*}
+ \|x+\lambda y\|^2
+ &=\sum_{n=1}^{\infty}|a_n+\lambda b_n|^2\\
+ &=\sum_{n=1}^{\infty}|a_n|^2
+ +2\sum_{n=1}^{\infty}\operatorname{Re}(a_n\bar\lambda\overline{b_n})
+ +|\lambda|^2\sum_{n=1}^{\infty}|b_n|^2.
+\end{align*}
+И $\|x+\lambda y\|^2=\|x\|^2+2\operatorname{Re}(\bar\lambda\langle x,y\rangle)
++|\lambda|^2\|y\|^2$. Поэтому имеем равенство
+\[
+ \operatorname{Re}(\bar\lambda\langle x,y\rangle)
+ =\sum_{n=1}^{\infty}\operatorname{Re}(a_n\bar\lambda\overline{b_n}).
+\]
+Полагая в этом равенстве $\lambda=1$ и $i$, получим
+\[
+ \operatorname{Re}\langle x,y\rangle
+ =\sum_{n=1}^{\infty}\operatorname{Re}(a_n\overline{b_n}),\qquad
+ \operatorname{Im}\langle x,y\rangle
+ =\sum_{n=1}^{\infty}\operatorname{Im}(a_n\overline{b_n}),
+\]
+т.е. $\langle x,y\rangle=\operatorname{Re}\langle x,y\rangle
++i\operatorname{Im}\langle x,y\rangle
+=\sum_{n=1}^{\infty}a_n\overline{b_n}$.
+% Для вещественного пространства достаточно λ=1.
+\end{proof}
+
+\begin{theorem}[О замкнутости, Стеклова]
+ОНС $\{e_n\}_{n=1}^{\infty}$ замкнута тогда и только тогда, когда для всех
+$x\in H$ выполняется равенство Парсеваля.
+\end{theorem}
+\begin{proof}
+\emph{Необходимость.} Если $\{e_n\}_{n=1}^{\infty}$ замкнута, то для всех
+$x\in H$ и $\varepsilon>0$ существует $y=\sum_{k=1}^{n}\lambda_ke_k$,
+такой что $\|x-y\|<\varepsilon$. Пусть $L_n=\operatorname{sp}\{e_k\}_{k=1}^{n}$.
+Так как
+\[
+ \langle x-S_n,e_k\rangle=\langle x,e_k\rangle-c_k=0,\quad k=1,\ldots,n,
+\]
+то $x-S_n\perp L_n$. В силу свойства 1 метрической проекции
+\[
+ \rho(x,L_n)=\|x-S_n\|\le\|x-y\|<\varepsilon.
+\]
+Отсюда
+\[
+ \|x\|^2-\sum_{k=1}^{\infty}|c_k|^2
+ =\lim_{n\to\infty}\|x-S_n\|^2=0,
+\]
+т.е. выполняется равенство Парсеваля.
+
+\emph{Достаточность.} Если выполняется равенство Парсеваля, то
+$\lim_{n\to\infty}\|x-S_n\|=0$ для всех $x\in H$.
+Поэтому для всех $x\in H$ и $\varepsilon>0$ существует $n$, такое что
+$\|x-S_n\|<\varepsilon$, т.е. ОНС замкнута.
+\end{proof}
+
+\begin{theorem}
+ОНС замкнута в гильбертовом пространстве $H$ тогда и только тогда, когда
+она является полной в $H$.
+\end{theorem}
+\begin{proof}
+\emph{Необходимость.} Пусть $\{e_n\}_{n=1}^{\infty}$ замкнута в $H$ и
+$x\in H$. Если коэффициенты Фурье $c_n=\langle x,e_n\rangle=0$ для всех $n$,
+то по теореме Стеклова получим
+\[
+ \|x\|^2=\sum_{n=1}^{\infty}|c_n|^2=0,
+\]
+т.е. $x=0$. Поэтому ОНС является полной в $H$.
+
+\emph{Достаточность.} Пусть $\{e_n\}_{n=1}^{\infty}$ полна в $H$ и
+$L=\operatorname{sp}\{e_n\}$. По условию полноты $L^\perp=0$.
+Если $y\in\overline L$, то существуют $y_n\in L$, такие что $y_n\to y$
+при $n\to\infty$. Тогда в силу непрерывности скалярного произведения получим
+\[
+ \langle y,e_k\rangle=\lim_{n\to\infty}\langle y_n,e_k\rangle=0,\quad\forall k.
+\]
+По условию полноты $\overline L^\perp=0$. Тогда по теореме об ортогональном
+разложении $H=\overline L\oplus\overline L^\perp=\overline L$, т.е. ОНС замкнута.
+% Ошибка в оригинале, с. 3: при y∈L и y_n∈L вывод ⟨y,e_k⟩=0 неверен.
+% Сохраняем исходную запись; исправление: y∈(\overline L)^⊥ и y_n∈L^⊥.
+\end{proof}
+
+\begin{theorem}[Метод ортогонализации Грама--Шмидта]
+Для всякой линейно независимой системы $\{x_n\}_{n=1}^{\infty}$ в
+гильбертовом пространстве $H$ существует ОНС $\{e_n\}_{n=1}^{\infty}$,
+такая что $e_n\in\operatorname{sp}\{x_k\}_{k=1}^{n}$.
+\end{theorem}
+\begin{proof}
+Пусть $y_1=x_1$ и $e_1:=y_1/\|y_1\|$. Далее пусть
+$y_2=x_2-\langle x_2,e_1\rangle e_1$ и $e_2:=y_2/\|y_2\|$, и т.д. Пусть
+\[
+ y_n=x_n-\sum_{k=1}^{n-1}\langle x_n,e_k\rangle e_k,
+ \qquad e_n:=y_n/\|y_n\|.
+\]
+Тогда $\langle e_n,e_k\rangle=0$ для всех $k=1,\ldots,n-1$.
+Так как $\{x_n\}$ линейно независима, то $y_n\ne0$ для всех $n$.
+Кроме того, очевидно, что $e_n\in\operatorname{sp}\{x_k\}_{k=1}^{n}$.
+\end{proof}
+
+\begin{theorem}[Рисса--Фишера об изоморфизме]
+Сепарабельное гильбертово пространство $H$ изометрически изоморфно либо
+конечномерному евклидову пространству $\mathbb F^n$, либо бесконечномерному
+пространству $\ell_2$.
+\end{theorem}
+\begin{proof}
+По условию сепарабельности существует замкнутая система
+$\{y_n\}_{n=1}^{\infty}$ в $H$. Отбрасывая те $y_n$, которые
+$y_n\in\operatorname{sp}\{y_k\}_{k=1}^{n-1}$, мы получим замкнутую линейно
+независимую систему $\{x_n\}$ в $H$.
+Если система $\{x_n\}$ конечна, то $\dim H<\infty$. Если система $\{x_n\}$
+бесконечна, то $\dim H=\infty$. Доказательства этих двух случаев аналогичны.
+
+Для определённости считаем, что $\dim H=\infty$. Методом ортогонализации
+Грама--Шмидта построим замкнутую ОНС $\{e_n\}_{n=1}^{\infty}$.
+По теореме Стеклова для всех $x\in H$
+\[
+ x=\sum_{n=1}^{\infty}c_ne_n,\qquad c_n=\langle x,e_n\rangle.
+\]
+Пусть $A\colon H\to\ell_2$, т.е. $A(x)=c$, где $c=\{c_n\}_{n=1}^{\infty}\in\ell_2$.
+В силу равенства Парсеваля $\|A(x)\|=\|x\|$ для всех $x\in H$,
+т.е. отображение $A$ изометрично. Докажем, что образ $\operatorname{Im}A=\ell_2$.
+Пусть $S_n=\sum_{k=1}^{n}c_ke_k$, тогда
+\[
+ \|S_m-S_n\|^2=\langle S_m-S_n,S_m-S_n\rangle
+ =\sum_{k=n+1}^{m}|c_k|^2\to0,
+\]
+так как $\sum_{n=1}^{\infty}|c_n|^2<\infty$. В силу полноты $H$ существует
+$\lim_{m\to\infty}S_m=x\in H$. Так как
+\[
+ \langle x,e_n\rangle=\lim_{m\to\infty}\langle S_m,e_n\rangle=c_n,\quad\forall n,
+\]
+то $A(x)=c$ и, значит, $\operatorname{Im}A=\ell_2$.
+Таким образом, $A\colon H\to\ell_2$ --- изометрический изоморфизм.
+% В источнике в предпоследней строке записано F(x)=c; согласовано с A(x)=c.
+\end{proof}
+
+\begin{example}
+Тригонометрическая система $e_n(x)=e^{inx}$, $n\in\mathbb Z$, где
+$x\in[0,2\pi]$.
+Докажем, что она образует ОНС в пространстве $L_2(X,\mu)$, где
+$X=[0,2\pi]$ и мера $d\mu=dx/(2\pi)$.
+\[
+ \langle e_m,e_n\rangle
+ =\int_0^{2\pi}e^{i(m-n)x}\frac{dx}{2\pi}
+ =\begin{cases}
+ 1,&n=m,\\
+ \dfrac{e^{2\pi i(m-n)}-1}{2\pi i(m-n)}=0,&n\ne m.
+ \end{cases}
+\]
+Докажем, что $\{e_n\}_{n\in\mathbb Z}$ замкнута в пространстве $L_2(X,\mu)$.
+Для всех $f\in L_2(X,\mu)$ и $\varepsilon>0$ существует непрерывная функция
+$g\in C[0,2\pi]$, такая что $\|f-g\|<\varepsilon/3$. Далее существует
+$h\in C[0,2\pi]$, такая что $h(0)=h(2\pi)$ и $\|g-h\|<\varepsilon/3$.
+По теореме Вейерштрасса существует полином
+\[
+ P(x)=\sum_{k=-n}^{n}c_ke^{ikx},\qquad \|h-P\|<\varepsilon/3.
+\]
+Отсюда по неравенству треугольника
+\[
+ \|f-P\|\le\|f-g\|+\|g-h\|+\|h-P\|<\varepsilon.
+\]
+Таким образом, тригонометрическая система замкнута в $L_2(X,\mu)$ и,
+значит, полна в $L_2(X,\mu)$.
+\end{example}

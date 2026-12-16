@@ -1,0 +1,225 @@
+% !TeX root = ../main.tex
+% Источник: lect13.pdf, с. 1–4 (с. 5 пустая).
+\section{Лекция 13. Принцип равномерной ограниченности и слабая сходимость}
+
+\begin{lemma}\label{fa13:baire}
+Пусть $(X,\rho)$ --- полное метрическое пространство и $f_i\colon X\to\mathbb R$ --- непрерывные функции, $i\in I$. Тогда, если
+\[
+ f(x):=\sup_{i\in I}f_i(x)<\infty,\qquad\forall x\in X,
+\]
+то $\exists S'_r(x_0)\subset X$ и $c>0$, т.\,ч. $f(x)\leqslant c$, $\forall x\in S'_r(x_0)$.
+\end{lemma}
+\begin{proof}
+Заметим, что в силу непрерывности функций $f_i$ все множества $\{x\mid f_i(x)\leqslant n\}$ замкнуты. Поэтому
+\[
+ \{x\mid f(x)\leqslant n\}=\bigcap_{i\in I}\{x\mid f_i(x)\leqslant n\}
+\]
+--- замкнутое множество. При этом по условию
+\[
+ X=\bigcup_{n=1}^{\infty}\{x\mid f(x)\leqslant n\}.
+\]
+Следовательно, по теореме Бэра $\exists n$ и $\exists S'_r(x_0)\subset\{x\mid f(x)\leqslant n\}$.
+\end{proof}
+
+\subsection{Принцип равномерной ограниченности для операторов}
+\begin{theorem}[Банаха--Штейнгауза]\label{fa13:bs}
+Пусть $E_1$ --- полное нормированное пространство и $E_2$ --- нормированное пространство. Тогда, если $A_i\in L(E_1,E_2)$, $i\in I$, и
+\[
+ \forall x\in E_1\quad\sup_{i\in I}\|A_i x\|<\infty,
+ \qquad\text{то}\qquad\sup_{i\in I}\|A_i\|<\infty.
+\]
+\end{theorem}
+\begin{proof}
+Пусть $p_i(x):=\|A_i x\|$ и $p(x)=\sup_{i\in I}p_i(x)$ --- полунормы. Так как $\forall x\in E_1\ p(x)<\infty$, то по лемме~\ref{fa13:baire} $\exists S'_r(x_0)$ и $c>0$, т.\,ч. $p(x)\leqslant c$, $\forall x\in S'_r(x_0)$. Поскольку $p(-x)=p(x)$, то $p(x)\leqslant c$, $\forall x\in S'_r(-x_0)$. Поэтому, если $x\in S'_r(0)$, то
+\[
+ p(x)=p\left(\frac{x-x_0}{2}+\frac{x+x_0}{2}\right)
+ \leqslant\frac12p(x-x_0)+\frac12p(x+x_0)\leqslant c.
+\]
+Отсюда
+\begin{align*}
+ \|A_i\|&=\sup_{\|x\|\leqslant1}\|A_i x\|
+ =\sup_{x\in S'_1(0)}p_i(x)
+ =\frac1r\sup_{x\in S'_r(0)}p_i(x)\\
+ &\leqslant\frac1r\sup_{x\in S'_r(0)}p(x)\leqslant\frac cr,\qquad\forall i\in I.\qedhere
+\end{align*}
+% В источнике первое и второе выражения для нормы записаны с открытым и закрытым шаром.
+\end{proof}
+
+\begin{corollary}
+Пусть $E$ --- полное нормированное пространство. Тогда, если $f_i\in E^*$, $i\in I$, и $\forall x\in E\ \sup_{i\in I}|f_i(x)|<\infty$, то $\sup_{i\in I}\|f_i\|<\infty$. Таким образом, из поточечной ограниченности функционалов следует их ограниченность по норме.
+\end{corollary}
+
+\begin{definition}
+Последовательность операторов $\{A_n\}\subset L(E_1,E_2)$ сходится равномерно к оператору $A\in L(E_1,E_2)$, если $\|A_n-A\|\to0$ ($n\to\infty$). Последовательность операторов $\{A_n\}\subset L(E_1,E_2)$ сходится сильно к оператору $A\colon E_1\to E_2$, если $\|A_nx-Ax\|\to0$ ($n\to\infty$), $\forall x\in E_1$.
+\end{definition}
+
+\textbf{Свойства сильной сходимости.}
+\begin{enumerate}
+\item Если $\{A_n\}\subset L(E_1,E_2)$ сходится равномерно к $A$, то она сходится сильно к $A$, так как
+\[
+ \|A_nx-Ax\|\leqslant\|A_n-A\|\cdot\|x\|\to0,\qquad\forall x\in E_1.
+\]
+\item Если $\{A_n\}\subset L(E_1,E_2)$ сходится сильно к оператору $A\colon E_1\to E_2$, то $\|A\|\leqslant\varliminf_{n\to\infty}\|A_n\|$. Кроме того, если $E_1$ полно, то $A\in L(E_1,E_2)$.
+
+В самом деле, выберем $\{A_{n_k}\}$, т.\,ч. $\lim_{k\to\infty}\|A_{n_k}\|=\varliminf_{n\to\infty}\|A_n\|$. Тогда
+\[
+ \|Ax\|=\lim_{k\to\infty}\|A_{n_k}x\|
+ \leqslant\lim_{k\to\infty}\|A_{n_k}\|\cdot\|x\|
+ =\varliminf_{n\to\infty}\|A_n\|\cdot\|x\|,\qquad\forall x\in E_1.
+\]
+Отсюда $\|A\|\leqslant\varliminf_{n\to\infty}\|A_n\|$. В силу сильной сходимости $A_nx\to Ax$, $\forall x\in E_1$, получим $\sup_n\|A_nx\|<\infty$, $\forall x\in E_1$. Поэтому, если $E_1$ полно, то по теореме Банаха--Штейнгауза $\sup_n\|A_n\|<\infty$ и, значит, $A\in L(E_1,E_2)$.
+\end{enumerate}
+
+\begin{theorem}[Критерий сильной сходимости операторов]\label{fa13:strong}
+Пусть $E_1$ и $E_2$ --- полные нормированные пространства. Последовательность операторов $\{A_n\}\subset L(E_1,E_2)$ сходится сильно к оператору $A\in L(E_1,E_2)\Longleftrightarrow$ когда
+\begin{enumerate}
+\item $\sup_n\|A_n\|<\infty$;
+\item $\exists M\subset E_1$, т.\,ч. $\overline{\operatorname{sp}M}=E_1$ и $\forall x\in M$ последовательность $\{A_nx\}$ фундаментальна в пространстве $E_2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Необходимость.} Условие 1) следует из свойства 2) сильной сходимости, а условие 2) очевидно, так как всякая сходящаяся последовательность фундаментальна.
+
+\emph{Достаточность.} Пусть $L=\operatorname{sp}M$ --- линейная оболочка $M$. Так как последовательность $\{A_nx\}$ по условию 2) фундаментальна $\forall x\in M$, то она будет фундаментальна $\forall x\in L$.
+
+Поскольку $\overline L=E_1$, то $\forall y\in E_1$, $\forall\varepsilon>0$ $\exists x\in L$, т.\,ч. $\|y-x\|<\varepsilon/(4c)$, где $c=\sup_n\|A_n\|$. Кроме того, так как $\forall x\in L$ последовательность $\{A_nx\}$ фундаментальна в $E_2$, то $\exists N$, $\forall n,m\geqslant N$, $\|A_nx-A_mx\|<\varepsilon/4$. Тогда
+\begin{align*}
+ \|A_ny-A_my\|&\leqslant\|A_ny-A_nx\|+\|A_nx-A_mx\|+\|A_mx-A_my\|\\
+ &\leqslant\|A_n\|\cdot\|y-x\|+\|A_nx-A_mx\|
+ +\|A_m\|\cdot\|y-x\|<\varepsilon,\quad\forall n,m\geqslant N.
+\end{align*}
+Поэтому $\{A_ny\}$ сходится к $Ay$ в пространстве $E_2$, т.\,е. $\forall y\in E_1$ $\exists\lim_{n\to\infty}A_ny:=Ay$. Оператор $A\colon E_1\to E_2$ является линейным, так как
+\begin{align*}
+ A(\lambda_1y_1+\lambda_2y_2)
+ &=\lim_{n\to\infty}A_n(\lambda_1y_1+\lambda_2y_2)\\
+ &=\lambda_1\lim_{n\to\infty}A_ny_1+\lambda_2\lim_{n\to\infty}A_ny_2
+ =\lambda_1Ay_1+\lambda_2Ay_2.
+\end{align*}
+В силу свойства 2) сильной сходимости $A\in L(E_1,E_2)$.
+% Если c=0, все операторы нулевые и доказываемый переход очевиден.
+\end{proof}
+
+\subsection{Слабая и слабая\texorpdfstring{$^*$}{*} сходимость}
+
+\begin{definition}
+Последовательность $\{f_n\}\subset E^*$ сходится сильно к $f\colon E\to\mathbb F$,
+если $\|f_n-f\|\to0$ ($n\to\infty$). Последовательность $\{f_n\}\subset E^*$
+сходится слабо$^*$, если $f_n(x)\to f(x)$, $\forall x\in E$.
+\end{definition}
+\begin{enumerate}
+\item Если $\{f_n\}\subset E^*$ сходится сильно к $f\in E^*$, то она сходится слабо$^*$ к $f$, так как
+\[
+ |f_n(x)-f(x)|\leqslant\|f_n-f\|\cdot\|x\|\to0\quad(n\to\infty),\qquad\forall x\in E.
+\]
+\item Если $f_n\to f$ слабо$^*$, то $\|f\|\leqslant\liminf_{n\to\infty}\|f_n\|$.
+Если, кроме того, $E$ полно, то $f\in E^*$. Свойство 2) вытекает из соответствующего свойства операторов.
+\end{enumerate}
+
+\begin{theorem}[Критерий слабой$^*$ сходимости]\label{fa12:weakstar}
+Пусть $E$ --- полное нормированное пространство. Тогда $\{f_n\}\subset E^*$
+сходится слабо$^*\iff$
+\begin{enumerate}
+\item $\sup_{n\in\mathbb N}\|f_n\|<\infty$;
+\item $\exists M\subset E:\ \overline{\operatorname{sp}M}=E$ и
+ $\{f_n(x)\}$ фундаментальна, $\forall x\in M$, в $\mathbb F$.
+\end{enumerate}
+\end{theorem}
+% С. 44: исправлено M⊂E* на M⊂E, как следует из области определения f_n.
+Теорема~\ref{fa12:weakstar} является следствием теоремы~\ref{fa13:strong}, так как $E^*=L(E,\mathbb F)$.
+\begin{definition}
+Пусть $E^{**}=(E^*)^*$. Отображение $J\colon E\to E^{**}$:
+$J(x)=\delta_x$, $\delta_x(f)=f(x)$, $\forall f\in E^*$, называется
+естественным вложением $E$ в $E^{**}$.
+\end{definition}
+
+\begin{theorem}
+Если $E$ --- нормированное пространство, то $J\colon E\to E^{**}$
+является изометрическим линейным оператором.
+\end{theorem}
+\begin{proof}
+$\delta_x$ --- линейный функционал, так как
+\begin{align*}
+ \delta_x(f+g)&=(f+g)(x)=f(x)+g(x)=\delta_x(f)+\delta_x(g),\\
+ \delta_x(\lambda f)&=\lambda f(x)=\lambda\delta_x(f).
+\end{align*}
+\[
+ |\delta_x(f)|=|f(x)|\leqslant\|f\|\cdot\|x\|
+ \quad\Rightarrow\quad\|\delta_x\|\leqslant\|x\|
+ \quad\Rightarrow\quad \delta_x\in E^{**}.
+\]
+По следствию~\ref{fa12:norming} из теоремы Хана--Банаха
+$\exists g\in E^*:\ g(x)=\|x\|$ и $\|g\|=1$.
+\[
+ \delta_x(g)=g(x)=\|x\|\quad\Rightarrow\quad\|\delta_x\|=\|x\|
+ \quad\Rightarrow\quad J\text{ изометрично}.
+\]
+\begin{align*}
+ J(x+y)(f)&=\delta_{x+y}(f)=f(x+y)=f(x)+f(y)
+ =\delta_x(f)+\delta_y(f)=(J(x)+J(y))(f),\\
+ J(\lambda x)(f)&=\delta_{\lambda x}(f)=f(\lambda x)=\lambda f(x)
+ =\lambda\delta_x(f)=(\lambda J(x))(f).
+\end{align*}
+% С. 44: у J на обеих сторонах равенств восстановлено применение к f.
+\end{proof}
+
+\begin{definition}
+Если $\operatorname{Im}J=E^{**}$, то $E$ называется рефлексивным.
+\end{definition}
+\begin{example}
+Пространства $L_p(X,\mu)$, $1<p<\infty$, рефлексивны. Если $J(f)=\delta_f$, то
+\[
+ \delta_f(g)=\int_X fg\,d\mu,\qquad f\in L_p(X,\mu),\quad g\in L_q(X,\mu),
+ \qquad \frac1p+\frac1q=1,
+\]
+т.\,е. $J(f)=f$ является тождественным отображением $L_p(X,\mu)$.
+Пространства $C[a,b]$, $L_1[a,b]$, $L_\infty[a,b]$, $l_1$, $l_\infty$ не являются рефлексивными.
+\end{example}
+
+\begin{example}
+Конечномерное нормированное пространство $E$ рефлексивно. Пусть размерность пространства $\dim E=n$ и $\{e_i\}_{i=1}^{n}$ --- базис пространства $E$. Тогда
+\[
+ \forall x\in E,\quad x=\sum_{i=1}^{n}x_i e_i,\qquad x_i\in\mathbb F.
+\]
+Если $y\in E^*$, то $y(x)=\sum_{i=1}^{n}x_i y_i$, где $y_i:=y(e_i)\in\mathbb F$. В силу изоморфизма $E$ и $\mathbb F^n$ можно отождествить $x\in E$ с $x=\{x_i\}_{i=1}^{n}$, а функционал $y\in E^*$ с $y=\{y_i\}_{i=1}^{n}$. Пусть $J(x)=\delta_x$, тогда
+\[
+ \delta_x(y)=y(x)=\sum_{i=1}^{n}x_i y_i.
+\]
+Следовательно, $J(x)=x$ является тождественным отображением. $\square$
+\end{example}
+
+\begin{definition}
+Пусть $E$ --- нормированное пространство. Последовательность $\{x_n\}\subset E$
+сходится сильно, если $\|x_n-x\|\to0$ ($n\to\infty$). Последовательность
+$\{x_n\}\subset E$ сходится слабо к $x\in E$, если $f(x_n)\to f(x)$,
+$\forall f\in E^*$.
+\end{definition}
+\begin{enumerate}
+\item Если $x_n\to x$ сильно, то $x_n\to x$ слабо.
+\item Если $x_n\to x$ слабо, то $\|x\|\leqslant\liminf_{n\to\infty}\|x_n\|$.
+\item Если $E$ рефлексивно, то слабая сходимость в $E^*$ совпадает
+со слабой$^*$ сходимостью.
+\end{enumerate}
+\begin{theorem}[Критерий слабой сходимости]\label{fa12:weak}
+Пусть $E$ --- нормированное пространство. Тогда $\{x_n\}\subset E$ сходится
+слабо к $x\in E\iff$
+\begin{enumerate}
+\item $\sup_{n\in\mathbb N}\|x_n\|<\infty$;
+\item $\exists M\subset E^*:\ \overline{\operatorname{sp}M}=E^*$ и
+ $f(x_n)\to f(x)$, $\forall f\in M$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$x_n\to x$ слабо $\iff\delta_{x_n}\to\delta_x$ слабо$^*$.
+Поскольку $J\colon E\to E^{**}$ изометрично, то свойства 1 и 2 и
+теорема~\ref{fa12:weak} вытекают из соответствующих свойств 1 и 2,
+теоремы~\ref{fa12:weakstar} для слабой$^*$ сходимости.
+\end{proof}
+
+\begin{example}
+Последовательность функций $\{f_n\}\subset C[a,b]$ сходится слабо к $f\in C[a,b]\Longleftrightarrow$
+\begin{enumerate}
+\item $\sup_n\|f_n\|<\infty$;
+\item $\forall x\in[a,b]$, $f_n(x)\to f(x)$.
+\end{enumerate}
+Для доказательства достаточности этих условий нужно использовать теорему Рисса и теорему Лебега о мажорируемой сходимости.
+\end{example}
