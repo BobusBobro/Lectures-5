@@ -341,22 +341,20 @@ a_i=\inf_{x\in A_i}f(x),
 % ИСПРАВЛЕНО: с. 43, в |f| должен стоять плюс между f_+ и f_-.
 
 \begin{lemma}[Фату]
-Если \(f_n\ge0\) измеримы и \(f=\lim_nf_n\), то
+Пусть \(f_n\colon X\to\mathbb R_+\) --- неотрицательные измеримые функции и
+\(f(x)=\varliminf_{n\to\infty}f_n(x)\) для всех \(x\in X\). Тогда
 \[
 \int_Xf\,d\mu\le\varliminf_n\int_Xf_n\,d\mu.
 \]
 \end{lemma}
 
 \begin{proof}
-Положим \(g_n=\inf_{i\ge n}f_i\). Тогда \(g_n\uparrow f\), и
+Пусть \(g_n(x)=\inf_{k\ge n}f_k(x)\). Тогда \(g_n(x)\uparrow f(x)\),
+\(x\in X\). По теореме о монотонной сходимости
 
 \[
-\int_Xf\,d\mu=\lim_n\int_Xg_n\,d\mu
-\le\lim_n\inf_{i\ge n}\int_Xf_i\,d\mu.
-\]
-
-\[
- \lim_{n\to\infty}\inf_{i\ge n}\int_X f_i\,d\mu
+\int_Xf\,d\mu=\lim_{n\to\infty}\int_Xg_n\,d\mu
+\le\lim_{n\to\infty}\inf_{k\ge n}\int_Xf_k\,d\mu
  =\varliminf_{n\to\infty}\int_X f_n\,d\mu.
 \]
 \end{proof}
