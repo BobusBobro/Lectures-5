@@ -27,7 +27,7 @@ for subject in "${subjects[@]}"; do
     cd -- "$subject"
     latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
     if [[ "$subject" == continuum-mechanics ]]; then
-      # lectures.pdf содержит оригинальные презентации МСС.
+      # Презентации МСС публикуются в mss-1.pdf и mss-2.pdf.
       printf '\nГотовый PDF конспекта LaTeX: %s/build/main.pdf\n' "$PWD"
     else
       cp -- build/main.pdf lectures.pdf

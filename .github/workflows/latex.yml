@@ -30,7 +30,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lecture-pdfs
-          path: '*/lectures.pdf'
+          path: |
+            */lectures.pdf
+            continuum-mechanics/mss-1.pdf
+            continuum-mechanics/mss-2.pdf
           if-no-files-found: error
       - name: Update published PDFs
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

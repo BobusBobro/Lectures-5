@@ -5,7 +5,7 @@
 | Предмет | Готовый PDF | Исходники | Замечания к материалу |
 | --- | --- | --- | --- |
 | Комплексный анализ | [Читать PDF](complex-analysis/lectures.pdf) | [Открыть](complex-analysis/) | [Замечания](complex-analysis/complex_analysis_notes.md) |
-| Механика сплошных сред | [Презентации лекций 1–15](continuum-mechanics/lectures.pdf) | [Конспект LaTeX](continuum-mechanics/) | [Замечания к конспекту](continuum-mechanics/mss_notes.md) |
+| Механика сплошных сред | [МСС 1 · 26 лекций](continuum-mechanics/mss-1.pdf) · [МСС 2 · 15 лекций](continuum-mechanics/mss-2.pdf) | [Конспект LaTeX](continuum-mechanics/) | [Замечания к конспекту](continuum-mechanics/mss_notes.md) |
 | Функциональный анализ | [Читать PDF](functional-analysis/lectures.pdf) | [Открыть](functional-analysis/) | [Замечания](functional-analysis/functional_analysis_notes.md) |
 
 ## Структура
@@ -35,7 +35,8 @@
     ├── latexmkrc
     ├── lectures/
     ├── images/
-    └── lectures.pdf
+    ├── mss-1.pdf
+    └── mss-2.pdf
 ```
 
 ## Ubuntu: установка и сборка
@@ -61,7 +62,7 @@ bash scripts/build.sh functional-analysis
 `lectures.pdf` в папке этого предмета. LaTeX Workshop в VS Code собирает
 `build/main.pdf`; для обновления публикуемой копии используйте скрипт выше.
 
-PDF по МСС содержит объединённые презентации. Команда
+Два PDF по МСС содержат объединённые презентации. Команда
 `bash scripts/build.sh continuum-mechanics` собирает прежний конспект
 в `continuum-mechanics/build/main.pdf`.
 
