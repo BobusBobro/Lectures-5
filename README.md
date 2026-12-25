@@ -7,7 +7,6 @@
 | Комплексный анализ | [Читать PDF](complex-analysis/lectures.pdf) | [Открыть](complex-analysis/) | [Замечания](complex-analysis/complex_analysis_notes.md) |
 | Механика сплошных сред | [Презентации лекций 1–15](continuum-mechanics/lectures.pdf) | [Конспект LaTeX](continuum-mechanics/) | [Замечания к конспекту](continuum-mechanics/mss_notes.md) |
 | Функциональный анализ | [Читать PDF](functional-analysis/lectures.pdf) | [Открыть](functional-analysis/) | [Замечания](functional-analysis/functional_analysis_notes.md) |
-| Функциональный анализ_2 | [Читать PDF](functional-analysis-2/lectures.pdf) | [Открыть](functional-analysis-2/) | [Замечания](functional-analysis-2/functional_analysis_notes.md) |
 
 ## Структура
 
@@ -24,12 +23,6 @@
 │   ├── images/
 │   └── lectures.pdf
 ├── functional-analysis/
-│   ├── main.tex
-│   ├── preamble.tex
-│   ├── latexmkrc
-│   ├── lectures/
-│   └── lectures.pdf
-├── functional-analysis-2/
 │   ├── main.tex
 │   ├── preamble.tex
 │   ├── latexmkrc
@@ -62,7 +55,6 @@ bash scripts/build.sh
 ```bash
 bash scripts/build.sh complex-analysis
 bash scripts/build.sh functional-analysis
-bash scripts/build.sh functional-analysis-2
 ```
 
 Результат сборки — `build/main.pdf`, его копия для публикации —

@@ -1,181 +1,254 @@
 % !TeX root = ../main.tex
+% Рукопись, с. 9–13.
 \section{Лекция 3. Непрерывные функции. Теорема Арцела–Асколи. Нормированные пространства}
 
 \subsection{Замечание к теореме Бэра}
-
-В построении предыдущей лекции замкнутый шар каждого следующего шага выбирается внутри предыдущего открытого шара и вне \(\overline A_{n+1}\). Одной вложенности открытых шаров для вывода об их общем пересечении недостаточно. Выбор замкнутых шаров с радиусами \(r_n<1/n\) позволяет применить полноту и найти точку вне \(\bigcup_nA_n\).
-
+\begin{gather*}
+ U_{r_1}(x_1)\supset U_{r_2}(x_2)\supset\cdots,\quad\text{т.~ч. }
+ U_{r_n}(x_n)\cap\overline A_n=\varnothing,\quad\forall n,\\
+ \Downarrow\\[-2pt]
+ S_{r_1}(x_1)\supset S_{r_2}(x_2)\supset\cdots,\qquad
+ S_{r_n}(x_n)\cap A_n=\varnothing,\quad\forall n,\qquad r_n<\frac1n,\\
+ \exists x\in\bigcap_{n=1}^{\infty} S_{r_n}(x_n)\ne\varnothing
+ \ \Rightarrow\ \forall n,\ x\notin A_n\ \Rightarrow\
+ x\notin\bigcup_{n=1}^\infty A_n .
+\end{gather*}
+% С. 9: в последнем вхождении у автора ∈ вместо ∉.
 \subsection{Непрерывные функции на компакте}
-
-\begin{nameddefinition}{Пример 1}
-Для метрического пространства \(X\) положим
+Пусть $(X,\rho)$ --- метрическое пространство.
+\begin{example}
+$C(X)=\{f:X\to\mathbb R\mid f\text{ непрерывна и ограничена}\}$,
 \[
-C(X)=\{f:X\to\mathbb R:\ f\text{ непрерывна и ограничена}\},\qquad
-\|f\|=\sup_{x\in X}|f(x)|.
+ \|f\|=\sup_{x\in X}|f(x)|,\qquad C(X)\subset B(X).
 \]
-\end{nameddefinition}
-
-Пространство \(C(X)\) полно. Действительно, оно замкнуто в полном пространстве \(B(X)\). Пусть \(f_n\in C(X)\), \(\|f_n-f\|\to0\), \(f\in B(X)\). Для \(x_0\in X\) и \(\varepsilon>0\) выбираем \(n\) с \(\|f_n-f\|<\varepsilon/3\), а затем \(\delta>0\) по непрерывности \(f_n\) в \(x_0\). При \(\rho(x,x_0)<\delta\)
-
+\end{example}
+$B(X)$ полно. Докажем, что $C(X)$ полно. Докажем, что $C(X)$ замкнуто.
+Пусть $\{f_n\}\subset C(X)$, $f_n\rightrightarrows f\in B(X)$, так как $B(X)$ полно.
+\begin{gather*}
+ |f(x)-f(x_0)|\leqslant
+ \underbrace{|f(x)-f_n(x)|}_{<\varepsilon/3,\ \forall x}
+ +\underbrace{|f_n(x)-f_n(x_0)|}_{<\varepsilon/3\text{ при }\rho(x,x_0)<\delta}
+ +\underbrace{|f_n(x_0)-f(x_0)|}_{<\varepsilon/3}<\varepsilon
+ \\ \Rightarrow\ f\in C(X).
+\end{gather*}
+\begin{lemma}
+Если $f:X\to Y$ --- непрерывное отображение метрических пространств и $X$ ---
+компакт, то $f(X)$ --- компакт в $Y$.
+\end{lemma}
+\begin{proof}
+Пусть $\{y_n\}\subset f(X)$, то $\exists x_n\in X$, $f(x_n)=y_n$.
+$\exists x_{n_k}\to x\in X$ в силу секвенциальной компактности.
+$y_{n_k}=f(x_{n_k})\to f(x)=y\in f(X)$
+$\Rightarrow f(X)$ секвенциально компактно.
+\end{proof}
+\begin{corollary}
+Непрерывная функция $f:X\to\mathbb R$ на компакте $X$ достигает верхней и нижней граней.
+$\exists x_0\in X,\ f(x_0)=\sup_{x\in X} f(x)$,
+$\exists x_1\in X$, т.~ч. $f(x_1)=\inf_{x\in X}f(x)$.
+\end{corollary}
+\begin{definition}
+Функция $f:X\to\mathbb R$ равномерно непрерывна, если
 \[
-|f(x)-f(x_0)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(x_0)|+|f_n(x_0)-f(x_0)|<\varepsilon.
+ \forall\varepsilon>0\ \exists\delta>0\ \forall x,y:\quad
+ \rho(x,y)<\delta\ \Rightarrow\ |f(x)-f(y)|<\varepsilon .
 \]
-
-Поэтому \(f\in C(X)\). \(\square\)
-
-\begin{namedstatement}{Лемма 1}
-Непрерывный образ компактного метрического пространства компактен.
-\end{namedstatement}
-
-\textbf{Доказательство.} Пусть \(y_n=f(x_n)\in f(X)\). Выделим \(x_{n_k}\to x\in X\). Тогда \(y_{n_k}\to f(x)\in f(X)\), откуда следует секвенциальная компактность образа. \(\square\)
-
-\begin{namedstatement}{Следствие}
-Непрерывная вещественная функция на непустом компакте достигает верхней и нижней граней.
-\end{namedstatement}
-
-\begin{nameddefinition}{Определение 3.1}
-Функция \(f:X\to\mathbb R\) равномерно непрерывна, если
+\end{definition}
+\begin{lemma}
+Если $X$ --- компакт и $f\in C(X)$, то $f$ равномерно непрерывна.
+\end{lemma}
+\begin{proof}
+Предположим, что $f$ не является равномерно непрерывной.
 \[
-\forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in X:
-\rho(x,y)<\delta\ \Longrightarrow\ |f(x)-f(y)|<\varepsilon.
+ \exists\varepsilon>0\ \forall n\ \exists x_n,y_n:\quad
+ \rho(x_n,y_n)<1/n,\qquad |f(x_n)-f(y_n)|\geqslant\varepsilon .
 \]
-\end{nameddefinition}
-
-\begin{namedstatement}{Лемма 2}
-Непрерывная функция на компактном метрическом пространстве равномерно непрерывна.
-\end{namedstatement}
-
-\textbf{Доказательство.} Иначе существуют \(\varepsilon>0\) и точки \(x_n,y_n\in X\), для которых \(\rho(x_n,y_n)<1/n\), но \(|f(x_n)-f(y_n)|\ge\varepsilon\). Выделим \(x_{n_k}\to x\). Тогда
-
+$\exists x_{n_k}\to x$ и $\exists y_{n_k}\to y$, т.~ч.
+$\rho(x_{n_k},y_{n_k})<1/n_k$.
 \[
-\rho(y_{n_k},x)\le\rho(y_{n_k},x_{n_k})+\rho(x_{n_k},x)\to0.
+ \rho(x,y)\leqslant\rho(x,x_{n_k})+\rho(x_{n_k},y_{n_k})+\rho(y_{n_k},y)
+ \to0\ \Rightarrow\ \rho(x,y)=0,\quad x=y .
 \]
-
-По непрерывности \(f(x_{n_k})\to f(x)\) и \(f(y_{n_k})\to f(x)\), что противоречит нижней оценке разности. \(\square\)
+\[
+ |f(x)-f(y)|\leqslant |f(x)-f(x_{n_k})|
+ +|f(x_{n_k})-f(y_{n_k})|+|f(y_{n_k})-f(y)|\to0.\qedhere
+\]
+% С. 10: последняя строка воспроизведена по автору. Противоречие следует
+% из f(x_nk)→f(x)=f(y)←f(y_nk), то есть среднее слагаемое стремится к 0
+% при предшествующей оценке снизу ε.
+\end{proof}
 
 \subsection{Теорема Арцела--Асколи}
-
-\begin{nameddefinition}{Определение 3.2}
-Множество \(M\subset C(X)\) предкомпактно, если его замыкание в норме \(\|\cdot\|\) компактно.
-\end{nameddefinition}
-
-\begin{namedstatement}{Теорема Арцела--Асколи}
-Пусть \(X\) --- компакт. Множество \(M\subset C(X)\) предкомпактно тогда и только тогда, когда выполнены условия:
-\begin{enumerate}[start=1]
-\item существует \(C>0\), такое что \(\|f\|\le C\) для всех \(f\in M\);
-\item семейство равностепенно непрерывно в следующем равномерном смысле:
+\begin{theorem}[Арцела--Асколи]
+Пусть $X$ --- компакт. Множество $M\subset C(X)$ предкомпактно $\Longleftrightarrow$
+\begin{enumerate}
+\item Ограниченность $M$: $\exists C>0$, т.~ч. $\|f\|\leqslant C$, $\forall f\in M$.
+\item Равностепенная непрерывность $M$: $\forall\varepsilon>0\ \exists\delta>0$,
+т.~ч. $\forall x,y\in X:\ \rho(x,y)<\delta,\ \forall f\in M
+\Rightarrow |f(x)-f(y)|<\varepsilon$.
 \end{enumerate}
+\end{theorem}
+\begin{proof}
+$(\Rightarrow)$ 1. $\overline M$ компактно. По теореме Хаусдорфа $\overline M$ вполне
+ограничено $\Rightarrow\overline M$ ограничено $\Rightarrow \overline M\subset S_r(0)
+\Rightarrow\|f\|\leqslant r$, $\forall f\in M$.
+
+2. $\overline M$ вполне ограничено. $\exists\{f_i\}_{i=1}^{n}$ --- $\varepsilon/3$-сеть $M$.
+$f_i\in C(X)$, $f_i$ равномерно непрерывна. $\exists\delta_i>0$,
+$\forall x,y\in X:\ \rho(x,y)<\delta_i\Rightarrow |f_i(x)-f_i(y)|<\varepsilon/3$.
+Пусть $\delta=\min_{1\leqslant i\leqslant n}\delta_i>0$. Тогда
 \[
-\forall\varepsilon>0\ \exists\delta>0\ \forall f\in M\ \forall x,y\in X:
-\rho(x,y)<\delta\ \Longrightarrow\ |f(x)-f(y)|<\varepsilon.
+ |f(x)-f(y)|\leqslant
+ \underbrace{|f(x)-f_i(x)|}_{<\varepsilon/3}
+ +\underbrace{|f_i(x)-f_i(y)|}_{<\varepsilon/3\text{ при }\rho(x,y)<\delta}
+ +\underbrace{|f_i(y)-f(y)|}_{<\varepsilon/3}<\varepsilon .
 \]
-\end{namedstatement}
-
-\textbf{Доказательство.} \(\Rightarrow\allowbreak \). Компактное \(\overline M\) вполне ограничено, поэтому \(M\) ограничено. Возьмём конечную \(\varepsilon/3\)-сеть \(f_1,\ldots,f_n\) множества \(M\). Каждая \(f_i\) равномерно непрерывна. Выбираем \(\delta_i>0\), обеспечивающее изменение \(f_i\) меньше \(\varepsilon/3\), и полагаем \(\delta=\min_i\delta_i>0\). Для \(f\in M\) выбираем \(i\) с \(\|f-f_i\|\le\varepsilon/3\). Тогда при \(\rho(x,y)<\delta\)
-
+$(\Leftarrow)$ $\forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in X:\
+\rho(x,y)<\delta\Rightarrow |f(x)-f(y)|<\varepsilon/3$.
+Пусть $\{x_i\}_{i=1}^n$ --- $\delta$-сеть в $X$ по теореме Хаусдорфа.
+% С. 11: в рукописи ε-сеть; для ссылки на предыдущее условие нужен
+% радиус <δ (или открытая δ-сеть).
 \[
-|f(x)-f(y)|\le|f(x)-f_i(x)|+|f_i(x)-f_i(y)|+|f_i(y)-f(y)|<\varepsilon.
+ F:C(X)\to\mathbb R^n,\qquad F(f)=\{f(x_i)\}_{i=1}^{n}\in\mathbb R^n .
 \]
+$F(M)\subset\mathbb R^n$ --- ограниченное множество, так как
+$\|F(f)\|=(\sum_{i=1}^n |f(x_i)|^2)^{1/2}\leqslant\sqrt n\,C$
+по условию 1), $\forall f\in M$
+$\Rightarrow F(M)$ вполне ограничено
+$\Rightarrow\exists\{F(f_j)\}_{j=1}^{m}$ --- $\varepsilon/3$-сеть в $F(M)$.
 
-\(\Leftarrow\). Выберем \(\delta>0\), обеспечивающее изменение всех функций семейства меньше \(\varepsilon/3\), и конечную \(\delta/2\)-сеть \(x_1,\ldots,x_n\) в \(X\). Положим
-
-\[
-F(f)=(f(x_1),\ldots,f(x_n))\in\mathbb R^n,\qquad
-\|F(f)\|\le\sqrt n\,C\quad(f\in M).
-\]
-
-Ограниченное множество \(F(M)\) вполне ограничено. Выбираем конечную \(\varepsilon/3\)-сеть \(F(f_1),\ldots,F(f_m)\). Для \(f\in M\) выбираем один \(j\), такой что \(\|F(f)-F(f_j)\|\le\varepsilon/3\). Для каждой \(x\in X\) выбираем \(i\) с \(\rho(x,x_i)\le\delta/2\). Тогда
-
-\[
-\begin{aligned}
-|f(x)-f_j(x)|&\le|f(x)-f(x_i)|+|f(x_i)-f_j(x_i)|+|f_j(x_i)-f_j(x)|,\\
-|f(x_i)-f_j(x_i)|&\le\left(\sum_{k=1}^n|f(x_k)-f_j(x_k)|^2\right)^{1/2}\le\varepsilon/3.
-\end{aligned}
-\]
-
-Первое и третье слагаемые меньше \(\varepsilon/3\), поэтому \(\|f-f_j\|\le\varepsilon\). Значит, \(M\) вполне ограничено. Его замыкание полно как замкнутое подмножество \(C(X)\) и вполне ограничено; по теореме Хаусдорфа оно компактно. \(\square\)
+Докажем, что $\{f_j\}_{j=1}^{m}$ есть $\varepsilon$-сеть в $M$.
+\begin{align*}
+ |f(x)-f_j(x)|&\leqslant
+ \underbrace{|f(x)-f(x_i)|}_{<\varepsilon/3}
+ +|f(x_i)-f_j(x_i)|+
+ \underbrace{|f_j(x_i)-f_j(x)|}_{<\varepsilon/3}<\varepsilon,\\
+ |f(x_i)-f_j(x_i)|&\leqslant
+ \underbrace{\left(\sum_{i=1}^{n}|f(x_i)-f_j(x_i)|^2\right)^{1/2}}_
+ {\text{расстояние в }\mathbb R^n}<\varepsilon/3.\qedhere
+\end{align*}
+\end{proof}
 
 \subsection{Нормированные пространства}
-
-Пусть \(E\) --- линейное пространство над \(\mathbb F=\mathbb R\) или \(\mathbb C\).
-
-\begin{nameddefinition}{Определение 3.3}
-Функция \(p(x)=\|x\|\) называется нормой, если
-\begin{enumerate}[start=1]
-\item \(\|\lambda x\|=|\lambda|\|x\|\);
-\item \(\|x+y\|\le\|x\|+\|y\|\);
-\item \(\|x\|\ge0\), причём \(\|x\|=0\) равносильно \(x=0\). Пара \((E,\|\cdot\|)\) называется нормированным пространством.
+Пусть $E$ --- линейное пространство над полем $\mathbb F=\mathbb R$ или $\mathbb C$,
+$x,y\in E$, $x+y,\lambda x\in E$, $\lambda\in\mathbb F$.
+\begin{definition}
+Функция $p(x)=\|x\|$ называется нормой в $E$, если
+\begin{enumerate}
+\item $\|\lambda x\|=|\lambda|\cdot\|x\|$;
+\item $\|x+y\|\leqslant\|x\|+\|y\|$;
+\item $\|x\|\geqslant0$, $\|x\|=0\Longleftrightarrow x=0$.
 \end{enumerate}
-\end{nameddefinition}
-
-\begin{nameddefinition}{Пример 2}
-В \(\mathbb F^n\) положим \(\|x\|=(\sum_i|x_i|^2)^{1/2}\), \(\rho(x,y)=\|x-y\|\). Операции выполняются покоординатно. Пространство \(\mathbb C^n\) как вещественное нормированное пространство отождествляется с \(\mathbb R^{2n}\).
-\end{nameddefinition}
-
-\subsection{Неравенство Коши.}
-
+% С. 11: первый знак в пункте 3 записан как >; при x=0 верно ≥.
+$(E,\|\cdot\|)$ --- нормированное пространство.
+\end{definition}
+\begin{example}
+Евклидово пространство $\mathbb F^n=\{x=\{x_i\}_{i=1}^{n}\mid x_i\in\mathbb F\}$.
 \[
-\sum_{i=1}^n|x_iy_i|\le\left(\sum_{i=1}^n|x_i|^2\right)^{1/2}
-\left(\sum_{i=1}^n|y_i|^2\right)^{1/2}.
+ \|x\|=\left(\sum_{i=1}^{n}|x_i|^2\right)^{1/2},\qquad \rho(x,y)=\|x-y\|,
+ \qquad x+y=\{x_i+y_i\}_{i=1}^{n},\quad\lambda x=\{\lambda x_i\}_{i=1}^n .
 \]
-
-\begin{nameddefinition}{Определение 3.4}
-Отображение \(A:E_1\to E_2\) линейно, если \(A(\lambda x)=\lambda A(x)\) и \(A(x+y)=A(x)+A(y)\). Его норма задаётся формулами
+$\mathbb F=\mathbb R$, $\mathbb F^n=\mathbb R^n$;
+$\mathbb F=\mathbb C$, $\mathbb F^n\cong\mathbb R^{2n}$.
+\end{example}
+\subsection{Неравенство Коши}
 \[
-\begin{aligned}
-\|A\|&=\sup_{x\ne0}\frac{\|A(x)\|}{\|x\|}
-=\sup_{x\ne0}\left\|A\left(\frac{x}{\|x\|}\right)\right\|\\
-&=\sup_{\|x\|=1}\|A(x)\|=\sup_{\|x\|\le1}\|A(x)\|.
-\end{aligned}
+ \sum_{i=1}^n|x_i y_i|\leqslant
+ \left(\sum_{i=1}^{n}|x_i|^2\right)^{1/2}
+ \left(\sum_{i=1}^{n}|y_i|^2\right)^{1/2}.
 \]
-\end{nameddefinition}
-
-Если \(E_1=\{0\}\), полагаем \(\|A\|=0\). Оператор называется ограниченным, если \(\|A\|<\infty\).
-
-\begin{namedstatement}{Лемма 3}
-Линейный оператор ограничен тогда и только тогда, когда непрерывен.
-\end{namedstatement}
-
-\textbf{Доказательство.} Если \(\|A\|=0\), оператор нулевой и непрерывен. Иначе
-
-\[
-\|A(x)-A(y)\|\le\|A\|\|x-y\|<\varepsilon
-\quad\text{при }\|x-y\|<\varepsilon/\|A\|.
-\]
-
-Обратно, по непрерывности в нуле найдём \(\delta>0\), чтобы \(\|x\|\le\delta\) влекло \(\|A(x)\|\le1\). Для любого \(y\) единичного шара положим \(x=\delta y\). Тогда \(\|A(y)\|\le1/\delta\), откуда \(\|A\|\le1/\delta\). \(\square\)
-
-\begin{nameddefinition}{Определение 3.5}
-Нормированные пространства изоморфны, если между ними существует линейная биекция \(A\), причём \(A\) и \(A^{-1}\) непрерывны. Если дополнительно \(\|A(x)\|=\|x\|\), изоморфизм называется изометрическим.
-\end{nameddefinition}
-
-\begin{namedstatement}{Теорема}
-Каждое нормированное пространство \(E\) конечной размерности \(n\) изоморфно \(\mathbb F^n\).
-\end{namedstatement}
-
-\textbf{Доказательство.} Выбираем базис \(e_1,\ldots,e_n\). Отображение \(F(\sum_ix_ie_i)=(x_i)\) --- линейная биекция. Функция \(\varphi((x_i))=\|\sum_ix_ie_i\|\) непрерывна, поскольку
-
-\[
-|\varphi((x_i))-\varphi((y_i))|\le\sum_i|x_i-y_i|\|e_i\|
-\le C\left(\sum_i|x_i-y_i|^2\right)^{1/2},
-\quad C=\left(\sum_i\|e_i\|^2\right)^{1/2}.
-\]
-
-На компактной единичной сфере она достигает минимума \(m>0\) и максимума \(M<\infty\). Минимум положителен, поскольку базисные векторы линейно независимы. По однородности
-
-\[
-m\|(x_i)\|\le\left\|\sum_ix_ie_i\right\|\le M\|(x_i)\|.
-\]
-
-Поэтому \(\|F\|\le1/m\), \(\|F^{-1}\|\le M\). \(\square\)
-
-\textbf{Следствия.}
-\begin{enumerate}[start=1]
-\item В конечномерном нормированном пространстве множество компактно тогда и только тогда, когда оно замкнуто и ограничено.
-\item Каждое конечномерное нормированное пространство полно.
-\item Любые две нормы в конечномерном пространстве эквивалентны: существуют \(c_1,c_2>0\), для которых \(c_1\|x\|_1\le\|x\|_2\le c_2\|x\|_1\). При оценках \(m_i\|(x_j)\|\le\|x\|_i\le M_i\|(x_j)\|\) можно взять \(c_1=m_2/M_1\), \(c_2=M_2/m_1\).
+\begin{definition}
+$A:E_1\to E_2$, где $E_1$ и $E_2$ --- нормированные пространства, называется линейным, если
+\begin{enumerate}
+\item $A(\lambda x)=\lambda A(x)$, $\forall x\in E_1$;
+\item $A(x+y)=A(x)+A(y)$, $\forall x,y\in E_1$.
 \end{enumerate}
+\[
+ \|A\|=\sup_{x\ne0}\frac{\|A(x)\|}{\|x\|}
+ =\sup_{x\ne0}\left\|A\left(\frac{x}{\|x\|}\right)\right\|
+ =\sup_{\|x\|=1}\|A(x)\|=\sup_{\|x\|\leqslant1}\|A(x)\|.
+\]
+\end{definition}
+\begin{definition}
+Оператор $A$ называется ограниченным, если $\|A\|<\infty$.
+\end{definition}
+\begin{lemma}
+$A:E_1\to E_2$ --- линейное отображение (оператор) является ограниченным
+$\Longleftrightarrow A$ непрерывен.
+\end{lemma}
+\begin{proof}
+$(\Rightarrow)$ $\|A(x)-A(y)\|=\|A(x-y)\|\leqslant\|A\|\cdot\|x-y\|<\varepsilon$,
+$\forall x,y\in E_1$, $\|x-y\|<\delta=\varepsilon/\|A\|$
+$\Rightarrow A$ непрерывен.
 
-\begin{nameddefinition}{Определение 3.6}
-Через \(L(E_1,E_2)\) обозначается нормированное пространство линейных ограниченных операторов с операторной нормой \(\|A\|\).
-\end{nameddefinition}
+$(\Leftarrow)$ Пусть $A$ непрерывен в точке $x=0$, тогда
+$\forall\varepsilon>0\ \exists\delta>0\ \forall x\in E_1,\ \|x\|\leqslant\delta
+\Rightarrow\|A(x)\|\leqslant\varepsilon$.
+Пусть $y=x/\delta$, $\|y\|\leqslant1$.
+$\|A(y)\|\leqslant\varepsilon/\delta\Rightarrow\|A\|\leqslant\varepsilon/\delta$.
+\end{proof}
+\begin{definition}
+Нормированные пространства называются изоморфными, если $\exists A:E_1\to E_2$
+биективное, линейное и непрерывное, а также $A^{-1}:E_2\to E_1$ --- обратное
+отображение, линейное и непрерывное. Если, кроме того, $\|A(x)\|=\|x\|$,
+$\forall x\in E_1$, то $E_1$ и $E_2$ называются изометрически изоморфными.
+\end{definition}
+\begin{theorem}
+Если $E$ --- нормированное пространство, $\dim E=n<\infty$, то $E$ изоморфно $\mathbb F^n$.
+\end{theorem}
+\begin{proof}
+Пусть $\{e_i\}_{i=1}^n$ --- базис в $E$, тогда $\forall x\in E\
+\exists\{x_i\}_{i=1}^n\in\mathbb F^n\mid x=\sum_{i=1}^{n} x_i e_i$.
+Отображение $F:E\to\mathbb F^n$ по формуле $F(x)=\{x_i\}_{i=1}^n$ ---
+линейное отображение, т.~ч.
+\begin{align*}
+ F(x+y)&=\{x_i+y_i\}_{i=1}^n
+ =\{x_i\}_{i=1}^n+\{y_i\}_{i=1}^n=F(x)+F(y),\\
+ F(\lambda x)&=\lambda F(x).
+\end{align*}
+Пусть $\varphi(\{x_i\})=\|x\|$, где $x=\sum_{i=1}^n x_i e_i$, непрерывна в $\mathbb F^n$.
+\begin{align*}
+ |\varphi(\{x_i\})-\varphi(\{y_i\})|
+ &=\bigl|\|x\|-\|y\|\bigr|\leqslant\|x-y\|
+ =\left\|\sum_{i=1}^n(x_i-y_i)e_i\right\|\\
+ &\leqslant\sum_{i=1}^n|x_i-y_i|\cdot\|e_i\|
+ \leqslant C\left(\sum_{i=1}^n|x_i-y_i|^2\right)^{1/2},
+ \\ &\qquad C=\left(\sum_{i=1}^{n}\|e_i\|^2\right)^{1/2}.
+\end{align*}
+$\varphi:\mathbb F^n\to\mathbb R$ непрерывна.
+\[
+ m=\inf_{\|\{x_i\}_{i=1}^n\|=1}\varphi(\{x_i\}_{i=1}^n),\qquad
+ M=\sup_{\|\{x_i\}_{i=1}^n\|=1}\varphi(\{x_i\}_{i=1}^n).
+\]
+\begin{gather*}
+ m>0,\quad M<\infty\ \Rightarrow\
+ m\leqslant\frac{\varphi(\{x_i\})}{\|\{x_i\}\|}\leqslant M,\qquad
+ 0\ne\{x_i\}_{i=1}^n\in\mathbb F^n,\\
+ \|F\|\leqslant\frac1m,\quad\|F^{-1}\|\leqslant M.
+\end{gather*}
+$m\|\{x_i\}\|\leqslant\varphi(\{x_i\})\leqslant M\|\{x_i\}\|$.
+$A(x)=y$, $\|A^{-1}(y)\|=\|x\|\leqslant\varphi(\{x_i\})/m$,
+$\|A(x)\|=\|y\|\leqslant M\|x\|$.
+% С. 12, последние две строки: автор переходит к букве A, направление
+% координатного изоморфизма не уточнено. Выше сохранены его оценки для F.
+\end{proof}
+\begin{corollary}
+В конечномерном нормированном пространстве $E$ множество $K\subset E$
+компактно $\Longleftrightarrow K$ ограничено и замкнуто.
+\end{corollary}
+\begin{corollary}
+Если нормированное пространство конечной размерности, то оно полно.
+\end{corollary}
+\begin{corollary}
+В нормированном пространстве конечной размерности любые две нормы эквивалентны,
+т.~е. $\exists c_1,c_2>0$, т.~ч.
+$c_1\|x\|_1\leqslant\|x\|_2\leqslant c_2\|x\|_1$, $\forall x\in E$,
+\[
+ c_1=\frac{m_2}{M_1},\qquad c_2=\frac{M_2}{m_1}.
+\]
+% С. 13: слева в рукописи m_1/M_2. Из m_i||x||≤||x||_i≤M_i||x||
+% следует именно нижняя оценка (m_2/M_1)||x||_1≤||x||_2.
+\end{corollary}
+\begin{definition}
+\[ L(E_1,E_2)=\{A:E_1\to E_2\mid A\text{ --- линейный ограниченный оператор}\}. \]
+с нормой $\|A\|$ является нормированным пространством.
+\end{definition}
