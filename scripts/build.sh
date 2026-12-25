@@ -10,6 +10,7 @@ if (( $# )); then
 else
   subjects=()
   for main in */main.tex; do
+    [[ "$main" == continuum-mechanics/main.tex ]] && continue
     [[ -f "$main" ]] && subjects+=("${main%/main.tex}")
   done
 fi
@@ -25,7 +26,12 @@ for subject in "${subjects[@]}"; do
   (
     cd -- "$subject"
     latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
-    cp -- build/main.pdf lectures.pdf
-    printf '\nГотовый PDF: %s/lectures.pdf\n' "$PWD"
+    if [[ "$subject" == continuum-mechanics ]]; then
+      # lectures.pdf содержит оригинальные презентации МСС.
+      printf '\nГотовый PDF конспекта LaTeX: %s/build/main.pdf\n' "$PWD"
+    else
+      cp -- build/main.pdf lectures.pdf
+      printf '\nГотовый PDF: %s/lectures.pdf\n' "$PWD"
+    fi
   )
 done

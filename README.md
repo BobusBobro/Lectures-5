@@ -1,12 +1,11 @@
 # Лекции
 
-Общий репозиторий конспектов. Каждый предмет — отдельный независимый
-LaTeX-проект в собственной папке.
+Общий репозиторий лекций. Каждый предмет находится в собственной папке.
 
 | Предмет | Готовый PDF | Исходники | Замечания к материалу |
 | --- | --- | --- | --- |
 | Комплексный анализ | [Читать PDF](complex-analysis/lectures.pdf) | [Открыть](complex-analysis/) | [Замечания](complex-analysis/complex_analysis_notes.md) |
-| Механика сплошных сред | [Читать PDF](continuum-mechanics/lectures.pdf) | [Открыть](continuum-mechanics/) | [Замечания](continuum-mechanics/mss_notes.md) |
+| Механика сплошных сред | [Презентации лекций 1–15](continuum-mechanics/lectures.pdf) | [Конспект LaTeX](continuum-mechanics/) | [Замечания к конспекту](continuum-mechanics/mss_notes.md) |
 | Функциональный анализ | [Читать PDF](functional-analysis/lectures.pdf) | [Открыть](functional-analysis/) | [Замечания](functional-analysis/functional_analysis_notes.md) |
 | Функциональный анализ_2 | [Читать PDF](functional-analysis-2/lectures.pdf) | [Открыть](functional-analysis-2/) | [Замечания](functional-analysis-2/functional_analysis_notes.md) |
 
@@ -52,7 +51,7 @@ LaTeX-проект в собственной папке.
 bash scripts/setup-ubuntu.sh
 ```
 
-Установка TeX Live требует sudo. Затем сборка всех предметов:
+Установка TeX Live требует sudo. Затем можно собрать конспекты:
 
 ```bash
 bash scripts/build.sh
@@ -62,14 +61,17 @@ bash scripts/build.sh
 
 ```bash
 bash scripts/build.sh complex-analysis
-bash scripts/build.sh continuum-mechanics
 bash scripts/build.sh functional-analysis
 bash scripts/build.sh functional-analysis-2
 ```
 
-Результат каждого проекта — `build/main.pdf`, его копия для публикации —
+Результат сборки — `build/main.pdf`, его копия для публикации —
 `lectures.pdf` в папке этого предмета. LaTeX Workshop в VS Code собирает
 `build/main.pdf`; для обновления публикуемой копии используйте скрипт выше.
+
+PDF по МСС содержит объединённые презентации. Команда
+`bash scripts/build.sh continuum-mechanics` собирает прежний конспект
+в `continuum-mechanics/build/main.pdf`.
 
 В репозиторий включены исходники, необходимые рисунки, настройки и конечные
 PDF. Оригинальные сканы и фотографии в `sources/`, промежуточные слайды,
@@ -86,7 +88,7 @@ ZIP-архивы и временные файлы сборки сохранен�
 
 ## Автоматическая сборка
 
-GitHub Actions собирает все предметы при push и в Pull Request. Результаты
+GitHub Actions собирает конспекты при push и в Pull Request. Результаты
 можно скачать в разделе Actions. После изменений в main успешно собранные
 `lectures.pdf` автоматически сохраняются в репозиторий отдельным коммитом.
 Если сборка не удалась, опубликованные PDF не заменяются.
